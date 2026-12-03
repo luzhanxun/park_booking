@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>后台管理系统原型 · 我有一亩田</title>
-<meta name="description" content="我有一亩田 · 公园露营预约系统后台管理端交互原型，用于与客户对齐功能范围与操作流程。"/>
+<title>后台管理系统原型 · 斗留位</title>
+<meta name="description" content="斗留位 · 公园露营与活动预约后台管理端交互原型，用于与客户对齐功能范围与操作流程。"/>
 <link rel="stylesheet" href="../assets/css/tokens.css"/>
 <link rel="stylesheet" href="../assets/css/base.css"/>
 <link rel="stylesheet" href="../assets/css/overview.css"/>
@@ -70,7 +70,7 @@
         <svg class="icon" style="color:var(--cream-50)"><use href="#i-leaf"/></svg>
       </span>
       <div class="ad-brand__text">
-        <div class="ad-brand__name">我有一亩田</div>
+        <div class="ad-brand__name">斗留位</div>
         <div class="ad-brand__sub">运营管理中心</div>
       </div>
     </div>
@@ -78,14 +78,14 @@
     <nav class="ad-nav" aria-label="后台主导航">
       <div class="ad-nav__group">
         <div class="ad-nav__label">概览</div>
-        <button class="ad-nav__item is-active" type="button" data-view="dash" data-roles="super,park,audit,staff">
+        <button class="ad-nav__item is-active" type="button" data-view="dash" data-roles="super,act,park,audit,staff">
           <svg class="icon"><use href="#i-chart"/></svg><span class="ad-nav__text">运营工作台</span>
         </button>
       </div>
 
       <div class="ad-nav__group">
         <div class="ad-nav__label">主题活动</div>
-        <button class="ad-nav__item" type="button" data-view="acts" data-roles="super,park">
+        <button class="ad-nav__item" type="button" data-view="acts" data-roles="super,act">
           <svg class="icon"><use href="#i-star"/></svg><span class="ad-nav__text">活动管理</span>
           <span class="ad-nav__badge ad-nav__badge--hot">重点</span>
         </button>
@@ -95,43 +95,20 @@
         <div class="ad-nav__label">公园露营</div>
         <button class="ad-nav__item" type="button" data-view="parks" data-roles="super,park,audit">
           <svg class="icon"><use href="#i-leaf"/></svg><span class="ad-nav__text">公园管理</span>
-        </button>
-        <button class="ad-nav__item" type="button" data-view="versions" data-roles="super,park,audit">
-          <svg class="icon"><use href="#i-layers"/></svg><span class="ad-nav__text">地图版本与审批</span>
           <span class="ad-nav__badge" id="nav-badge-ver">2</span>
         </button>
-        <button class="ad-nav__item" type="button" data-view="editor" data-roles="super,park">
-          <svg class="icon"><use href="#i-map"/></svg><span class="ad-nav__text">地图编辑器</span>
-        </button>
-        <button class="ad-nav__item" type="button" data-view="seats" data-roles="super,park">
-          <svg class="icon"><use href="#i-grid"/></svg><span class="ad-nav__text">营位与价格</span>
-        </button>
-        <button class="ad-nav__item" type="button" data-view="schedule" data-roles="super,park">
-          <svg class="icon"><use href="#i-calendar"/></svg><span class="ad-nav__text">排期与库存</span>
-        </button>
-        <button class="ad-nav__item" type="button" data-view="orders" data-roles="super,park,audit">
-          <svg class="icon"><use href="#i-ticket"/></svg><span class="ad-nav__text">露营订单</span>
-        </button>
-        <button class="ad-nav__item" type="button" data-view="verify" data-roles="super,park,staff">
+        <button class="ad-nav__item" type="button" data-view="park" data-roles="staff">
           <svg class="icon"><use href="#i-scan"/></svg><span class="ad-nav__text">露营核销</span>
         </button>
       </div>
 
       <div class="ad-nav__group">
-        <div class="ad-nav__label">财务与数据</div>
-        <button class="ad-nav__item" type="button" data-view="refunds" data-roles="super,park">
-          <svg class="icon"><use href="#i-wallet"/></svg><span class="ad-nav__text">退款管理</span>
-          <span class="ad-nav__badge" id="nav-badge-refund">1</span>
-        </button>
-        <button class="ad-nav__item" type="button" data-view="report" data-roles="super,park,audit">
-          <svg class="icon"><use href="#i-chart"/></svg><span class="ad-nav__text">经营数据</span>
-        </button>
-      </div>
-
-      <div class="ad-nav__group">
         <div class="ad-nav__label">系统</div>
-        <button class="ad-nav__item" type="button" data-view="staff" data-roles="super">
-          <svg class="icon"><use href="#i-users"/></svg><span class="ad-nav__text">核销员与权限</span>
+        <button class="ad-nav__item" type="button" data-view="home" data-roles="super">
+          <svg class="icon"><use href="#i-home"/></svg><span class="ad-nav__text">首页装修</span>
+        </button>
+        <button class="ad-nav__item" type="button" data-view="users" data-roles="super">
+          <svg class="icon"><use href="#i-users"/></svg><span class="ad-nav__text">用户管理</span>
         </button>
         <button class="ad-nav__item" type="button" data-view="logs" data-roles="super,park,audit">
           <svg class="icon"><use href="#i-list"/></svg><span class="ad-nav__text">操作日志</span>
@@ -169,12 +146,13 @@
         <label class="ad-search">
           <svg class="icon icon--sm"><use href="#i-search"/></svg>
           <span class="u-hide">全局搜索</span>
-          <input class="input" type="search" id="global-search" placeholder="搜索订单号 / 手机号 / 公园"/>
+          <input class="input" type="search" id="global-search" placeholder="搜索订单号 / 手机号 / 营地"/>
         </label>
 
         <select class="select" id="role-select" aria-label="切换演示角色" title="切换演示角色"
                 style="height:36px;font-size:var(--fs-caption);width:auto">
           <option value="super">超级管理员</option>
+          <option value="act">活动管理员</option>
           <option value="park">园区管理员</option>
           <option value="audit">审核员</option>
           <option value="staff">核销员</option>
@@ -207,81 +185,64 @@
         <div class="ad-page-head">
           <div>
             <h1 class="ad-page-head__title">运营工作台</h1>
-            <p class="ad-page-head__desc">今日经营概览、待处理事项与实时订单。数据为演示 Mock，刷新页面即恢复。</p>
+            <p class="ad-page-head__desc">活动与营地各自独立运营，这里只做<strong>跨实体的横向概览</strong>：哪些实体在售、卖得怎么样、有哪些待处理事项，点进去即进入该实体自己的页面。</p>
           </div>
           <div class="ad-page-head__acts">
-            <button class="btn btn--secondary btn--sm" type="button" data-toast="已刷新工作台数据">
+            <button class="btn btn--secondary btn--sm" type="button" data-toast="工作台已按最新数据刷新">
               <svg class="icon icon--sm"><use href="#i-refresh"/></svg>刷新
             </button>
-            <button class="btn btn--primary btn--sm" type="button" data-view-jump="orders">
-              查看订单<svg class="icon icon--sm"><use href="#i-arrow-right"/></svg>
+            <button class="btn btn--secondary btn--sm" type="button" data-view-jump="acts">
+              <svg class="icon icon--sm"><use href="#i-star"/></svg>活动管理
+            </button>
+            <button class="btn btn--primary btn--sm" type="button" data-view-jump="parks">
+              <svg class="icon icon--sm"><use href="#i-leaf"/></svg>公园管理
             </button>
           </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            原型建议先向客户演示这条路径：<strong>工作台 → 公园管理 → 露营订单 → 退款管理</strong>，
-            覆盖「地图改版需要审核后才生效」「订单只能整单退」两个最容易产生分歧的规则。
-          </p>
         </div>
 
         <div class="stat-grid">
           <div class="stat">
             <div class="stat__top">
               <div>
-                <div class="stat__label">今日有效订单</div>
-                <div class="stat__value"><span data-countup="128">128</span><small>单</small></div>
+                <div class="stat__label">在售活动</div>
+                <div class="stat__value" id="dash-kpi-acts">0<small>个</small></div>
               </div>
-              <span class="stat__icon"><svg class="icon icon--sm"><use href="#i-ticket"/></svg></span>
+              <span class="stat__icon"><svg class="icon icon--sm"><use href="#i-star"/></svg></span>
             </div>
-            <div class="stat__foot">
-              <span class="stat__delta stat__delta--up">+18.5%</span>
-              <span>较上周同期</span>
-            </div>
+            <div class="stat__foot"><span id="dash-kpi-acts-foot">—</span></div>
           </div>
 
           <div class="stat">
             <div class="stat__top">
               <div>
-                <div class="stat__label">今日营收</div>
-                <div class="stat__value">¥ <span data-countup="18640" data-comma>18,640</span></div>
+                <div class="stat__label">营业中营地</div>
+                <div class="stat__value" id="dash-kpi-parks">0<small>个</small></div>
               </div>
-              <span class="stat__icon stat__icon--wheat"><svg class="icon icon--sm"><use href="#i-wallet"/></svg></span>
+              <span class="stat__icon stat__icon--wheat"><svg class="icon icon--sm"><use href="#i-leaf"/></svg></span>
             </div>
-            <div class="stat__foot">
-              <span class="stat__delta stat__delta--up">+9.2%</span>
-              <span>客单价 ¥145.6</span>
-            </div>
+            <div class="stat__foot"><span id="dash-kpi-parks-foot">—</span></div>
           </div>
 
           <div class="stat">
             <div class="stat__top">
               <div>
                 <div class="stat__label">待核销</div>
-                <div class="stat__value"><span data-countup="46">46</span><small>单</small></div>
+                <div class="stat__value" id="dash-kpi-pending">0<small>单</small></div>
               </div>
               <span class="stat__icon stat__icon--cyan"><svg class="icon icon--sm"><use href="#i-scan"/></svg></span>
             </div>
-            <div class="stat__foot">
-              <span class="stat__delta stat__delta--down">-3</span>
-              <span>今日到期未核销 2 单</span>
-            </div>
+            <div class="stat__foot"><span id="dash-kpi-pending-foot">—</span></div>
           </div>
 
           <div class="stat">
             <div class="stat__top">
               <div>
-                <div class="stat__label">待审批地图版本</div>
-                <div class="stat__value"><span data-countup="2">2</span><small>个</small></div>
+                <div class="stat__label">待处理事项</div>
+                <div class="stat__value" id="dash-kpi-todo">0<small>项</small></div>
               </div>
-              <span class="stat__icon stat__icon--rust"><svg class="icon icon--sm"><use href="#i-layers"/></svg></span>
+              <span class="stat__icon stat__icon--rust"><svg class="icon icon--sm"><use href="#i-warning"/></svg></span>
             </div>
-            <div class="stat__foot">
-              <span>斗门水乡公园 · 黄杨河湿地公园</span>
-            </div>
+            <div class="stat__foot"><span id="dash-kpi-todo-foot">—</span></div>
           </div>
         </div>
 
@@ -289,45 +250,51 @@
           <div>
             <div class="panel panel--flush">
               <div class="panel__head">
-                <span class="panel__title">近 7 日订单趋势</span>
-                <span class="panel__sub">单位：单</span>
+                <span class="panel__title">营地经营概览</span>
+                <span class="panel__sub">按营地独立统计</span>
                 <div class="panel__tools">
-                  <div class="segmented" id="trend-seg">
-                    <button class="segmented__btn is-active" type="button" data-trend="count">订单量</button>
-                    <button class="segmented__btn" type="button" data-trend="amount">营收</button>
-                  </div>
-                </div>
-              </div>
-              <div class="panel__body">
-                <div class="chart" id="chart-trend"></div>
-                <div class="chart__legend">
-                  <span class="chart__key"><i class="chart__swatch"></i>本期</span>
-                  <span class="chart__key"><i class="chart__swatch chart__swatch--alt"></i>上周同期</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="panel panel--flush">
-              <div class="panel__head">
-                <span class="panel__title">实时订单</span>
-                <span class="panel__sub">最近 6 笔</span>
-                <div class="panel__tools">
-                  <button class="link-btn" type="button" data-view-jump="orders">全部订单</button>
+                  <button class="link-btn" type="button" data-view-jump="parks">全部营地</button>
                 </div>
               </div>
               <div class="table-wrap">
                 <table class="table">
                   <thead>
                     <tr>
-                      <th scope="col">订单号</th>
-                      <th scope="col">游客</th>
-                      <th scope="col">公园 · 营位</th>
-                      <th scope="col">使用日期</th>
-                      <th scope="col" class="is-num">金额</th>
+                      <th scope="col">营地</th>
+                      <th scope="col" class="is-num">营位</th>
+                      <th scope="col" class="is-num">订单</th>
+                      <th scope="col" class="is-num">待核销</th>
+                      <th scope="col" class="is-num">营收</th>
                       <th scope="col">状态</th>
+                      <th scope="col">操作</th>
                     </tr>
                   </thead>
-                  <tbody id="dash-orders"></tbody>
+                  <tbody id="dash-parks"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel panel--flush">
+              <div class="panel__head">
+                <span class="panel__title">活动经营概览</span>
+                <span class="panel__sub">按活动独立统计</span>
+                <div class="panel__tools">
+                  <button class="link-btn" type="button" data-view-jump="acts">全部活动</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">活动</th>
+                      <th scope="col">状态</th>
+                      <th scope="col" class="is-num">已售 / 库存</th>
+                      <th scope="col" class="is-num">待核销</th>
+                      <th scope="col" class="is-num">营收</th>
+                      <th scope="col">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-acts"></tbody>
                 </table>
               </div>
             </div>
@@ -337,53 +304,20 @@
             <div class="panel">
               <div class="panel__head">
                 <span class="panel__title">待处理事项</span>
-                <span class="panel__sub">4 项</span>
+                <span class="panel__sub" id="dash-todo-count">0 项</span>
               </div>
               <div class="panel__body">
-                <div class="todo-list">
-                  <div class="todo">
-                    <span class="todo__icon todo__icon--warn"><svg class="icon icon--sm"><use href="#i-layers"/></svg></span>
-                    <div class="todo__body">
-                      <div class="todo__title">斗门水乡公园地图 V3 待审批</div>
-                      <div class="todo__meta">李伟提交 · 2 小时前 · 新增 4 个营位</div>
-                    </div>
-                    <button class="link-btn" type="button" data-view-jump="versions">去审批</button>
-                  </div>
-                  <div class="todo">
-                    <span class="todo__icon todo__icon--danger"><svg class="icon icon--sm"><use href="#i-wallet"/></svg></span>
-                    <div class="todo__body">
-                      <div class="todo__title">1 笔退款申请待处理</div>
-                      <div class="todo__meta">订单 PB20260316002 · 提前 2 天取消</div>
-                    </div>
-                    <button class="link-btn" type="button" data-view-jump="refunds">去处理</button>
-                  </div>
-                  <div class="todo">
-                    <span class="todo__icon todo__icon--info"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span>
-                    <div class="todo__body">
-                      <div class="todo__title">霞山梯田营地明日价格未设置</div>
-                      <div class="todo__meta">将沿用默认价 ¥138 / 营位</div>
-                    </div>
-                    <button class="link-btn" type="button" data-view-jump="schedule">去设置</button>
-                  </div>
-                  <div class="todo">
-                    <span class="todo__icon"><svg class="icon icon--sm"><use href="#i-scan"/></svg></span>
-                    <div class="todo__body">
-                      <div class="todo__title">2 单今日到期但仍未核销</div>
-                      <div class="todo__meta">系统将在 24:00 自动置为「已过期」</div>
-                    </div>
-                    <button class="link-btn" type="button" data-view-jump="verify">查看记录</button>
-                  </div>
-                </div>
+                <div class="todo-list" id="dash-todo"></div>
               </div>
             </div>
 
             <div class="panel">
               <div class="panel__head">
-                <span class="panel__title">园区预订热度</span>
-                <span class="panel__sub">近 7 日</span>
+                <span class="panel__title">营收排行</span>
+                <span class="panel__sub">活动 + 营地</span>
               </div>
               <div class="panel__body">
-                <div class="rank-list" id="rank-list"></div>
+                <div class="rank-list" id="dash-rank"></div>
               </div>
             </div>
           </div>
@@ -395,7 +329,7 @@
         <div class="ad-page-head">
           <div>
             <h1 class="ad-page-head__title">公园管理</h1>
-            <p class="ad-page-head__desc">维护公园基础信息、图文内容（封面配图、简介、详细介绍、亮点标签、配图相册、预约须知）与上下架状态。地图与营位在各自模块维护。</p>
+            <p class="ad-page-head__desc">这里只负责<strong>选择营地</strong>。每个营地都有自己独立的管理页，地图版本与审批、地图编辑、营位与价格、排期与库存、露营订单、露营核销全部在该营地页内完成，互不影响。</p>
           </div>
           <div class="ad-page-head__acts">
             <button class="btn btn--primary btn--sm" type="button" id="btn-add-park">
@@ -409,6 +343,7 @@
           <span class="ad-note__label">评审要点</span>
           <p class="ad-note__text">
             图文内容发布后同步到<strong>小程序公园详情页</strong>；「下架」只影响新预约，<strong>已售出的订单仍可正常核销</strong>。
+            点任一营地的「进入管理」即进入该营地的独立页面，页面顶部可随时切换到另一个营地。
           </p>
         </div>
 
@@ -423,654 +358,767 @@
             <span class="fbar__spacer"></span>
             <span class="fbar__count">共 <b id="park-count">0</b> 个公园</span>
           </div>
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">公园</th>
-                  <th scope="col">营业时间</th>
-                  <th scope="col" class="is-num">营位</th>
-                  <th scope="col">模式</th>
-                  <th scope="col">图文内容</th>
-                  <th scope="col">状态</th>
-                  <th scope="col">操作</th>
-                </tr>
-              </thead>
-              <tbody id="park-rows"></tbody>
-            </table>
+          <div class="act-cards act-cards--page" id="park-cards"></div>
+
+          <div class="panel__foot">
+            <span>每个营地都是独立管理页：点「进入管理」维护图文、地图、营位、排期、订单、核销、退款与经营数据</span>
+            <span>共 <b id="park-total">0</b> 个营地</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 03 营地工作台（每个营地独立页面） ==================== -->
+      <section class="ad-view" data-view="park" aria-label="营地工作台">
+        <div class="ws-head">
+          <div class="ws-head__main">
+            <button class="link-btn ws-back" type="button" data-view-jump="parks">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>返回公园列表
+            </button>
+            <div class="ws-id">
+              <img class="ws-id__cover" id="pk-cover" src="../assets/img/park-cover-1.svg" alt=""/>
+              <div>
+                <h1 class="ws-id__title" id="pk-title">营地</h1>
+                <p class="ws-id__meta" id="pk-sub">—</p>
+              </div>
+            </div>
+          </div>
+          <div class="ws-head__acts">
+            <label class="ws-switch" for="pk-switch">
+              <span>切换营地</span>
+              <select class="select" id="pk-switch" aria-label="切换当前管理的营地"></select>
+            </label>
+            <button class="btn btn--secondary btn--sm" type="button" id="pk-export">
+              <svg class="icon icon--sm"><use href="#i-download"/></svg>导出露营数据
+            </button>
+            <button class="btn btn--danger-solid btn--sm" type="button" id="pk-toggle-status"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-warning"/></svg>下架营地</button>
+          </div>
+        </div>
+
+        <div class="ws-kpis">
+          <div class="ws-kpi"><span>营位总数</span><b id="pk-kpi-seats">0</b></div>
+          <div class="ws-kpi"><span>可预约营位</span><b id="pk-kpi-open">0</b></div>
+          <div class="ws-kpi"><span>待核销</span><b id="pk-kpi-pending">0</b></div>
+          <div class="ws-kpi"><span>累计营收</span><b id="pk-kpi-revenue">¥0</b></div>
+        </div>
+
+        <div class="panel panel--flush">
+          <div class="tabstrip" id="pk-tabs" role="tablist" aria-label="营地管理分区">
+            <button class="tabstrip__item is-active" type="button" role="tab" data-pktab="content">内容与配图</button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="team">预约规则与核销员<span class="tabstrip__count" id="pk-count-verifiers">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="map">地图版本<span class="tabstrip__count" id="pk-count-map">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="editor">地图编辑</button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="seats">营位与价格<span class="tabstrip__count" id="pk-count-seats">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="schedule">排期与库存</button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="orders">露营订单<span class="tabstrip__count" id="pk-count-orders">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="verify">露营核销<span class="tabstrip__count" id="pk-count-verify">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="refunds">退款管理<span class="tabstrip__count" id="pk-count-refunds">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-pktab="report">经营数据</button>
+          </div>
+
+          <div class="ws-body">
+        <div class="pk-pane" id="pk-pane-content" aria-label="营地内容与配图">
+          <div class="edit-layout" id="pk-content-layout">
+            <div class="edit-layout__main">
+              <p class="edit-sec__hint">这里的封面、相册、简介与图文内容只影响<strong>本营地</strong>的小程序详情页；改完点「保存内容与配图」单独发布。</p>
+              <section class="edit-sec">
+                <h3 class="edit-sec__title">基础信息</h3>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label class="field__label" for="pe-name">公园名称<span class="field__req">*</span></label>
+                    <input class="input" id="pe-name" type="text" placeholder="如：斗门水乡公园"/>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pe-code">公园编号</label>
+                    <input class="input" id="pe-code" type="text" placeholder="PARK-001"/>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pe-mode">预约模式</label>
+                    <select class="select" id="pe-mode">
+                      <option>整日场</option>
+                      <option>分时场</option>
+                    </select>
+                  </div>
+                  <div class="field field--full">
+                    <label class="field__label" for="pe-addr">详细地址</label>
+                    <input class="input" id="pe-addr" type="text" placeholder="斗门区斗门镇水乡大道 18 号"/>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pe-open">营业开始</label>
+                    <input class="input" id="pe-open" type="time"/>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pe-close">营业结束</label>
+                    <input class="input" id="pe-close" type="time"/>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pe-phone">咨询电话</label>
+                    <input class="input" id="pe-phone" type="tel" placeholder="0756-0000 000"/>
+                  </div>
+                  <div class="field">
+                    <span class="field__label">上架状态</span>
+                    <div class="auto-status">
+                      <span class="badge badge--leaf" id="pe-status-pill">营业中</span>
+                      <span class="auto-status__desc">由页头「上架 / 下架」按钮控制，不能在此手动切换</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="edit-sec">
+                <h3 class="edit-sec__title">封面配图</h3>
+                <p class="edit-sec__hint">用于营地列表卡片与详情页头图，建议 16:9；点击缩略图切换。</p>
+                <div class="img-pick" id="pe-cover-pick" role="group" aria-label="选择封面配图"></div>
+              </section>
+
+              <section class="edit-sec">
+                <h3 class="edit-sec__title">配图相册<span class="edit-sec__badge" id="pe-gallery-count">0/6</span></h3>
+                <p class="edit-sec__hint">详情页「公园环境」横向滑动展示，建议 2–6 张。</p>
+                <div class="img-pick" id="pe-gallery-pick" role="group" aria-label="选择相册配图"></div>
+              </section>
+
+              <section class="edit-sec">
+                <h3 class="edit-sec__title">文字内容</h3>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label class="field__label" for="pe-desc">一句话简介<span class="field__req">*</span></label>
+                    <input class="input" id="pe-desc" type="text" maxlength="60" placeholder="如：河涌环绕的水乡营地，适合家庭野餐。"/>
+                    <span class="field__hint"><span id="pe-desc-count">0</span>/60 · 显示在列表卡片与详情页</span>
+                  </div>
+                  <div class="field field--full">
+                    <label class="field__label" for="pe-intro">详细介绍</label>
+                    <textarea class="textarea" id="pe-intro" rows="4" maxlength="300" placeholder="营地范围、分区、设施、交通等介绍"></textarea>
+                    <span class="field__hint"><span id="pe-intro-count">0</span>/300 · 详情页「公园介绍」段落</span>
+                  </div>
+                  <div class="field field--full">
+                    <label class="field__label">亮点标签</label>
+                    <div class="chip-pick" id="pe-tags" role="group" aria-label="选择亮点标签"></div>
+                    <span class="field__hint">最多 5 个，作为详情页标题下方的标签。</span>
+                  </div>
+                  <div class="field field--full">
+                    <label class="field__label" for="pe-notice">预约须知</label>
+                    <textarea class="textarea" id="pe-notice" rows="3" placeholder="如：请自备防蚊用品；22:00 后请勿使用外放音响。"></textarea>
+                    <span class="field__hint">下单页与详情页展示，用分号分隔多条。</span>
+                  </div>
+                </div>
+              </section>
+
+              <div class="edit-row">
+                <button class="btn btn--primary btn--sm" type="button" id="pe-save">保存内容与配图</button>
+                <button class="link-btn link-btn--danger" type="button" id="pk-toggle-status-from-content">下架营地</button>
+                <span class="edit-row__hint" id="pe-updated">—</span>
+              </div>
+            </div>
+            <aside class="edit-layout__aside">
+              <div class="edit-sec__title">小程序预览</div>
+              <div class="mp-prev">
+                <div class="mp-prev__cover">
+                  <img id="pe-prev-img" src="../assets/img/park-cover-1.svg" alt=""/>
+                </div>
+                <div class="mp-prev__body">
+                  <div class="mp-prev__title" id="pe-prev-name">—</div>
+                  <div class="mp-prev__meta" id="pe-prev-meta">—</div>
+                  <p class="mp-prev__desc" id="pe-prev-desc">—</p>
+                  <div class="mp-prev__tags" id="pe-prev-tags"></div>
+                  <div class="mp-prev__gallery" id="pe-prev-gallery"></div>
+                </div>
+              </div>
+              <div class="form-hint u-mt-3">
+                <svg class="icon icon--sm"><use href="#i-info"/></svg>
+                保存后立即对小程序生效，无需重新提交地图审批。
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-team" aria-label="营地预约规则与核销员">
+          <p class="edit-sec__hint">下表的所有规则与声明<strong>只对本营地生效</strong>，其他营地 / 活动各自独立配置；核销员按手机号添加，与活动互不影响。</p>
+              <section class="edit-sec">
+                <h3 class="edit-sec__title">预约规则</h3>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="field__label" for="pe-pay">支付超时（分钟）</label>
+                    <input class="input" id="pe-pay" type="number" min="5" max="30" step="1"/>
+                    <span class="field__hint">未支付订单保留在此时间内</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pe-cancel">免费取消（开场前小时）</label>
+                    <input class="input" id="pe-cancel" type="number" min="0" max="72" step="1"/>
+                    <span class="field__hint">同步更新本营地下单页的退改文案</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label">签署方式</label>
+                    <div class="segmented" id="pe-sign-mode">
+                      <button class="segmented__btn" type="button" data-pesign="check">仅勾选确认</button>
+                      <button class="segmented__btn is-active" type="button" data-pesign="hand">勾选 + 手写签名</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field__label">签署要求</label>
+                    <label class="switch">
+                      <input type="checkbox" id="pe-required">
+                      <span class="switch__text">必须签署后才能提交</span>
+                    </label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="edit-sec edit-sec--verifiers">
+                <h3 class="edit-sec__title">核销员与管理员<span class="edit-sec__badge" id="pe-team-count">0 人</span></h3>
+
+                <div class="team-block">
+                  <div class="team-block__head">
+                    <span class="team-block__label">营地负责人<span class="team-block__badge" id="pe-admin-count">0 人</span></span>
+                    <span class="team-block__note">由系统管理员在「系统 → 用户管理」分配，可维护本营地内容与本页核销员</span>
+                  </div>
+                  <div class="team-chips" id="pe-admin-chips"></div>
+                </div>
+
+                <div class="team-block">
+                  <div class="team-block__head">
+                    <span class="team-block__label">核销员<span class="team-block__badge" id="pe-verifier-count">0 人</span></span>
+                    <span class="team-block__note">按手机号添加；核销员用该手机号登录小程序，在「核销工作台 → 营地核销」中选择本营地核销</span>
+                  </div>
+                  <div class="team-chips" id="pe-verifier-chips"></div>
+                  <div class="team-add u-mt-2">
+                    <input class="input input--sm" type="tel" inputmode="numeric" maxlength="11" id="pe-verifier-phone" placeholder="11 位手机号" aria-label="公园核销员手机号"/>
+                    <input class="input input--sm" type="text" maxlength="20" id="pe-verifier-name" placeholder="姓名" aria-label="公园核销员姓名"/>
+                    <button class="btn btn--secondary btn--sm" type="button" id="pe-verifier-add">添加核销员</button>
+                  </div>
+                  <p class="field__hint" id="pe-verifier-hint">已存在的用户会自动显示姓名，无需重复填写。</p>
+                </div>
+              </section>
+
+              <section class="edit-sec">
+                <h3 class="edit-sec__title">声明内容</h3>
+                <p class="edit-sec__hint">声明正文只对<strong>本营地</strong>生效，可覆盖默认模板。</p>
+                <div class="field">
+                  <div class="u-row u-row--between">
+                    <label class="switch">
+                      <input type="checkbox" id="pe-disclaimer-on">
+                      <span class="switch__text">启用免责声明</span>
+                    </label>
+                    <span class="u-micro u-faint" id="pe-disclaimer-count">0/400</span>
+                  </div>
+                  <textarea class="textarea u-mt-2" id="pe-disclaimer-text" rows="4" maxlength="400" placeholder="每行一条，小程序按条展示"></textarea>
+                </div>
+                <div class="field u-mt-4">
+                  <div class="u-row u-row--between">
+                    <label class="switch">
+                      <input type="checkbox" id="pe-health-on">
+                      <span class="switch__text">启用身体状况声明</span>
+                    </label>
+                    <span class="u-micro u-faint" id="pe-health-count">0/400</span>
+                  </div>
+                  <textarea class="textarea u-mt-2" id="pe-health-text" rows="4" maxlength="400" placeholder="每行一条，例如既往病史、急性病症期与随行要求"></textarea>
+                </div>
+              </section>
+
+          <div class="edit-row">
+            <button class="btn btn--primary btn--sm" type="button" id="pe-save-team">保存预约规则与声明</button>
+            <span class="edit-row__hint">核销员的添加与移除即时生效，无需额外保存</span>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-map" aria-label="地图版本与审批">
+          <div class="ad-page-head">
+            <div>
+              <h1 class="ad-page-head__title">地图版本与审批</h1>
+              <p class="ad-page-head__desc">编辑器保存的是草稿，提交后由审核员通过才对外生效。编辑与审核为两个角色。</p>
+            </div>
+            <div class="ad-page-head__acts">
+              <button class="btn btn--secondary btn--sm" type="button" data-park-tab-jump="editor">
+                <svg class="icon icon--sm"><use href="#i-map"/></svg>打开编辑器
+              </button>
+            </div>
+          </div>
+
+          <div class="ad-note">
+            <svg class="icon"><use href="#i-info"/></svg>
+            <span class="ad-note__label">评审要点</span>
+            <p class="ad-note__text">
+              同一公园同一时间<strong>只有一个生效版本</strong>；驳回必须填写原因，编辑器可据此继续修改后再提交。
+            </p>
+          </div>
+
+          <div class="ver-summary" id="ver-summary"></div>
+
+          <div class="split split--map">
+            <div class="panel">
+              <div class="panel__head">
+                <span class="panel__title">版本列表</span>
+                <span class="panel__sub" id="ver-park-label">—</span>
+                <div class="panel__tools">
+                  <select class="select" id="ver-park" aria-label="切换公园" style="height:32px;font-size:var(--fs-caption)">
+                    <option value="p2">黄杨河湿地公园</option>
+                    <option value="p1">斗门水乡公园</option>
+                    <option value="p3">霞山梯田营地</option>
+                  </select>
+                </div>
+              </div>
+              <div class="panel__body">
+                <div class="ver-list" id="ver-list"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <span class="panel__title">版本详情</span>
+                <span class="panel__sub" id="ver-detail-sub">V3 · 待审批</span>
+              </div>
+              <div class="panel__body" id="ver-detail"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-editor" aria-label="地图编辑器">
+          <div class="ad-page-head">
+            <div>
+              <h1 class="ad-page-head__title">地图编辑器</h1>
+              <p class="ad-page-head__desc">在底图上框选营位、标注道路与设施，保存草稿后提交审批。营位编号需唯一。</p>
+            </div>
+            <div class="ad-page-head__acts">
+              <button class="btn btn--secondary btn--sm" type="button" data-toast="草稿已保存，尚未对外生效">
+                <svg class="icon icon--sm"><use href="#i-check"/></svg>保存草稿
+              </button>
+              <button class="btn btn--primary btn--sm" type="button" id="btn-submit-map">
+                提交审批<svg class="icon icon--sm"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="ad-note">
+            <svg class="icon"><use href="#i-info"/></svg>
+            <span class="ad-note__label">评审要点</span>
+            <p class="ad-note__text">
+              选中「矩形营位」后在底图上点击即可放置营位（原型提供 3 处可放置区域），右侧属性面板可改编号与类型；
+              <strong>已售出订单的营位删除时必须二次确认</strong>。
+            </p>
+          </div>
+
+          <div class="editor">
+            <div class="editor__main panel">
+              <div class="editor__toolbar">
+                <label class="editor__park">
+                  <span class="u-hide">编辑底图</span>
+                  <select class="select select--sm" id="ed-park" aria-label="选择要编辑的公园底图">
+                    <option value="p2">黄杨河湿地公园</option>
+                    <option value="p1">斗门水乡公园</option>
+                    <option value="p3">霞山梯田营地</option>
+                  </select>
+                </label>
+                <span class="toolbar__sep" aria-hidden="true"></span>
+                <div class="tool-group" role="group" aria-label="编辑工具">
+                  <button class="tool is-active" type="button" data-tool="select">
+                    <svg class="icon icon--sm"><use href="#i-cursor"/></svg>选择
+                  </button>
+                  <button class="tool" type="button" data-tool="rect">
+                    <svg class="icon icon--sm"><use href="#i-square"/></svg>矩形营位
+                  </button>
+                  <button class="tool" type="button" data-tool="poly">
+                    <svg class="icon icon--sm"><use href="#i-polygon"/></svg>多边形营位
+                  </button>
+                </div>
+                <span class="toolbar__sep" aria-hidden="true"></span>
+                <div class="tool-group" role="group" aria-label="设施标注">
+                  <button class="tool tool--icon" type="button" data-tool="road" title="道路">
+                    <svg class="icon icon--sm"><use href="#i-road"/></svg><span class="u-hide">道路</span>
+                  </button>
+                  <button class="tool tool--icon" type="button" data-tool="gate" title="出入口">
+                    <svg class="icon icon--sm"><use href="#i-gate"/></svg><span class="u-hide">出入口</span>
+                  </button>
+                  <button class="tool tool--icon" type="button" data-tool="wc" title="卫生间">
+                    <svg class="icon icon--sm"><use href="#i-wc"/></svg><span class="u-hide">卫生间</span>
+                  </button>
+                </div>
+                <span class="toolbar__sep" aria-hidden="true"></span>
+                <div class="tool-group" role="group" aria-label="底图缩放">
+                  <button class="tool tool--icon" type="button" id="ed-zoom-out" title="缩小底图">
+                    <svg class="icon icon--sm"><use href="#i-zoom-out"/></svg><span class="u-hide">缩小</span>
+                  </button>
+                  <span class="editor__zoom" id="ed-zoom-val" aria-live="polite">×1.00</span>
+                  <button class="tool tool--icon" type="button" id="ed-zoom-in" title="放大底图">
+                    <svg class="icon icon--sm"><use href="#i-zoom-in"/></svg><span class="u-hide">放大</span>
+                  </button>
+                  <button class="tool tool--icon" type="button" id="ed-zoom-fit" title="全览（适应画布）">
+                    <svg class="icon icon--sm"><use href="#i-refresh"/></svg><span class="u-hide">全览</span>
+                  </button>
+                </div>
+                <span class="toolbar__sep" aria-hidden="true"></span>
+                <div class="tool-group">
+                  <button class="tool tool--icon" type="button" id="btn-del-shape" title="删除选中">
+                    <svg class="icon icon--sm"><use href="#i-trash"/></svg><span class="u-hide">删除选中</span>
+                  </button>
+                </div>
+                <span class="fbar__spacer"></span>
+                <span class="badge badge--wheat">草稿 V4</span>
+              </div>
+
+              <div class="editor__stage">
+                <div class="editor__canvas" id="editor-canvas" tabindex="0" role="application"
+                     aria-label="公园地图编辑器：拖动平移，滚轮或按钮缩放">
+                  <div class="editor__pane" id="editor-pane">
+                    <img id="editor-img" src="../assets/img/park-map-2.svg" alt="黄杨河湿地公园底图"/>
+                    <svg viewBox="0 0 1120 240" preserveAspectRatio="none" id="editor-shapes" aria-label="营位图层"></svg>
+                  </div>
+                </div>
+                <p class="editor__hint">
+                  <svg class="icon icon--sm"><use href="#i-info"/></svg>
+                  <span id="ed-hint-text">底图 1120 × 240 px，跨度 1.1 公里；拖动平移、滚轮或按钮缩放，营位坐标以底图像素存储。</span>
+                  <span class="editor__count">共 <b id="ed-seat-count">40</b> 个营位</span>
+                </p>
+              </div>
+
+              <div class="editor__legend">
+                <span class="chart__key"><i class="chart__swatch"></i>普通营位</span>
+                <span class="chart__key"><i class="chart__swatch" style="background:var(--cyan-400)"></i>多边形营位</span>
+                <span class="chart__key"><i class="chart__swatch chart__swatch--alt"></i>当前选中</span>
+                <span class="chart__key editor__legend-note">A–E 五区为营区前缀：A 入口草坪 · B 芦苇观鸟 · C 亲水栈道 · D 林荫安静 · E 浅滩骑行</span>
+              </div>
+            </div>
+
+            <aside>
+              <div class="prop">
+                <div class="prop__head">
+                  <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-sliders"/></svg>
+                  <span class="prop__title">营位属性</span>
+                  <span class="badge" id="prop-badge" style="margin-left:auto">未选中</span>
+                </div>
+                <div id="prop-body"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__head"><span class="panel__title">图层</span></div>
+                <div class="panel__body">
+                  <div class="layer-list">
+                    <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="seats"/>营位<i class="layer__swatch"></i></label>
+                    <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="road"/>道路<i class="layer__swatch layer__swatch--road"></i></label>
+                    <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="gate"/>出入口<i class="layer__swatch layer__swatch--gate"></i></label>
+                    <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="wc"/>卫生间<i class="layer__swatch layer__swatch--wc"></i></label>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-seats" aria-label="营位与价格">
+          <div class="ad-page-head">
+            <div>
+              <h1 class="ad-page-head__title">营位与价格</h1>
+              <p class="ad-page-head__desc">营位是下单的最小单位，一个订单只包含一个营位。价格<strong>只维护在营位上</strong>：基础价 + 周末 / 节假日加价，公园与场次层面不再单独定价。</p>
+            </div>
+            <div class="ad-page-head__acts">
+              <button class="btn btn--primary btn--sm" type="button" data-toast="原型：请在地图编辑器中新增营位">
+                <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增营位
+              </button>
+            </div>
+          </div>
+
+          <div class="ad-note">
+            <svg class="icon"><use href="#i-info"/></svg>
+            <span class="ad-note__label">评审要点</span>
+            <p class="ad-note__text">
+              营位状态优先级：<strong>维护 / 锁定 &gt; 已约满 &gt; 剩余少量 &gt; 可预约</strong>。
+              维护中的营位不出现在小程序选位列表，但历史订单仍显示原营位名称。
+              价格改动<strong>只对新订单生效</strong>，已支付订单金额不变。
+            </p>
+          </div>
+
+          <div class="panel panel--flush">
+            <div class="fbar">
+              <select class="select" id="seat-park">
+                <option value="p2">黄杨河湿地公园</option>
+                <option value="p1">斗门水乡公园</option>
+                <option value="p3">霞山梯田营地</option>
+              </select>
+              <input class="input" type="search" id="seat-search" placeholder="搜索营位编号 / 名称"/>
+              <select class="select" id="seat-state">
+                <option value="all">全部状态</option>
+                <option value="ok">可预约</option>
+                <option value="maint">维护中</option>
+                <option value="locked">已锁定</option>
+              </select>
+              <span class="fbar__spacer"></span>
+              <span class="fbar__count">共 <b id="seat-count">0</b> 个营位</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">营位编号</th>
+                    <th scope="col">名称</th>
+                    <th scope="col">类型</th>
+                    <th scope="col" class="is-num">容纳</th>
+                    <th scope="col" class="is-num">平日价（元/场）</th>
+                    <th scope="col" class="is-num">周末 / 节假日加价</th>
+                    <th scope="col">当前状态</th>
+                    <th scope="col">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="seat-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-schedule" aria-label="排期与库存">
+          <div class="ad-page-head">
+            <div>
+              <h1 class="ad-page-head__title">排期与库存</h1>
+              <p class="ad-page-head__desc">按日期维护<strong>开放状态与库存</strong>。价格统一在「营位与价格」中按营位维护，本页只读取营位价格并展示当日价格区间。</p>
+            </div>
+            <div class="ad-page-head__acts">
+              <select class="select" id="sch-park" aria-label="选择公园" style="height:36px;font-size:var(--fs-caption)">
+                <option value="p2">黄杨河湿地公园</option>
+                <option value="p1">斗门水乡公园</option>
+                <option value="p3">霞山梯田营地</option>
+              </select>
+              <button class="btn btn--secondary btn--sm" type="button" data-modal="modal-batch">
+                <svg class="icon icon--sm"><use href="#i-sliders"/></svg>批量设置库存
+              </button>
+            </div>
+          </div>
+
+          <div class="ad-note">
+            <svg class="icon"><use href="#i-info"/></svg>
+            <span class="ad-note__label">评审要点</span>
+            <p class="ad-note__text">
+              价格<strong>只来自营位</strong>（营位基础价 + 周末 / 节假日加价），本页不再设置价格，避免同一营位出现两套价格。
+              库存与开放状态改动<strong>只对新订单生效</strong>，已支付订单不受影响；锁定或售罄时日历给出明确标记。
+            </p>
+          </div>
+
+          <div class="split">
+            <div class="panel">
+              <div class="panel__head">
+                <span class="panel__title">排期日历</span>
+                <div class="panel__tools">
+                  <button class="ad-icon-btn" type="button" id="sch-prev" title="上一个月" aria-label="上一个月">
+                    <svg class="icon icon--sm"><use href="#i-arrow-left"/></svg>
+                  </button>
+                  <span class="cal__month" id="sch-month">2026年3月</span>
+                  <button class="ad-icon-btn" type="button" id="sch-next" title="下一个月" aria-label="下一个月">
+                    <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="cal">
+                <div class="cal__week" aria-hidden="true">
+                  <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+                </div>
+                <div class="cal__grid" id="sch-grid"></div>
+                <div class="cal__legend">
+                  <span class="chart__key"><i class="chart__swatch"></i>可预约</span>
+                  <span class="chart__key"><i class="chart__swatch chart__swatch--alt"></i>周末（营位加价）</span>
+                  <span class="chart__key"><i class="chart__swatch" style="background:var(--rust-500)"></i>已约满</span>
+                  <span class="chart__key"><i class="chart__swatch" style="background:var(--ink-300)"></i>已锁定</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <span class="panel__title">当日时段与库存</span>
+                <span class="panel__sub" id="sch-day-label">3 月 16 日 · 周一</span>
+              </div>
+              <div class="panel__body">
+                <div class="kv kv--list u-mb-3">
+                  <div class="kv__row">
+                    <span class="kv__key">营位价格区间</span>
+                    <span class="kv__val" id="sch-price-range">¥68 – ¥188</span>
+                  </div>
+                  <div class="kv__row">
+                    <span class="kv__key">价格来源</span>
+                    <span class="kv__val" id="sch-price-source">营位与价格 · 只读</span>
+                  </div>
+                </div>
+
+                <div class="slot-row">
+                  <div>
+                    <div class="slot-row__name">整日场</div>
+                    <div class="slot-row__range">08:00 – 20:00</div>
+                  </div>
+                  <span class="badge badge--leaf">启用</span>
+                  <input class="input" type="text" id="sch-stock" value="12" aria-label="整日场可约营位数"/>
+                </div>
+                <div class="slot-row">
+                  <div>
+                    <div class="slot-row__name">上午场</div>
+                    <div class="slot-row__range">08:00 – 13:00</div>
+                  </div>
+                  <span class="badge badge--neutral">未启用</span>
+                  <input class="input" type="text" value="0" aria-label="上午场可约营位数" disabled/>
+                </div>
+                <div class="slot-row">
+                  <div>
+                    <div class="slot-row__name">下午场</div>
+                    <div class="slot-row__range">13:00 – 18:00</div>
+                  </div>
+                  <span class="badge badge--neutral">未启用</span>
+                  <input class="input" type="text" value="0" aria-label="下午场可约营位数" disabled/>
+                </div>
+
+                <div class="form-hint">
+                  <svg class="icon icon--sm"><use href="#i-warning"/></svg>
+                  整日场与分时场互斥。启用分时场会关闭整日场，并清空已按整日场创建的未支付订单。
+                </div>
+
+                <button class="btn btn--primary btn--block btn--sm u-mt-4" type="button" id="sch-save">保存当日库存</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-orders" aria-label="露营订单">
+          <div class="ad-page-head">
+            <div>
+              <h1 class="ad-page-head__title">露营订单</h1>
+              <p class="ad-page-head__desc">仅展示<strong>公园露营</strong>订单。主题活动订单在「活动管理 · 活动订单」中处理，两套业务互不干扰；退款在本营地页的「退款管理」分区按整单处理。</p>
+            </div>
+            <div class="ad-page-head__acts">
+              <button class="btn btn--secondary btn--sm" type="button" data-toast="已导出当前筛选结果（演示，不生成文件）">
+                <svg class="icon icon--sm"><use href="#i-download"/></svg>导出
+              </button>
+            </div>
+          </div>
+
+          <div class="ad-note">
+            <svg class="icon"><use href="#i-info"/></svg>
+            <span class="ad-note__label">评审要点</span>
+            <p class="ad-note__text">
+              订单为<strong>单日 + 单时段 + 单营位</strong>；状态只允许「待支付 → 待使用 → 已核销」，以及待支付/待使用转「已取消 / 已退款」。
+              已核销订单不可退款，仅可登记线下补偿。
+            </p>
+          </div>
+
+          <div class="panel panel--flush">
+            <div class="tabstrip" id="order-tabs" role="tablist" aria-label="订单状态筛选">
+              <button class="tabstrip__item is-active" type="button" data-status="all">全部<span class="tabstrip__count" data-count="all">0</span></button>
+              <button class="tabstrip__item" type="button" data-status="unpaid">待支付<span class="tabstrip__count" data-count="unpaid">0</span></button>
+              <button class="tabstrip__item" type="button" data-status="unused">待使用<span class="tabstrip__count" data-count="unused">0</span></button>
+              <button class="tabstrip__item" type="button" data-status="used">已核销<span class="tabstrip__count" data-count="used">0</span></button>
+              <button class="tabstrip__item" type="button" data-status="cancelled">已取消<span class="tabstrip__count" data-count="cancelled">0</span></button>
+              <button class="tabstrip__item" type="button" data-status="refunded">已退款<span class="tabstrip__count" data-count="refunded">0</span></button>
+              <button class="tabstrip__item" type="button" data-status="expired">已过期<span class="tabstrip__count" data-count="expired">0</span></button>
+            </div>
+
+            <div class="fbar">
+              <input class="input" type="search" id="order-search" placeholder="订单号 / 手机号 / 游客姓名"/>
+              <select class="select" id="order-park">
+                <option value="all">全部公园</option>
+                <option value="p2">黄杨河湿地公园</option>
+                <option value="p1">斗门水乡公园</option>
+                <option value="p3">霞山梯田营地</option>
+              </select>
+              <input class="input" type="date" id="order-date" aria-label="使用日期" style="width:150px"/>
+              <button class="btn btn--ghost btn--sm" type="button" id="order-clear">清除筛选</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-order-reload title="演示列表加载完成后的状态">演示 · 加载</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-order-fail title="演示列表加载失败与重试">演示 · 失败</button>
+              <span class="fbar__spacer"></span>
+              <span class="fbar__count">筛选结果 <b id="order-count">0</b> 条</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">订单号</th>
+                    <th scope="col">游客</th>
+                    <th scope="col">公园 · 营位</th>
+                    <th scope="col">使用时段</th>
+                    <th scope="col" class="is-num">金额</th>
+                    <th scope="col">状态</th>
+                    <th scope="col">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="order-rows"></tbody>
+              </table>
+            </div>
+            <div class="panel__foot">
+              <span>订单数据为演示 Mock，按创建时间倒序</span>
+              <span>共 <b id="order-total">0</b> 条</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-verify" aria-label="露营核销">
+          <div class="ad-page-head">
+            <div>
+              <h1 class="ad-page-head__title">露营核销</h1>
+              <p class="ad-page-head__desc">记录每一次露营订单扫码核销的动作与结果，包含失败尝试。核销员只能操作自己绑定的园区；活动票核销请在「活动管理 · 活动核销」中查看。</p>
+            </div>
+            <div class="ad-page-head__acts">
+              <button class="btn btn--secondary btn--sm" type="button" data-toast="已导出核销明细（演示，不生成文件）">
+                <svg class="icon icon--sm"><use href="#i-download"/></svg>导出明细
+              </button>
+            </div>
+          </div>
+
+          <div class="ad-note">
+            <svg class="icon"><use href="#i-info"/></svg>
+            <span class="ad-note__label">评审要点</span>
+            <p class="ad-note__text">
+              失败记录同样要留痕：<strong>跨园区、重复核销、已取消、已过期</strong>都会写入日志，便于事后核对。
+            </p>
+          </div>
+
+          <div class="panel panel--flush">
+            <div class="fbar">
+              <input class="input" type="search" id="verify-search" placeholder="订单号 / 核销码 / 核销员"/>
+              <select class="select" id="verify-park">
+                <option value="all">全部公园</option>
+                <option value="p2">黄杨河湿地公园</option>
+                <option value="p1">斗门水乡公园</option>
+                <option value="p3">霞山梯田营地</option>
+              </select>
+              <select class="select" id="verify-result">
+                <option value="all">全部结果</option>
+                <option value="ok">核销成功</option>
+                <option value="fail">核销失败</option>
+              </select>
+              <span class="fbar__spacer"></span>
+              <span class="fbar__count">共 <b id="verify-count">0</b> 条</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">核销时间</th>
+                    <th scope="col">订单号</th>
+                    <th scope="col">公园 · 营位</th>
+                    <th scope="col">核销员</th>
+                    <th scope="col">结果</th>
+                    <th scope="col">说明</th>
+                  </tr>
+                </thead>
+                <tbody id="verify-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-refunds" aria-label="退款管理">
+          <div class="entity-refunds" id="pk-refunds"></div>
+        </div>
+
+        <div class="pk-pane" id="pk-pane-report" aria-label="经营数据">
+          <div class="entity-report" id="pk-report"></div>
+        </div>
+
           </div>
         </div>
       </section>
 
       <!-- ==================== 03 地图版本与审批 ==================== -->
-      <section class="ad-view" data-view="versions" aria-label="地图版本与审批">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">地图版本与审批</h1>
-            <p class="ad-page-head__desc">编辑器保存的是草稿，提交后由审核员通过才对外生效。编辑与审核为两个角色。</p>
-          </div>
-          <div class="ad-page-head__acts">
-            <button class="btn btn--secondary btn--sm" type="button" data-view-jump="editor">
-              <svg class="icon icon--sm"><use href="#i-map"/></svg>打开编辑器
-            </button>
-          </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            同一公园同一时间<strong>只有一个生效版本</strong>；驳回必须填写原因，编辑器可据此继续修改后再提交。
-          </p>
-        </div>
-
-        <div class="split split--wide">
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">版本列表</span>
-              <span class="panel__sub">斗门水乡公园</span>
-              <div class="panel__tools">
-                <select class="select" id="ver-park" aria-label="切换公园" style="height:32px;font-size:var(--fs-caption)">
-                  <option value="p2">黄杨河湿地公园</option>
-                  <option value="p1">斗门水乡公园</option>
-                  <option value="p3">霞山梯田营地</option>
-                </select>
-              </div>
-            </div>
-            <div class="panel__body">
-              <div class="ver-list" id="ver-list"></div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">版本详情</span>
-              <span class="panel__sub" id="ver-detail-sub">V3 · 待审批</span>
-            </div>
-            <div class="panel__body" id="ver-detail"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 04 地图编辑器 ==================== -->
-      <section class="ad-view" data-view="editor" aria-label="地图编辑器">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">地图编辑器</h1>
-            <p class="ad-page-head__desc">在底图上框选营位、标注道路与设施，保存草稿后提交审批。营位编号需唯一。</p>
-          </div>
-          <div class="ad-page-head__acts">
-            <button class="btn btn--secondary btn--sm" type="button" data-toast="草稿已保存，尚未对外生效">
-              <svg class="icon icon--sm"><use href="#i-check"/></svg>保存草稿
-            </button>
-            <button class="btn btn--primary btn--sm" type="button" id="btn-submit-map">
-              提交审批<svg class="icon icon--sm"><use href="#i-arrow-right"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            选中「矩形营位」后在底图上点击即可放置营位（原型提供 3 处可放置区域），右侧属性面板可改编号与类型；
-            <strong>已售出订单的营位删除时必须二次确认</strong>。
-          </p>
-        </div>
-
-        <div class="editor">
-          <div class="editor__main panel">
-            <div class="editor__toolbar">
-              <label class="editor__park">
-                <span class="u-hide">编辑底图</span>
-                <select class="select select--sm" id="ed-park" aria-label="选择要编辑的公园底图">
-                  <option value="p2">黄杨河湿地公园</option>
-                  <option value="p1">斗门水乡公园</option>
-                  <option value="p3">霞山梯田营地</option>
-                </select>
-              </label>
-              <span class="toolbar__sep" aria-hidden="true"></span>
-              <div class="tool-group" role="group" aria-label="编辑工具">
-                <button class="tool is-active" type="button" data-tool="select">
-                  <svg class="icon icon--sm"><use href="#i-cursor"/></svg>选择
-                </button>
-                <button class="tool" type="button" data-tool="rect">
-                  <svg class="icon icon--sm"><use href="#i-square"/></svg>矩形营位
-                </button>
-                <button class="tool" type="button" data-tool="poly">
-                  <svg class="icon icon--sm"><use href="#i-polygon"/></svg>多边形营位
-                </button>
-              </div>
-              <span class="toolbar__sep" aria-hidden="true"></span>
-              <div class="tool-group" role="group" aria-label="设施标注">
-                <button class="tool tool--icon" type="button" data-tool="road" title="道路">
-                  <svg class="icon icon--sm"><use href="#i-road"/></svg><span class="u-hide">道路</span>
-                </button>
-                <button class="tool tool--icon" type="button" data-tool="gate" title="出入口">
-                  <svg class="icon icon--sm"><use href="#i-gate"/></svg><span class="u-hide">出入口</span>
-                </button>
-                <button class="tool tool--icon" type="button" data-tool="wc" title="卫生间">
-                  <svg class="icon icon--sm"><use href="#i-wc"/></svg><span class="u-hide">卫生间</span>
-                </button>
-              </div>
-              <span class="toolbar__sep" aria-hidden="true"></span>
-              <div class="tool-group" role="group" aria-label="底图缩放">
-                <button class="tool tool--icon" type="button" id="ed-zoom-out" title="缩小底图">
-                  <svg class="icon icon--sm"><use href="#i-zoom-out"/></svg><span class="u-hide">缩小</span>
-                </button>
-                <span class="editor__zoom" id="ed-zoom-val" aria-live="polite">×1.00</span>
-                <button class="tool tool--icon" type="button" id="ed-zoom-in" title="放大底图">
-                  <svg class="icon icon--sm"><use href="#i-zoom-in"/></svg><span class="u-hide">放大</span>
-                </button>
-                <button class="tool tool--icon" type="button" id="ed-zoom-fit" title="全览（适应画布）">
-                  <svg class="icon icon--sm"><use href="#i-refresh"/></svg><span class="u-hide">全览</span>
-                </button>
-              </div>
-              <span class="toolbar__sep" aria-hidden="true"></span>
-              <div class="tool-group">
-                <button class="tool tool--icon" type="button" id="btn-del-shape" title="删除选中">
-                  <svg class="icon icon--sm"><use href="#i-trash"/></svg><span class="u-hide">删除选中</span>
-                </button>
-              </div>
-              <span class="fbar__spacer"></span>
-              <span class="badge badge--wheat">草稿 V4</span>
-            </div>
-
-            <div class="editor__stage">
-              <div class="editor__canvas" id="editor-canvas" tabindex="0" role="application"
-                   aria-label="公园地图编辑器：拖动平移，滚轮或按钮缩放">
-                <div class="editor__pane" id="editor-pane">
-                  <img id="editor-img" src="../assets/img/park-map-2.svg" alt="黄杨河湿地公园底图"/>
-                  <svg viewBox="0 0 1120 240" preserveAspectRatio="none" id="editor-shapes" aria-label="营位图层"></svg>
-                </div>
-              </div>
-              <p class="editor__hint">
-                <svg class="icon icon--sm"><use href="#i-info"/></svg>
-                <span id="ed-hint-text">底图 1120 × 240 px，跨度 1.1 公里；拖动平移、滚轮或按钮缩放，营位坐标以底图像素存储。</span>
-                <span class="editor__count">共 <b id="ed-seat-count">40</b> 个营位</span>
-              </p>
-            </div>
-
-            <div class="editor__legend">
-              <span class="chart__key"><i class="chart__swatch"></i>普通营位</span>
-              <span class="chart__key"><i class="chart__swatch" style="background:var(--cyan-400)"></i>多边形营位</span>
-              <span class="chart__key"><i class="chart__swatch chart__swatch--alt"></i>当前选中</span>
-              <span class="chart__key editor__legend-note">A–E 五区为营区前缀：A 入口草坪 · B 芦苇观鸟 · C 亲水栈道 · D 林荫安静 · E 浅滩骑行</span>
-            </div>
-          </div>
-
-          <aside>
-            <div class="prop">
-              <div class="prop__head">
-                <svg class="icon icon--sm" style="color:var(--text-muted)"><use href="#i-sliders"/></svg>
-                <span class="prop__title">营位属性</span>
-                <span class="badge" id="prop-badge" style="margin-left:auto">未选中</span>
-              </div>
-              <div id="prop-body"></div>
-            </div>
-
-            <div class="panel">
-              <div class="panel__head"><span class="panel__title">图层</span></div>
-              <div class="panel__body">
-                <div class="layer-list">
-                  <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="seats"/>营位<i class="layer__swatch"></i></label>
-                  <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="road"/>道路<i class="layer__swatch layer__swatch--road"></i></label>
-                  <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="gate"/>出入口<i class="layer__swatch layer__swatch--gate"></i></label>
-                  <label class="layer"><input class="checkbox" type="checkbox" checked data-layer="wc"/>卫生间<i class="layer__swatch layer__swatch--wc"></i></label>
-                </div>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- ==================== 05 营位与价格 ==================== -->
-      <section class="ad-view" data-view="seats" aria-label="营位与价格">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">营位与价格</h1>
-            <p class="ad-page-head__desc">营位是下单的最小单位，一个订单只包含一个营位。价格<strong>只维护在营位上</strong>：基础价 + 周末 / 节假日加价，公园与场次层面不再单独定价。</p>
-          </div>
-          <div class="ad-page-head__acts">
-            <button class="btn btn--primary btn--sm" type="button" data-toast="原型：请在地图编辑器中新增营位">
-              <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增营位
-            </button>
-          </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            营位状态优先级：<strong>维护 / 锁定 &gt; 已约满 &gt; 剩余少量 &gt; 可预约</strong>。
-            维护中的营位不出现在小程序选位列表，但历史订单仍显示原营位名称。
-            价格改动<strong>只对新订单生效</strong>，已支付订单金额不变。
-          </p>
-        </div>
-
-        <div class="panel panel--flush">
-          <div class="fbar">
-            <select class="select" id="seat-park">
-              <option value="p2">黄杨河湿地公园</option>
-              <option value="p1">斗门水乡公园</option>
-              <option value="p3">霞山梯田营地</option>
-            </select>
-            <input class="input" type="search" id="seat-search" placeholder="搜索营位编号 / 名称"/>
-            <select class="select" id="seat-state">
-              <option value="all">全部状态</option>
-              <option value="ok">可预约</option>
-              <option value="maint">维护中</option>
-              <option value="locked">已锁定</option>
-            </select>
-            <span class="fbar__spacer"></span>
-            <span class="fbar__count">共 <b id="seat-count">0</b> 个营位</span>
-          </div>
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">营位编号</th>
-                  <th scope="col">名称</th>
-                  <th scope="col">类型</th>
-                  <th scope="col" class="is-num">容纳</th>
-                  <th scope="col" class="is-num">平日价（元/场）</th>
-                  <th scope="col" class="is-num">周末 / 节假日加价</th>
-                  <th scope="col">当前状态</th>
-                  <th scope="col">操作</th>
-                </tr>
-              </thead>
-              <tbody id="seat-rows"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 06 露营订单 ==================== -->
-      <section class="ad-view" data-view="orders" aria-label="露营订单">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">露营订单</h1>
-            <p class="ad-page-head__desc">仅展示<strong>公园露营</strong>订单。主题活动订单在「活动管理 · 活动订单」中处理，两套业务互不干扰；退款需在「退款管理」中按整单处理。</p>
-          </div>
-          <div class="ad-page-head__acts">
-            <button class="btn btn--secondary btn--sm" type="button" data-toast="已导出当前筛选结果（演示，不生成文件）">
-              <svg class="icon icon--sm"><use href="#i-download"/></svg>导出
-            </button>
-          </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            订单为<strong>单日 + 单时段 + 单营位</strong>；状态只允许「待支付 → 待使用 → 已核销」，以及待支付/待使用转「已取消 / 已退款」。
-            已核销订单不可退款，仅可登记线下补偿。
-          </p>
-        </div>
-
-        <div class="panel panel--flush">
-          <div class="tabstrip" id="order-tabs" role="tablist" aria-label="订单状态筛选">
-            <button class="tabstrip__item is-active" type="button" data-status="all">全部<span class="tabstrip__count" data-count="all">0</span></button>
-            <button class="tabstrip__item" type="button" data-status="unpaid">待支付<span class="tabstrip__count" data-count="unpaid">0</span></button>
-            <button class="tabstrip__item" type="button" data-status="unused">待使用<span class="tabstrip__count" data-count="unused">0</span></button>
-            <button class="tabstrip__item" type="button" data-status="used">已核销<span class="tabstrip__count" data-count="used">0</span></button>
-            <button class="tabstrip__item" type="button" data-status="cancelled">已取消<span class="tabstrip__count" data-count="cancelled">0</span></button>
-            <button class="tabstrip__item" type="button" data-status="refunded">已退款<span class="tabstrip__count" data-count="refunded">0</span></button>
-            <button class="tabstrip__item" type="button" data-status="expired">已过期<span class="tabstrip__count" data-count="expired">0</span></button>
-          </div>
-
-          <div class="fbar">
-            <input class="input" type="search" id="order-search" placeholder="订单号 / 手机号 / 游客姓名"/>
-            <select class="select" id="order-park">
-              <option value="all">全部公园</option>
-              <option value="p2">黄杨河湿地公园</option>
-              <option value="p1">斗门水乡公园</option>
-              <option value="p3">霞山梯田营地</option>
-            </select>
-            <input class="input" type="date" id="order-date" aria-label="使用日期" style="width:150px"/>
-            <button class="btn btn--ghost btn--sm" type="button" id="order-clear">清除筛选</button>
-            <button class="btn btn--ghost btn--sm" type="button" data-order-reload title="演示列表加载完成后的状态">演示 · 加载</button>
-            <button class="btn btn--ghost btn--sm" type="button" data-order-fail title="演示列表加载失败与重试">演示 · 失败</button>
-            <span class="fbar__spacer"></span>
-            <span class="fbar__count">筛选结果 <b id="order-count">0</b> 条</span>
-          </div>
-
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">订单号</th>
-                  <th scope="col">游客</th>
-                  <th scope="col">公园 · 营位</th>
-                  <th scope="col">使用时段</th>
-                  <th scope="col" class="is-num">金额</th>
-                  <th scope="col">状态</th>
-                  <th scope="col">操作</th>
-                </tr>
-              </thead>
-              <tbody id="order-rows"></tbody>
-            </table>
-          </div>
-          <div class="panel__foot">
-            <span>订单数据为演示 Mock，按创建时间倒序</span>
-            <span>共 <b id="order-total">0</b> 条</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 07 露营核销 ==================== -->
-      <section class="ad-view" data-view="verify" aria-label="露营核销">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">露营核销</h1>
-            <p class="ad-page-head__desc">记录每一次露营订单扫码核销的动作与结果，包含失败尝试。核销员只能操作自己绑定的园区；活动票核销请在「活动管理 · 活动核销」中查看。</p>
-          </div>
-          <div class="ad-page-head__acts">
-            <button class="btn btn--secondary btn--sm" type="button" data-toast="已导出核销明细（演示，不生成文件）">
-              <svg class="icon icon--sm"><use href="#i-download"/></svg>导出明细
-            </button>
-          </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            失败记录同样要留痕：<strong>跨园区、重复核销、已取消、已过期</strong>都会写入日志，便于事后核对。
-          </p>
-        </div>
-
-        <div class="panel panel--flush">
-          <div class="fbar">
-            <input class="input" type="search" id="verify-search" placeholder="订单号 / 核销码 / 核销员"/>
-            <select class="select" id="verify-park">
-              <option value="all">全部公园</option>
-              <option value="p2">黄杨河湿地公园</option>
-              <option value="p1">斗门水乡公园</option>
-              <option value="p3">霞山梯田营地</option>
-            </select>
-            <select class="select" id="verify-result">
-              <option value="all">全部结果</option>
-              <option value="ok">核销成功</option>
-              <option value="fail">核销失败</option>
-            </select>
-            <span class="fbar__spacer"></span>
-            <span class="fbar__count">共 <b id="verify-count">0</b> 条</span>
-          </div>
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">核销时间</th>
-                  <th scope="col">订单号</th>
-                  <th scope="col">公园 · 营位</th>
-                  <th scope="col">核销员</th>
-                  <th scope="col">结果</th>
-                  <th scope="col">说明</th>
-                </tr>
-              </thead>
-              <tbody id="verify-rows"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 08 退款管理 ==================== -->
-      <section class="ad-view" data-view="refunds" aria-label="退款管理">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">退款管理</h1>
-            <p class="ad-page-head__desc">按整单退款，不支持部分退。已核销、已过期订单不在退款范围。</p>
-          </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            退款规则待客户确认：建议<strong>使用前 24 小时可全额退，24 小时内退 50%，开始后不可退</strong>。
-            当前原型按「全额退」演示流程，规则可在此处确认后再实现。
-          </p>
-        </div>
-
-        <div class="panel panel--flush">
-          <div class="tabstrip" id="refund-tabs" role="tablist" aria-label="退款状态筛选">
-            <button class="tabstrip__item is-active" type="button" data-rstatus="pending">待处理<span class="tabstrip__count" data-rcount="pending">0</span></button>
-            <button class="tabstrip__item" type="button" data-rstatus="done">已退款<span class="tabstrip__count" data-rcount="done">0</span></button>
-            <button class="tabstrip__item" type="button" data-rstatus="rejected">已驳回<span class="tabstrip__count" data-rcount="rejected">0</span></button>
-          </div>
-          <div class="table-wrap">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">申请时间</th>
-                  <th scope="col">订单号</th>
-                  <th scope="col">游客</th>
-                  <th scope="col">公园 · 营位</th>
-                  <th scope="col">使用日期</th>
-                  <th scope="col" class="is-num">退款金额</th>
-                  <th scope="col">原因</th>
-                  <th scope="col">操作</th>
-                </tr>
-              </thead>
-              <tbody id="refund-rows"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 09 排期与库存 ==================== -->
-      <section class="ad-view" data-view="schedule" aria-label="排期与库存">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">排期与库存</h1>
-            <p class="ad-page-head__desc">按日期维护<strong>开放状态与库存</strong>。价格统一在「营位与价格」中按营位维护，本页只读取营位价格并展示当日价格区间。</p>
-          </div>
-          <div class="ad-page-head__acts">
-            <select class="select" id="sch-park" aria-label="选择公园" style="height:36px;font-size:var(--fs-caption)">
-              <option value="p2">黄杨河湿地公园</option>
-              <option value="p1">斗门水乡公园</option>
-              <option value="p3">霞山梯田营地</option>
-            </select>
-            <button class="btn btn--secondary btn--sm" type="button" data-modal="modal-batch">
-              <svg class="icon icon--sm"><use href="#i-sliders"/></svg>批量设置库存
-            </button>
-          </div>
-        </div>
-
-        <div class="ad-note">
-          <svg class="icon"><use href="#i-info"/></svg>
-          <span class="ad-note__label">评审要点</span>
-          <p class="ad-note__text">
-            价格<strong>只来自营位</strong>（营位基础价 + 周末 / 节假日加价），本页不再设置价格，避免同一营位出现两套价格。
-            库存与开放状态改动<strong>只对新订单生效</strong>，已支付订单不受影响；锁定或售罄时日历给出明确标记。
-          </p>
-        </div>
-
-        <div class="split">
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">排期日历</span>
-              <div class="panel__tools">
-                <button class="ad-icon-btn" type="button" id="sch-prev" title="上一个月" aria-label="上一个月">
-                  <svg class="icon icon--sm"><use href="#i-arrow-left"/></svg>
-                </button>
-                <span class="cal__month" id="sch-month">2026年3月</span>
-                <button class="ad-icon-btn" type="button" id="sch-next" title="下一个月" aria-label="下一个月">
-                  <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg>
-                </button>
-              </div>
-            </div>
-            <div class="cal">
-              <div class="cal__week" aria-hidden="true">
-                <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
-              </div>
-              <div class="cal__grid" id="sch-grid"></div>
-              <div class="cal__legend">
-                <span class="chart__key"><i class="chart__swatch"></i>可预约</span>
-                <span class="chart__key"><i class="chart__swatch chart__swatch--alt"></i>周末（营位加价）</span>
-                <span class="chart__key"><i class="chart__swatch" style="background:var(--rust-500)"></i>已约满</span>
-                <span class="chart__key"><i class="chart__swatch" style="background:var(--ink-300)"></i>已锁定</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">当日时段与库存</span>
-              <span class="panel__sub" id="sch-day-label">3 月 16 日 · 周一</span>
-            </div>
-            <div class="panel__body">
-              <div class="kv kv--list u-mb-3">
-                <div class="kv__row">
-                  <span class="kv__key">营位价格区间</span>
-                  <span class="kv__val" id="sch-price-range">¥68 – ¥188</span>
-                </div>
-                <div class="kv__row">
-                  <span class="kv__key">价格来源</span>
-                  <span class="kv__val" id="sch-price-source">营位与价格 · 只读</span>
-                </div>
-              </div>
-
-              <div class="slot-row">
-                <div>
-                  <div class="slot-row__name">整日场</div>
-                  <div class="slot-row__range">08:00 – 20:00</div>
-                </div>
-                <span class="badge badge--leaf">启用</span>
-                <input class="input" type="text" id="sch-stock" value="12" aria-label="整日场可约营位数"/>
-              </div>
-              <div class="slot-row">
-                <div>
-                  <div class="slot-row__name">上午场</div>
-                  <div class="slot-row__range">08:00 – 13:00</div>
-                </div>
-                <span class="badge badge--neutral">未启用</span>
-                <input class="input" type="text" value="0" aria-label="上午场可约营位数" disabled/>
-              </div>
-              <div class="slot-row">
-                <div>
-                  <div class="slot-row__name">下午场</div>
-                  <div class="slot-row__range">13:00 – 18:00</div>
-                </div>
-                <span class="badge badge--neutral">未启用</span>
-                <input class="input" type="text" value="0" aria-label="下午场可约营位数" disabled/>
-              </div>
-
-              <div class="form-hint">
-                <svg class="icon icon--sm"><use href="#i-warning"/></svg>
-                整日场与分时场互斥。启用分时场会关闭整日场，并清空已按整日场创建的未支付订单。
-              </div>
-
-              <button class="btn btn--primary btn--block btn--sm u-mt-4" type="button" id="sch-save">保存当日库存</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 10 经营数据 ==================== -->
-      <section class="ad-view" data-view="report" aria-label="经营数据">
-        <div class="ad-page-head">
-          <div>
-            <h1 class="ad-page-head__title">经营数据</h1>
-            <p class="ad-page-head__desc">按园区、时段查看订单量与营收，用于评估定价与排期策略。</p>
-          </div>
-          <div class="ad-page-head__acts">
-            <input class="input" type="date" value="2026-03-01" aria-label="开始日期" style="width:150px;height:36px;font-size:var(--fs-caption)"/>
-            <span class="u-muted u-xs">至</span>
-            <input class="input" type="date" value="2026-03-31" aria-label="结束日期" style="width:150px;height:36px;font-size:var(--fs-caption)"/>
-            <button class="btn btn--secondary btn--sm" type="button" data-toast="报表导出为演示占位，未生成文件">
-              <svg class="icon icon--sm"><use href="#i-download"/></svg>导出报表
-            </button>
-          </div>
-        </div>
-
-        <div class="stat-grid">
-          <div class="stat">
-            <div class="stat__label">订单总量</div>
-            <div class="stat__value"><span data-countup="1426" data-comma>1,426</span><small>单</small></div>
-            <div class="stat__foot"><span class="stat__delta stat__delta--up">+22.4%</span><span>环比上月</span></div>
-          </div>
-          <div class="stat">
-            <div class="stat__label">营收合计</div>
-            <div class="stat__value">¥ <span data-countup="208530" data-comma>208,530</span></div>
-            <div class="stat__foot"><span class="stat__delta stat__delta--up">+16.8%</span><span>环比上月</span></div>
-          </div>
-          <div class="stat">
-            <div class="stat__label">核销率</div>
-            <div class="stat__value">92.6<small>%</small></div>
-            <div class="stat__foot"><span class="stat__delta stat__delta--down">-1.2%</span><span>未核销 106 单</span></div>
-          </div>
-          <div class="stat">
-            <div class="stat__label">退款率</div>
-            <div class="stat__value"><span data-countup="3.4">3.4</span><small>%</small></div>
-            <div class="stat__foot"><span>48 单 · ¥7,120</span></div>
-          </div>
-        </div>
-
-        <div class="split split--even">
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">营收趋势</span>
-              <span class="panel__sub">3 月 1 日 – 3 月 31 日</span>
-            </div>
-            <div class="panel__body">
-              <div class="chart" id="chart-revenue"></div>
-              <div class="chart__legend">
-                <span class="chart__key"><i class="chart__swatch chart__swatch--line"></i>日营收（元）</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">园区订单对比</span>
-              <span class="panel__sub">按订单量</span>
-            </div>
-            <div class="panel__body">
-              <div class="chart" id="chart-park"></div>
-              <div class="chart__legend">
-                <span class="chart__key"><i class="chart__swatch"></i>本周</span>
-                <span class="chart__key"><i class="chart__swatch chart__swatch--alt"></i>上周</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="split split--even">
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">时段分布</span>
-              <span class="panel__sub">订单占比</span>
-            </div>
-            <div class="panel__body">
-              <div class="chart" id="chart-slot"></div>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel__head">
-              <span class="panel__title">营位销量 Top 5</span>
-              <span class="panel__sub">近 30 日</span>
-            </div>
-            <div class="panel__body">
-              <div class="rank-list" id="top-seats"></div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- ==================== 11 活动管理 ==================== -->
       <section class="ad-view" data-view="acts" aria-label="活动管理">
         <div class="ad-page-head">
           <div>
             <h1 class="ad-page-head__title">活动管理</h1>
-            <p class="ad-page-head__desc">主题活动是独立业务线，与公园露营完全分开：维护活动内容（封面配图、描述、介绍、标签、相册）、票种与库存、日期与场次排期，并查看活动预约订单与现场核销记录。<strong>「我有一亩田」是平台主打主题活动，需在首页重点展示。</strong></p>
+            <p class="ad-page-head__desc">这里只负责<strong>选择活动</strong>。每个活动都有自己独立的管理页，内容与配图、票种与库存、日期与场次、预约规则与声明、核销员、活动订单与核销记录全部在该活动页内完成，互不影响。<strong>「我有一亩田」是平台主打主题活动，需在首页重点展示。</strong></p>
           </div>
           <div class="ad-page-head__acts">
-            <button class="btn btn--secondary btn--sm" type="button" data-toast="已导出活动票务明细（演示，不生成文件）">
-              <svg class="icon icon--sm"><use href="#i-download"/></svg>导出票务数据
-            </button>
             <button class="btn btn--primary btn--sm" type="button" id="act-create">
               <svg class="icon icon--sm"><use href="#i-plus"/></svg>新建活动
             </button>
@@ -1081,9 +1129,10 @@
           <svg class="icon"><use href="#i-info"/></svg>
           <span class="ad-note__label">评审要点</span>
           <p class="ad-note__text">
-            活动预约流程为<strong>选日期 → 选票种与数量 → 提交并支付 → 现场核销</strong>。
-            一个活动订单对应 1 个日期与 1 个场次，可购买多个票种，合计不超过限购张数。
-            需与客户确认：票种是否按人群分别定价、库存是否按日期单独设置、包场方案是否走线下合同。
+            活动预约流程为<strong>选日期 → 选票种与数量 → 提交并支付 → 现场核销</strong>；票种单价可设为 <strong>0 元（免费票）</strong>，
+            免费活动在确认后直接生成核销码、不发起支付。活动管理员由系统管理员指派（可为现有后台用户或新增用户），
+            再由活动管理员按<strong>手机号</strong>添加核销员；核销员无需后台账号，登录小程序即可在工作台核销。
+            <br/>点任一活动的「进入管理」即进入该活动的独立页面，页面顶部可随时切换到另一个活动。
           </p>
         </div>
 
@@ -1123,7 +1172,7 @@
               <span class="stat__icon stat__icon--cyan"><svg class="icon icon--sm"><use href="#i-scan"/></svg></span>
             </div>
             <div class="stat__foot">
-              <span>活动开始前 24 小时可免费取消</span>
+              <span>退改按各活动的预约规则计算</span>
             </div>
           </div>
 
@@ -1142,120 +1191,564 @@
         </div>
 
         <div class="panel panel--flush">
-          <div class="tabstrip" id="act-tabs" role="tablist" aria-label="活动管理分区">
-            <button class="tabstrip__item is-active" type="button" role="tab" data-pane="tickets">活动内容与票种<span class="tabstrip__count" data-acount="tickets">0</span></button>
-            <button class="tabstrip__item" type="button" role="tab" data-pane="orders">活动订单<span class="tabstrip__count" data-acount="orders">0</span></button>
-            <button class="tabstrip__item" type="button" role="tab" data-pane="verify">活动核销<span class="tabstrip__count" data-acount="verify">0</span></button>
-          </div>
-
           <div class="fbar">
-            <input class="input" type="search" id="act-search" placeholder="活动名称 / 票种 / 订单号 / 联系人"/>
-            <select class="select" id="act-park" aria-label="活动所属公园">
-              <option value="all">全部公园</option>
-              <option value="p2">黄杨河湿地公园</option>
-              <option value="p1">斗门水乡公园</option>
-              <option value="p3">霞山梯田营地</option>
+            <input class="input" type="search" id="act-search" placeholder="活动名称 / 标签 / 票种"/>
+            <select class="select" id="act-cat" aria-label="活动分类">
+              <option value="all">全部分类</option>
+              <option value="平台主打">平台主打</option>
+              <option value="亲子">亲子</option>
+              <option value="自然">自然</option>
+              <option value="手作">手作</option>
+              <option value="夜游">夜游</option>
+              <option value="研学">研学</option>
             </select>
             <button class="btn btn--ghost btn--sm" type="button" id="act-clear">清除筛选</button>
             <span class="fbar__spacer"></span>
-            <span class="fbar__count">筛选结果 <b id="act-count">0</b> 条</span>
+            <span class="fbar__count">共 <b id="act-count">0</b> 个活动</span>
           </div>
 
-          <div class="act-pane is-active" id="act-pane-tickets">
-            <div class="act-block">
-              <div class="act-block__head">
-                <h2 class="act-block__title">活动内容与配图</h2>
-                <span class="act-block__hint">封面、描述、介绍、标签与相册同步到小程序活动详情页；带「重点展示」标记的活动排在小程序首页最前面</span>
-              </div>
-              <div class="act-cards" id="act-cards"></div>
-            </div>
-
-            <div class="act-block__head act-block__head--sub">
-              <h2 class="act-block__title">票种与库存</h2>
-              <span class="act-block__hint">按票种设置单价与库存，可单独停售；日期与场次在「日期」中维护</span>
-            </div>
-
-            <div class="table-wrap">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th scope="col">活动</th>
-                    <th scope="col">公园 · 场次</th>
-                    <th scope="col">票种</th>
-                    <th scope="col" class="is-num">单价</th>
-                    <th scope="col" class="is-num">库存</th>
-                    <th scope="col" class="is-num">已售</th>
-                    <th scope="col">限购</th>
-                    <th scope="col">状态</th>
-                    <th scope="col">操作</th>
-                  </tr>
-                </thead>
-                <tbody id="act-ticket-rows"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="table-wrap act-pane" id="act-pane-orders">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">订单号</th>
-                  <th scope="col">联系人</th>
-                  <th scope="col">活动 · 票种</th>
-                  <th scope="col">参与日期</th>
-                  <th scope="col" class="is-num">张数</th>
-                  <th scope="col" class="is-num">金额</th>
-                  <th scope="col">状态</th>
-                  <th scope="col">操作</th>
-                </tr>
-              </thead>
-              <tbody id="act-order-rows"></tbody>
-            </table>
-          </div>
-
-          <div class="table-wrap act-pane" id="act-pane-verify">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">核销时间</th>
-                  <th scope="col">订单号</th>
-                  <th scope="col">活动</th>
-                  <th scope="col">票种</th>
-                  <th scope="col" class="is-num">张数</th>
-                  <th scope="col">核销员</th>
-                </tr>
-              </thead>
-              <tbody id="act-verify-rows"></tbody>
-            </table>
-          </div>
+          <div class="act-cards act-cards--page" id="act-cards"></div>
 
           <div class="panel__foot">
-            <span>票种与日期排期为演示 Mock，保存后仅影响当前原型</span>
-            <span>共 <b id="act-total">0</b> 条</span>
+            <span>每个活动都是独立管理页：点「进入管理」维护内容、票种、日期、预约规则、核销员与订单</span>
+            <span>共 <b id="act-total">0</b> 个活动</span>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 12 核销员与权限 ==================== -->
-      <section class="ad-view" data-view="staff" aria-label="核销员与权限">
+      <!-- ==================== 12 活动工作台（每个活动独立页面） ==================== -->
+      <section class="ad-view" data-view="act" aria-label="活动工作台">
+        <div class="ws-head">
+          <div class="ws-head__main">
+            <button class="link-btn ws-back" type="button" data-view-jump="acts">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>返回活动列表
+            </button>
+            <div class="ws-id">
+              <img class="ws-id__cover" id="ae-cover-thumb" src="../assets/img/activity-cover.svg" alt=""/>
+              <div>
+                <h1 class="ws-id__title" id="ae-title">活动</h1>
+                <p class="ws-id__meta" id="ae-sub">—</p>
+              </div>
+            </div>
+          </div>
+          <div class="ws-head__acts">
+            <label class="ws-switch" for="ae-switch">
+              <span>切换活动</span>
+              <select class="select" id="ae-switch" aria-label="切换当前管理的活动"></select>
+            </label>
+              <button class="btn btn--secondary btn--sm" type="button" id="ae-export">
+                <svg class="icon icon--sm"><use href="#i-download"/></svg>导出票务数据
+              </button>
+              <button class="btn btn--danger-solid btn--sm" type="button" id="ae-toggle-status"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-warning"/></svg>下架活动</button>
+          </div>
+        </div>
+
+        <div class="ws-kpis">
+          <div class="ws-kpi"><span>已售门票</span><b id="ae-kpi-sold">0</b></div>
+          <div class="ws-kpi"><span>剩余可售</span><b id="ae-kpi-left">0</b></div>
+          <div class="ws-kpi"><span>待核销</span><b id="ae-kpi-pending">0</b></div>
+          <div class="ws-kpi"><span>活动营收</span><b id="ae-kpi-revenue">¥0</b></div>
+        </div>
+
+        <div class="panel panel--flush">
+          <div class="tabstrip" id="ae-tabs" role="tablist" aria-label="活动管理分区">
+            <button class="tabstrip__item is-active" type="button" role="tab" data-aetab="content">内容与配图</button>
+            <button class="tabstrip__item" type="button" role="tab" data-aetab="tiers">票种与库存</button>
+            <button class="tabstrip__item" type="button" role="tab" data-aetab="dates">日期与场次</button>
+            <button class="tabstrip__item" type="button" role="tab" data-aetab="team">预约规则与核销员<span class="tabstrip__count" id="ae-count-verifiers">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-aetab="orders">活动订单<span class="tabstrip__count" id="ae-order-count">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-aetab="verify">活动核销<span class="tabstrip__count" id="ae-verify-count">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-aetab="refunds">退款管理<span class="tabstrip__count" id="ae-count-refunds">0</span></button>
+            <button class="tabstrip__item" type="button" role="tab" data-aetab="report">经营数据</button>
+          </div>
+
+          <div class="ws-body">
+            <div class="edit-layout" id="ae-layout">
+              <div class="edit-layout__main">
+                <div class="ae-pane is-active" id="ae-pane-content">
+                  <div class="form-grid">
+                    <div class="field field--full">
+                      <label class="field__label" for="ae-name">活动名称<span class="field__req">*</span></label>
+                      <input class="input" id="ae-name" type="text" placeholder="如：春耕插秧体验"/>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="ae-cat">活动分类</label>
+                      <select class="select" id="ae-cat">
+                        <option>平台主打</option>
+                        <option>亲子</option>
+                        <option>自然</option>
+                        <option>手作</option>
+                        <option>夜游</option>
+                        <option>研学</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="ae-place">活动地点</label>
+                      <input class="input" id="ae-place" type="text" maxlength="30" placeholder="如：斗门水乡公园 · 示范稻田"/>
+                      <span class="field__hint">自由填写，展示在小程序活动详情与订单里；活动不绑定公园</span>
+                    </div>
+                    <div class="field">
+                      <span class="field__label">活动状态</span>
+                      <div class="auto-status">
+                        <span class="badge badge--leaf" id="ae-state-pill">进行中</span>
+                        <span class="auto-status__desc">由「是否上架」与「日期与场次」自动得出，不能在此手动设置</span>
+                      </div>
+                    </div>
+                    <div class="field field--full">
+                      <label class="field__label">封面配图</label>
+                      <div class="img-pick" id="ae-cover-pick" role="group" aria-label="选择活动封面"></div>
+                    </div>
+                    <div class="field field--full">
+                      <label class="field__label">配图相册<span class="edit-sec__badge" id="ae-gallery-count">0/6</span></label>
+                      <div class="img-pick" id="ae-gallery-pick" role="group" aria-label="选择活动相册配图"></div>
+                    </div>
+                    <div class="field field--full">
+                      <label class="field__label" for="ae-desc">一句话描述<span class="field__req">*</span></label>
+                      <input class="input" id="ae-desc" type="text" maxlength="60" placeholder="如：跟着农人下田插秧，含秧苗与工具。"/>
+                      <span class="field__hint"><span id="ae-desc-count">0</span>/60 · 活动列表卡片说明</span>
+                    </div>
+                    <div class="field field--full">
+                      <label class="field__label" for="ae-intro">活动介绍</label>
+                      <textarea class="textarea" id="ae-intro" rows="5" maxlength="500" placeholder="活动流程、包含内容、适合人群、注意事项"></textarea>
+                      <span class="field__hint"><span id="ae-intro-count">0</span>/500 · 详情页「活动介绍」段落</span>
+                    </div>
+                    <div class="field field--full">
+                      <label class="field__label">活动标签</label>
+                      <div class="chip-pick" id="ae-tags" role="group" aria-label="选择活动标签"></div>
+                      <span class="field__hint">最多 5 个，如「亲子」「含工具」。</span>
+                    </div>
+                  </div>
+                  <div class="edit-row">
+                    <button class="btn btn--primary btn--sm" type="button" id="ae-save-content">保存内容与配图</button>
+                    <span class="edit-row__hint" id="ae-content-state">—</span>
+                  </div>
+                </div>
+
+                <div class="ae-pane" id="ae-pane-tiers">
+                  <p class="edit-sec__hint">票种按人群或组合定价；已售张数不可修改。<strong>单价填 0 即为免费票</strong>：小程序显示「免费」，确认预约后直接生成核销码，不发起支付。</p>
+
+                  <section class="edit-sec edit-sec--sell">
+                    <h3 class="edit-sec__title">销售规则</h3>
+                    <div class="form-grid">
+                      <div class="field">
+                        <label class="field__label" for="ae-limit">每单限购（张）</label>
+                        <input class="input" id="ae-limit" type="number" min="1" max="20" step="1"/>
+                        <span class="field__hint">同一订单可跨票种，合计不超过此张数</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="ae-stock">每场库存上限</label>
+                        <input class="input" id="ae-stock" type="number" min="1" step="1"/>
+                        <span class="field__hint">单场所有票种合计上限；下表各票种库存单独计量</span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <div class="table-wrap">
+                    <table class="table table--form">
+                      <thead>
+                        <tr>
+                          <th scope="col">票种名称</th>
+                          <th scope="col" class="is-num">单价（元）</th>
+                          <th scope="col" class="is-num">库存</th>
+                          <th scope="col" class="is-num">已售</th>
+                          <th scope="col">状态</th>
+                          <th scope="col">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ae-tier-rows"></tbody>
+                    </table>
+                  </div>
+                  <div class="edit-row">
+              <span class="edit-row__hint" id="ae-tier-saved"></span>
+              <span class="fbar__spacer"></span>
+              <button class="btn btn--primary btn--sm" type="button" id="ae-save-tiers">保存票种与库存</button>
+                    <button class="btn btn--secondary btn--sm" type="button" id="ae-add-tier">
+                      <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增票种
+                    </button>
+                    <span class="edit-row__hint" id="ae-tier-sum">—</span>
+                  </div>
+                </div>
+
+                <div class="ae-pane" id="ae-pane-dates">
+                  <p class="edit-sec__hint">每个日期可设置独立场次与停售状态；停售后该日期在小程序上不可选，已售订单不受影响。</p>
+                  <div class="table-wrap">
+                    <table class="table table--form">
+                      <thead>
+                        <tr>
+                          <th scope="col">日期</th>
+                          <th scope="col">场次时间</th>
+                          <th scope="col">状态</th>
+                          <th scope="col">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ae-date-rows"></tbody>
+                    </table>
+                  </div>
+                  <div class="edit-row">
+              <span class="edit-row__hint" id="ae-date-saved"></span>
+              <span class="fbar__spacer"></span>
+              <button class="btn btn--primary btn--sm" type="button" id="ae-save-dates">保存日期与场次</button>
+                    <button class="btn btn--secondary btn--sm" type="button" id="ae-add-date">
+                      <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增日期
+                    </button>
+                    <span class="edit-row__hint" id="ae-date-sum">—</span>
+                  </div>
+                </div>
+
+                <div class="ae-pane" id="ae-pane-team">
+                  <p class="edit-sec__hint">下表的所有规则与声明<strong>只对本活动生效</strong>，其他活动 / 营地各自独立配置。</p>
+
+                  <section class="edit-sec">
+                    <h3 class="edit-sec__title">预约规则</h3>
+                    <div class="form-grid">
+                      <div class="field">
+                        <label class="field__label" for="ae-pay">支付超时（分钟）</label>
+                        <input class="input" id="ae-pay" type="number" min="5" max="30" step="1"/>
+                        <span class="field__hint">未支付订单保留在此时间内</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="ae-cancel">免费取消（开场前小时）</label>
+                        <input class="input" id="ae-cancel" type="number" min="0" max="72" step="1"/>
+                        <span class="field__hint">同步更新本活动下单页与订单详情的退改文案</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label">签署方式</label>
+                        <div class="segmented" id="ae-sign-mode">
+                          <button class="segmented__btn" type="button" data-aesign="check">仅勾选确认</button>
+                          <button class="segmented__btn is-active" type="button" data-aesign="hand">勾选 + 手写签名</button>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label">签署要求</label>
+                        <label class="switch">
+                          <input type="checkbox" id="ae-required">
+                          <span class="switch__text">必须签署后才能提交</span>
+                        </label>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="edit-sec edit-sec--verifiers">
+                    <h3 class="edit-sec__title">核销员与管理员<span class="edit-sec__badge" id="ae-team-count">0 人</span></h3>
+
+                    <div class="team-block">
+                      <div class="team-block__head">
+                        <span class="team-block__label">活动管理员<span class="team-block__badge" id="ae-admin-count">0 人</span></span>
+                        <span class="team-block__note">由系统管理员在「系统 → 用户管理」分配，可维护本活动内容与本页核销员</span>
+                      </div>
+                      <div class="team-chips" id="ae-admin-chips"></div>
+                    </div>
+
+                    <div class="team-block">
+                      <div class="team-block__head">
+                        <span class="team-block__label">核销员<span class="team-block__badge" id="ae-verifier-count">0 人</span></span>
+                        <span class="team-block__note">按手机号添加；核销员用该手机号登录小程序，在「核销工作台」选择本活动核销</span>
+                      </div>
+                      <div class="team-chips" id="ae-verifier-chips"></div>
+                      <div class="team-add u-mt-2">
+                        <input class="input input--sm" type="tel" inputmode="numeric" maxlength="11" id="ae-verifier-phone" placeholder="11 位手机号" aria-label="活动核销员手机号"/>
+                        <input class="input input--sm" type="text" maxlength="20" id="ae-verifier-name" placeholder="姓名" aria-label="活动核销员姓名"/>
+                        <button class="btn btn--secondary btn--sm" type="button" id="ae-verifier-add">添加核销员</button>
+                      </div>
+                      <p class="field__hint" id="ae-verifier-hint">已存在的用户会自动显示姓名，无需重复填写。</p>
+                    </div>
+                  </section>
+
+                  <section class="edit-sec">
+                    <h3 class="edit-sec__title">声明内容</h3>
+                    <div class="field">
+                      <div class="u-row u-row--between">
+                        <label class="switch">
+                          <input type="checkbox" id="ae-disclaimer-on">
+                          <span class="switch__text">启用免责声明</span>
+                        </label>
+                        <span class="u-micro u-faint" id="ae-disclaimer-count">0/400</span>
+                      </div>
+                      <textarea class="textarea u-mt-2" id="ae-disclaimer-text" rows="5" maxlength="400" placeholder="每行一条，小程序按条展示"></textarea>
+                    </div>
+
+                    <div class="field u-mt-5">
+                      <div class="u-row u-row--between">
+                        <label class="switch">
+                          <input type="checkbox" id="ae-health-on">
+                          <span class="switch__text">启用身体状况声明</span>
+                        </label>
+                        <span class="u-micro u-faint" id="ae-health-count">0/400</span>
+                      </div>
+                      <textarea class="textarea u-mt-2" id="ae-health-text" rows="5" maxlength="400" placeholder="每行一条，例如既往病史、急性病症期与随行要求"></textarea>
+                    </div>
+                  </section>
+
+                  <div class="edit-row">
+                    <button class="btn btn--primary btn--sm" type="button" id="ae-save-team">保存预约规则与声明</button>
+                    <span class="edit-row__hint">核销员的添加与移除即时生效</span>
+                  </div>
+                </div>
+
+                <div class="ae-pane" id="ae-pane-orders">
+                  <p class="edit-sec__hint">只显示本活动的预约订单：票种、参与日期与核销状态各自独立，退款与营地订单不混入。</p>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th scope="col">订单号</th>
+                          <th scope="col">联系人</th>
+                          <th scope="col">票种</th>
+                          <th scope="col">参与日期</th>
+                          <th scope="col" class="is-num">张数</th>
+                          <th scope="col" class="is-num">金额</th>
+                          <th scope="col">状态</th>
+                          <th scope="col">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ae-order-rows"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="ae-pane" id="ae-pane-verify">
+                  <p class="edit-sec__hint">核销员在小程序「核销工作台」选择本活动后扫码，记录实时回写到这里；跨活动或重复核销会被拦截。</p>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th scope="col">核销时间</th>
+                          <th scope="col">订单号</th>
+                          <th scope="col">票种</th>
+                          <th scope="col" class="is-num">张数</th>
+                          <th scope="col">核销员</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ae-verify-rows"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="ae-pane" id="ae-pane-refunds">
+                  <div class="entity-refunds" id="ae-refunds"></div>
+                </div>
+
+                <div class="ae-pane" id="ae-pane-report">
+                  <div class="entity-report" id="ae-report"></div>
+                </div>
+
+
+                </div>
+
+              <aside class="edit-layout__aside" id="ae-preview">
+                <div class="edit-sec__title">小程序预览</div>
+                <div class="mp-prev">
+                  <div class="mp-prev__cover">
+                    <img id="ae-prev-img" src="../assets/img/activity-cover.svg" alt=""/>
+                  </div>
+                  <div class="mp-prev__body">
+                    <div class="mp-prev__title" id="ae-prev-name">—</div>
+                    <div class="mp-prev__meta" id="ae-prev-meta">—</div>
+                    <p class="mp-prev__desc" id="ae-prev-desc">—</p>
+                    <div class="mp-prev__tags" id="ae-prev-tags"></div>
+                    <div class="mp-prev__tickets" id="ae-prev-tickets"></div>
+                    <div class="mp-prev__dates" id="ae-prev-dates">—</div>
+                  </div>
+                </div>
+                <div class="form-hint u-mt-3">
+                  <svg class="icon icon--sm"><use href="#i-info"/></svg>
+                  保存后小程序活动列表与详情页同步更新。
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== 11 首页装修 ==================== -->
+      <section class="ad-view" data-view="home" aria-label="小程序首页装修">
         <div class="ad-page-head">
           <div>
-            <h1 class="ad-page-head__title">核销员与权限</h1>
-            <p class="ad-page-head__desc">核销员必须绑定园区，只能核销本园区的订单；跨园区扫码会被拒绝并留痕。</p>
+            <h1 class="ad-page-head__title">小程序首页装修</h1>
+            <p class="ad-page-head__desc">背景图、标题文案、整体配色与首页模块由<strong>系统管理员</strong>统一配置，保存后小程序首页立即生效。</p>
           </div>
           <div class="ad-page-head__acts">
-            <button class="btn btn--primary btn--sm" type="button" data-drawer="drawer-staff">
-              <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增核销员
+            <button class="btn btn--ghost btn--sm" type="button" id="hc-reset">
+              <svg class="icon icon--sm"><use href="#i-refresh"/></svg>恢复默认
+            </button>
+            <button class="btn btn--primary btn--sm" type="button" id="hc-save">
+              <svg class="icon icon--sm"><use href="#i-check"/></svg>保存并发布
             </button>
           </div>
         </div>
 
+        <div class="ad-note">
+          <svg class="icon"><use href="#i-info"/></svg>
+          <span class="ad-note__label">评审要点</span>
+          <p class="ad-note__text">
+            可配置范围限定在<strong>视觉与文案</strong>：背景图、标题、整体配色与模块显隐。「主题活动 / 公园露营」两条业务主入口与底部 Tab
+            不开放配置，避免运营误操作导致下单路径断裂；三条内容模块<strong>至少保留一条</strong>。
+          </p>
+        </div>
+
         <div class="split split--wide">
+          <div>
+            <div class="panel">
+              <div class="panel__head">
+                <span class="panel__title">品牌区内容</span>
+                <span class="panel__sub">显示在小程序首页顶部</span>
+              </div>
+              <div class="panel__body">
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label class="field__label" for="hc-title">主标题<span class="field__req">*</span></label>
+                    <input class="input" id="hc-title" type="text" maxlength="16" placeholder="如：把周末，种进田野里。">
+                    <span class="field__hint"><span id="hc-title-count">0</span>/16 · 建议 8–12 个字，过长会在小程序内换行</span>
+                  </div>
+                  <div class="field field--full">
+                    <label class="field__label" for="hc-label">顶部标签</label>
+                    <input class="input" id="hc-label" type="text" maxlength="24" placeholder="如：斗留位 · 本季推荐">
+                  </div>
+                  <div class="field field--full">
+                    <label class="field__label" for="hc-desc">说明文案</label>
+                    <textarea class="textarea" id="hc-desc" rows="2" maxlength="60" placeholder="一句话说明首页推荐内容"></textarea>
+                    <span class="field__hint"><span id="hc-desc-count">0</span>/60</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="hc-cta">主按钮文案</label>
+                    <input class="input" id="hc-cta" type="text" maxlength="10" placeholder="预约我有一亩田">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="hc-scrim">背景遮罩浓度 <span id="hc-scrim-val" class="u-mono">46%</span></label>
+                    <input class="decor-range" id="hc-scrim" type="range" min="0" max="90" step="2" value="46">
+                    <span class="field__hint">浓度越高文字越清晰，背景越暗</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel u-mt-4">
+              <div class="panel__head">
+                <span class="panel__title">背景图</span>
+                <span class="panel__sub">16:9 · 建议暗色实拍</span>
+              </div>
+              <div class="panel__body">
+                <div class="img-pick" id="hc-bg-pick" role="group" aria-label="选择首页背景图"></div>
+                <p class="field__hint u-mt-2">三张预置背景为示意素材；正式项目接入素材库后可直接上传替换，主文案始终叠加在遮罩之上。</p>
+              </div>
+            </div>
+
+            <div class="panel u-mt-4">
+              <div class="panel__head">
+                <span class="panel__title">整体配色</span>
+                <span class="panel__sub">取自设计令牌，不新增颜色</span>
+              </div>
+              <div class="panel__body">
+                <div class="palette-pick" id="hc-palette" role="radiogroup" aria-label="选择整体配色"></div>
+                <p class="field__hint u-mt-3">切换后小程序内的主按钮、标签、选中态与强调文字同步换色；价格与危险提示保持原有语义色。</p>
+              </div>
+            </div>
+
+            <div class="panel u-mt-4">
+              <div class="panel__head">
+                <span class="panel__title">首页模块</span>
+                <span class="panel__sub">至少保留一条</span>
+              </div>
+              <div class="panel__body">
+                <div class="decor-toggles">
+                  <label class="switch">
+                    <input type="checkbox" id="hc-mod-entries">
+                    <span class="switch__text">快捷入口（主题活动 / 公园露营）</span>
+                  </label>
+                  <label class="switch">
+                    <input type="checkbox" id="hc-mod-parks">
+                    <span class="switch__text">附近可约公园</span>
+                  </label>
+                  <label class="switch">
+                    <input type="checkbox" id="hc-mod-acts">
+                    <span class="switch__text">本周活动</span>
+                  </label>
+                </div>
+                <div class="form-hint u-mt-3">
+                  <svg class="icon icon--sm"><use href="#i-warning"/></svg>
+                  关闭快捷入口后，用户仍可从底部 Tab 进入两条业务线；但至少保留一条内容模块，否则首页会只剩品牌区。
+                </div>
+                <div class="u-row u-row--between u-mt-4">
+                  <span class="u-micro u-faint" id="hc-saved">尚未发布 · 上次发布 2026-03-15 17:40</span>
+                  <button class="btn btn--primary btn--sm" type="button" id="hc-save2">保存并发布</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel decor-aside">
+              <div class="panel__head">
+                <span class="panel__title">实时预览</span>
+                <span class="panel__sub">390 × 844 · 等比缩放</span>
+              </div>
+              <div class="panel__body">
+                <div class="decor-prev" id="hc-prev">
+                  <div class="decor-prev__hero">
+                    <img class="decor-prev__bg" id="hc-prev-bg" src="../assets/img/hero-field.svg" alt="">
+                    <span class="decor-prev__scrim" id="hc-prev-scrim" aria-hidden="true"></span>
+                    <div class="decor-prev__content">
+                      <span class="decor-prev__label" id="hc-prev-label">斗留位 · 本季推荐</span>
+                      <div class="decor-prev__title" id="hc-prev-title">把周末，种进田野里。</div>
+                      <p class="decor-prev__desc" id="hc-prev-desc">认领一亩真实稻田，插秧、管水、收割全程参与。</p>
+                      <div class="decor-prev__foot">
+                        <span class="decor-prev__weather">晴 22°C</span>
+                        <span class="decor-prev__cta" id="hc-prev-cta">预约我有一亩田</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="decor-prev__body">
+                    <div class="decor-prev__entries" id="hc-prev-entries">
+                      <span><i></i>主题活动</span>
+                      <span><i></i>公园露营</span>
+                    </div>
+                    <div class="decor-prev__sec" id="hc-prev-parks">
+                      <div class="decor-prev__sec-head"><b>附近可约公园</b><span>全部 3 个</span></div>
+                      <div class="decor-prev__row"><i></i><span></span></div>
+                      <div class="decor-prev__row"><i></i><span></span></div>
+                    </div>
+                    <div class="decor-prev__sec" id="hc-prev-acts">
+                      <div class="decor-prev__sec-head"><b>本周活动</b><span>全部活动</span></div>
+                      <div class="decor-prev__row"><i></i><span></span></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="u-micro u-faint u-mt-3">预览为等比示意；保存后打开小程序页可直接看到同一套配置。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 13 用户管理 ==================== -->
+      <section class="ad-view" data-view="users" aria-label="用户管理">
+        <div class="ad-page-head">
+          <div>
+            <h1 class="ad-page-head__title">用户管理</h1>
+            <p class="ad-page-head__desc">系统用户列表。<strong>只有系统管理员</strong>可以把用户分配到活动或营地（成为活动管理员 / 营地负责人）；免责声明与核销员在各自的<strong>活动管理、公园管理</strong>页内维护。</p>
+          </div>
+          <div class="ad-page-head__acts">
+            <button class="btn btn--primary btn--sm" type="button" id="btn-add-user">
+              <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增用户
+            </button>
+          </div>
+        </div>
+
+        <div class="ad-note">
+          <svg class="icon"><use href="#i-info"/></svg>
+          <span class="ad-note__label">评审要点</span>
+          <p class="ad-note__text">
+            用户与活动、营地是<strong>多对多</strong>：一个用户可以同时负责多个活动或多个营地。核销员不是后台用户，
+            由活动 / 营地的负责人在各自管理页按手机号添加，登录小程序即可核销，不占用后台账号。
+          </p>
+        </div>
+
+        <div class="users-layout">
           <div class="panel panel--flush">
             <div class="fbar">
-              <input class="input" type="search" id="staff-search" placeholder="姓名 / 手机号"/>
+              <input class="input" type="search" id="user-search" placeholder="姓名 / 手机号 / 角色"/>
               <span class="fbar__spacer"></span>
-              <span class="fbar__count">共 <b id="staff-count">0</b> 人</span>
+              <span class="fbar__count">共 <b id="user-count">0</b> 人</span>
             </div>
             <div class="table-wrap">
               <table class="table">
@@ -1263,31 +1756,31 @@
                   <tr>
                     <th scope="col">姓名</th>
                     <th scope="col">手机号</th>
-                    <th scope="col">绑定园区</th>
-                    <th scope="col">角色</th>
-                    <th scope="col">状态</th>
+                    <th scope="col">后台角色</th>
+                    <th scope="col">负责活动</th>
+                    <th scope="col">负责营地</th>
                     <th scope="col">操作</th>
                   </tr>
                 </thead>
-                <tbody id="staff-rows"></tbody>
+                <tbody id="user-rows"></tbody>
               </table>
             </div>
           </div>
 
-          <div class="panel">
+          <div class="panel u-mt-4">
             <div class="panel__head"><span class="panel__title">角色权限说明</span></div>
             <div class="panel__body" style="padding:0">
               <table class="matrix">
                 <thead>
-                  <tr><th scope="col">能力</th><th scope="col">超管</th><th scope="col">园区</th><th scope="col">审核</th><th scope="col">核销</th></tr>
+                  <tr><th scope="col">能力</th><th scope="col">超管</th><th scope="col">活动</th><th scope="col">园区</th><th scope="col">审核</th><th scope="col">核销</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>地图编辑</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-no">—</td></tr>
-                  <tr><td>地图审批</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-yes">✓</td><td class="is-no">—</td></tr>
-                  <tr><td>订单查询</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-no">—</td></tr>
-                  <tr><td>退款处理</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-no">—</td></tr>
-                  <tr><td>扫码核销</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-yes">✓</td></tr>
-                  <tr><td>账号管理</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-no">—</td><td class="is-no">—</td></tr>
+                  <tr><td>活动内容 / 票种</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-no">—</td><td class="is-no">—</td></tr>
+                  <tr><td>活动声明与核销员</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-no">—</td><td class="is-no">—</td></tr>
+                  <tr><td>公园内容 / 声明与核销员</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-no">—</td></tr>
+                  <tr><td>用户分配到活动 / 营地</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-no">—</td><td class="is-no">—</td><td class="is-no">—</td></tr>
+                  <tr><td>地图编辑 / 审批</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-yes">✓ / —</td><td class="is-no">— / ✓</td><td class="is-no">—</td></tr>
+                  <tr><td>扫码核销</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-yes">✓</td><td class="is-no">—</td><td class="is-yes">✓</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1411,338 +1904,43 @@
   </div>
 </aside>
 
-<aside class="drawer" id="drawer-staff" aria-label="新增核销员" aria-hidden="true">
+<aside class="drawer" id="drawer-user-assign" aria-label="分配用户" aria-hidden="true">
   <div class="drawer__head">
     <div>
-      <div class="drawer__title">新增核销员</div>
-      <div class="drawer__sub">核销员须绑定唯一园区</div>
+      <div class="drawer__title" id="ua-title">分配用户</div>
+      <div class="drawer__sub" id="ua-sub">勾选该用户负责的活动与营地，保存后立即生效</div>
     </div>
     <button class="ad-icon-btn" type="button" data-close-layer aria-label="关闭">
       <svg class="icon icon--sm"><use href="#i-close"/></svg>
     </button>
   </div>
   <div class="drawer__body">
-    <div class="form-grid">
-      <div class="field field--full">
-        <label class="field__label" for="ns-name">姓名<span class="field__req">*</span></label>
-        <input class="input" id="ns-name" type="text" placeholder="如：周敏"/>
-      </div>
-      <div class="field field--full">
-        <label class="field__label" for="ns-phone">手机号<span class="field__req">*</span></label>
-        <input class="input" id="ns-phone" type="tel" placeholder="用于登录与扫码核销"/>
-      </div>
-      <div class="field field--full">
-        <label class="field__label" for="ns-park">绑定园区<span class="field__req">*</span></label>
-        <select class="select" id="ns-park">
-          <option>斗门水乡公园</option>
-          <option>黄杨河湿地公园</option>
-          <option>霞山梯田营地</option>
-        </select>
-        <span class="field__hint">一个核销员只能绑定一个园区。</span>
-      </div>
+    <div class="field">
+      <label class="field__label">负责的活动</label>
+      <div class="assign-list" id="ua-acts"></div>
+      <span class="field__hint">勾选后该用户可维护对应活动的内容、票种、声明与核销员。</span>
     </div>
-    <div class="form-hint">
-      <svg class="icon icon--sm"><use href="#i-warning"/></svg>
-      账号初始密码将通过短信下发，首次登录须修改。
+    <div class="field u-mt-5">
+      <label class="field__label">负责的营地</label>
+      <div class="assign-list" id="ua-parks"></div>
+      <span class="field__hint">勾选后该用户可维护对应公园的图文、声明与核销员。</span>
+    </div>
+    <div class="form-hint u-mt-3">
+      <svg class="icon icon--sm"><use href="#i-info"/></svg>
+      核销员不需要后台账号，由活动 / 营地的负责人在各自管理页按手机号添加。
     </div>
   </div>
   <div class="drawer__foot">
+    <span class="drawer__foot-note" id="ua-note">—</span>
     <button class="btn btn--ghost btn--sm" type="button" data-close-layer>取消</button>
-    <button class="btn btn--primary btn--sm" type="button" id="ns-save">创建账号</button>
+    <button class="btn btn--primary btn--sm" type="button" id="ua-save">保存分配</button>
   </div>
 </aside>
 
 <!-- ---------- 公园图文内容编辑 ---------- -->
-<aside class="drawer drawer--wide" id="drawer-park-edit" aria-label="公园图文内容" aria-hidden="true">
-  <div class="drawer__head">
-    <div>
-      <div class="drawer__title" id="pe-title">编辑公园图文</div>
-      <div class="drawer__sub" id="pe-sub">封面、简介与相册会同步到小程序公园详情页</div>
-    </div>
-    <button class="ad-icon-btn" type="button" data-close-layer aria-label="关闭">
-      <svg class="icon icon--sm"><use href="#i-close"/></svg>
-    </button>
-  </div>
-  <div class="drawer__body">
-    <div class="edit-layout">
-      <div class="edit-layout__main">
-        <section class="edit-sec">
-          <h3 class="edit-sec__title">基础信息</h3>
-          <div class="form-grid">
-            <div class="field field--full">
-              <label class="field__label" for="pe-name">公园名称<span class="field__req">*</span></label>
-              <input class="input" id="pe-name" type="text" placeholder="如：斗门水乡公园"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="pe-code">公园编号</label>
-              <input class="input" id="pe-code" type="text" placeholder="PARK-001"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="pe-mode">预约模式</label>
-              <select class="select" id="pe-mode">
-                <option>整日场</option>
-                <option>分时场</option>
-              </select>
-            </div>
-            <div class="field field--full">
-              <label class="field__label" for="pe-addr">详细地址</label>
-              <input class="input" id="pe-addr" type="text" placeholder="斗门区斗门镇水乡大道 18 号"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="pe-open">营业开始</label>
-              <input class="input" id="pe-open" type="time"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="pe-close">营业结束</label>
-              <input class="input" id="pe-close" type="time"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="pe-phone">咨询电话</label>
-              <input class="input" id="pe-phone" type="tel" placeholder="0756-0000 000"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="pe-status">上架状态</label>
-              <select class="select" id="pe-status">
-                <option value="online">营业中</option>
-                <option value="offline">已下架</option>
-              </select>
-            </div>
-          </div>
-        </section>
 
-        <section class="edit-sec">
-          <h3 class="edit-sec__title">封面配图</h3>
-          <p class="edit-sec__hint">用于公园列表卡片与详情页头图，建议 16:9；点击缩略图切换。</p>
-          <div class="img-pick" id="pe-cover-pick" role="group" aria-label="选择封面配图"></div>
-        </section>
-
-        <section class="edit-sec">
-          <h3 class="edit-sec__title">配图相册<span class="edit-sec__badge" id="pe-gallery-count">0/6</span></h3>
-          <p class="edit-sec__hint">详情页「公园环境」横向滑动展示，建议 2–6 张。</p>
-          <div class="img-pick" id="pe-gallery-pick" role="group" aria-label="选择相册配图"></div>
-        </section>
-
-        <section class="edit-sec">
-          <h3 class="edit-sec__title">文字内容</h3>
-          <div class="form-grid">
-            <div class="field field--full">
-              <label class="field__label" for="pe-desc">一句话简介<span class="field__req">*</span></label>
-              <input class="input" id="pe-desc" type="text" maxlength="60" placeholder="如：河涌环绕的水乡营地，适合家庭野餐。"/>
-              <span class="field__hint"><span id="pe-desc-count">0</span>/60 · 显示在列表卡片与详情页</span>
-            </div>
-            <div class="field field--full">
-              <label class="field__label" for="pe-intro">详细介绍</label>
-              <textarea class="textarea" id="pe-intro" rows="4" maxlength="300" placeholder="营地范围、分区、设施、交通等介绍"></textarea>
-              <span class="field__hint"><span id="pe-intro-count">0</span>/300 · 详情页「公园介绍」段落</span>
-            </div>
-            <div class="field field--full">
-              <label class="field__label">亮点标签</label>
-              <div class="chip-pick" id="pe-tags" role="group" aria-label="选择亮点标签"></div>
-              <span class="field__hint">最多 5 个，作为详情页标题下方的标签。</span>
-            </div>
-            <div class="field field--full">
-              <label class="field__label" for="pe-notice">预约须知</label>
-              <textarea class="textarea" id="pe-notice" rows="3" placeholder="如：请自备防蚊用品；22:00 后请勿使用外放音响。"></textarea>
-              <span class="field__hint">下单页与详情页展示，用分号分隔多条。</span>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <aside class="edit-layout__aside">
-        <div class="edit-sec__title">小程序预览</div>
-        <div class="mp-prev">
-          <div class="mp-prev__cover">
-            <img id="pe-prev-img" src="../assets/img/park-cover-1.svg" alt=""/>
-          </div>
-          <div class="mp-prev__body">
-            <div class="mp-prev__title" id="pe-prev-name">—</div>
-            <div class="mp-prev__meta" id="pe-prev-meta">—</div>
-            <p class="mp-prev__desc" id="pe-prev-desc">—</p>
-            <div class="mp-prev__tags" id="pe-prev-tags"></div>
-            <div class="mp-prev__gallery" id="pe-prev-gallery"></div>
-          </div>
-        </div>
-        <div class="form-hint u-mt-3">
-          <svg class="icon icon--sm"><use href="#i-info"/></svg>
-          保存后立即对小程序生效，无需重新提交地图审批。
-        </div>
-      </aside>
-    </div>
-  </div>
-  <div class="drawer__foot">
-    <span class="drawer__foot-note" id="pe-updated">—</span>
-    <button class="btn btn--ghost btn--sm" type="button" data-close-layer>取消</button>
-    <button class="btn btn--primary btn--sm" type="button" id="pe-save">保存并发布</button>
-  </div>
-</aside>
 
 <!-- ---------- 活动内容 / 票种 / 日期编辑 ---------- -->
-<aside class="drawer drawer--wide" id="drawer-act-edit" aria-label="活动编辑" aria-hidden="true">
-  <div class="drawer__head">
-    <div>
-      <div class="drawer__title" id="ae-title">编辑活动</div>
-      <div class="drawer__sub" id="ae-sub">内容、票种与日期排期在同一表单内维护</div>
-    </div>
-    <button class="ad-icon-btn" type="button" data-close-layer aria-label="关闭">
-      <svg class="icon icon--sm"><use href="#i-close"/></svg>
-    </button>
-  </div>
-  <div class="drawer__body">
-    <div class="edit-layout">
-      <div class="edit-layout__main">
-        <div class="tabstrip tabstrip--sub" id="ae-tabs" role="tablist" aria-label="活动编辑分区">
-          <button class="tabstrip__item is-active" type="button" role="tab" data-aetab="content">内容与配图</button>
-          <button class="tabstrip__item" type="button" role="tab" data-aetab="tiers">票种与库存</button>
-          <button class="tabstrip__item" type="button" role="tab" data-aetab="dates">日期与场次</button>
-        </div>
-
-        <div class="ae-pane is-active" id="ae-pane-content">
-          <div class="form-grid">
-            <div class="field field--full">
-              <label class="field__label" for="ae-name">活动名称<span class="field__req">*</span></label>
-              <input class="input" id="ae-name" type="text" placeholder="如：春耕插秧体验"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="ae-cat">活动分类</label>
-              <select class="select" id="ae-cat">
-                <option>亲子</option>
-                <option>自然</option>
-                <option>手作</option>
-                <option>夜游</option>
-                <option>研学</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field__label" for="ae-park">所属公园<span class="field__req">*</span></label>
-              <select class="select" id="ae-park">
-                <option value="p1">斗门水乡公园</option>
-                <option value="p2">黄杨河湿地公园</option>
-                <option value="p3">霞山梯田营地</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field__label" for="ae-state">活动状态</label>
-              <select class="select" id="ae-state">
-                <option>进行中</option>
-                <option>未开始</option>
-                <option>已结束</option>
-                <option>已下架</option>
-              </select>
-            </div>
-            <div class="field">
-              <label class="field__label" for="ae-limit">每单限购（张）</label>
-              <input class="input" id="ae-limit" type="number" min="1" max="20" step="1"/>
-            </div>
-            <div class="field">
-              <label class="field__label" for="ae-stock">每场库存上限</label>
-              <input class="input" id="ae-stock" type="number" min="1" step="1"/>
-              <span class="field__hint">按单场日期计算，可被票种库存覆盖。</span>
-            </div>
-            <div class="field field--full">
-              <label class="field__label">封面配图</label>
-              <div class="img-pick" id="ae-cover-pick" role="group" aria-label="选择活动封面"></div>
-            </div>
-            <div class="field field--full">
-              <label class="field__label">配图相册<span class="edit-sec__badge" id="ae-gallery-count">0/6</span></label>
-              <div class="img-pick" id="ae-gallery-pick" role="group" aria-label="选择活动相册配图"></div>
-            </div>
-            <div class="field field--full">
-              <label class="field__label" for="ae-desc">一句话描述<span class="field__req">*</span></label>
-              <input class="input" id="ae-desc" type="text" maxlength="60" placeholder="如：跟着农人下田插秧，含秧苗与工具。"/>
-              <span class="field__hint"><span id="ae-desc-count">0</span>/60 · 活动列表卡片说明</span>
-            </div>
-            <div class="field field--full">
-              <label class="field__label" for="ae-intro">活动介绍</label>
-              <textarea class="textarea" id="ae-intro" rows="5" maxlength="500" placeholder="活动流程、包含内容、适合人群、注意事项"></textarea>
-              <span class="field__hint"><span id="ae-intro-count">0</span>/500 · 详情页「活动介绍」段落</span>
-            </div>
-            <div class="field field--full">
-              <label class="field__label">活动标签</label>
-              <div class="chip-pick" id="ae-tags" role="group" aria-label="选择活动标签"></div>
-              <span class="field__hint">最多 5 个，如「亲子」「含工具」。</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="ae-pane" id="ae-pane-tiers">
-          <p class="edit-sec__hint">票种按人群或组合定价；一个订单可买多个票种，合计不超过每单限购张数。已售张数不可修改。</p>
-          <div class="table-wrap">
-            <table class="table table--form">
-              <thead>
-                <tr>
-                  <th scope="col">票种名称</th>
-                  <th scope="col" class="is-num">单价（元）</th>
-                  <th scope="col" class="is-num">库存</th>
-                  <th scope="col" class="is-num">已售</th>
-                  <th scope="col">状态</th>
-                  <th scope="col">操作</th>
-                </tr>
-              </thead>
-              <tbody id="ae-tier-rows"></tbody>
-            </table>
-          </div>
-          <div class="edit-row">
-            <button class="btn btn--secondary btn--sm" type="button" id="ae-add-tier">
-              <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增票种
-            </button>
-            <span class="edit-row__hint" id="ae-tier-sum">—</span>
-          </div>
-        </div>
-
-        <div class="ae-pane" id="ae-pane-dates">
-          <p class="edit-sec__hint">每个日期可设置独立场次与停售状态；停售后该日期在小程序上不可选，已售订单不受影响。</p>
-          <div class="table-wrap">
-            <table class="table table--form">
-              <thead>
-                <tr>
-                  <th scope="col">日期</th>
-                  <th scope="col">场次时间</th>
-                  <th scope="col">状态</th>
-                  <th scope="col">操作</th>
-                </tr>
-              </thead>
-              <tbody id="ae-date-rows"></tbody>
-            </table>
-          </div>
-          <div class="edit-row">
-            <button class="btn btn--secondary btn--sm" type="button" id="ae-add-date">
-              <svg class="icon icon--sm"><use href="#i-plus"/></svg>新增日期
-            </button>
-            <span class="edit-row__hint" id="ae-date-sum">—</span>
-          </div>
-        </div>
-      </div>
-
-      <aside class="edit-layout__aside">
-        <div class="edit-sec__title">小程序预览</div>
-        <div class="mp-prev">
-          <div class="mp-prev__cover">
-            <img id="ae-prev-img" src="../assets/img/activity-cover.svg" alt=""/>
-          </div>
-          <div class="mp-prev__body">
-            <div class="mp-prev__title" id="ae-prev-name">—</div>
-            <div class="mp-prev__meta" id="ae-prev-meta">—</div>
-            <p class="mp-prev__desc" id="ae-prev-desc">—</p>
-            <div class="mp-prev__tags" id="ae-prev-tags"></div>
-            <div class="mp-prev__tickets" id="ae-prev-tickets"></div>
-            <div class="mp-prev__dates" id="ae-prev-dates">—</div>
-          </div>
-        </div>
-        <div class="form-hint u-mt-3">
-          <svg class="icon icon--sm"><use href="#i-info"/></svg>
-          保存后小程序活动列表与详情页同步更新。
-        </div>
-      </aside>
-    </div>
-  </div>
-  <div class="drawer__foot">
-    <span class="drawer__foot-note" id="ae-foot-note">—</span>
-    <button class="btn btn--ghost btn--sm" type="button" data-close-layer>取消</button>
-    <button class="btn btn--primary btn--sm" type="button" id="ae-save">保存活动</button>
-  </div>
-</aside>
-
 <div class="modal" id="modal-reject" role="dialog" aria-modal="true" aria-labelledby="mr-title">
   <div class="modal__panel">
     <div class="modal__head">
@@ -1759,6 +1957,45 @@
     <div class="modal__foot">
       <button class="btn btn--ghost btn--sm" type="button" data-close-layer>取消</button>
       <button class="btn btn--danger btn--sm" type="button" id="mr-confirm">确认驳回</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-team-user" role="dialog" aria-modal="true" aria-labelledby="tu-title">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div class="drawer__title" id="tu-title">新增后台用户</div>
+      <div class="drawer__sub" id="tu-sub">创建后可到用户列表分配给活动或营地</div>
+    </div>
+    <div class="modal__body">
+      <div class="form-grid">
+        <div class="field">
+          <label class="field__label" for="tu-name">姓名<span class="field__req">*</span></label>
+          <input class="input" id="tu-name" type="text" placeholder="如：罗嘉明"/>
+        </div>
+        <div class="field">
+          <label class="field__label" for="tu-phone">手机号<span class="field__req">*</span></label>
+          <input class="input" id="tu-phone" type="tel" inputmode="numeric" placeholder="11 位手机号"/>
+        </div>
+        <div class="field field--full">
+          <label class="field__label" for="tu-role">后台角色</label>
+          <select class="select" id="tu-role">
+            <option>活动管理员</option>
+            <option>园区管理员</option>
+            <option>审核员</option>
+            <option>核销员</option>
+          </select>
+          <span class="field__hint">角色决定可见菜单；负责哪些活动 / 营地由系统管理员在用户列表分配。</span>
+        </div>
+      </div>
+      <div class="form-hint u-mt-3">
+        <svg class="icon icon--sm"><use href="#i-warning"/></svg>
+        初始密码通过短信下发；手机号同时用于小程序登录与核销身份识别。
+      </div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost btn--sm" type="button" data-close-layer>取消</button>
+      <button class="btn btn--primary btn--sm" type="button" id="tu-save">创建用户</button>
     </div>
   </div>
 </div>
@@ -1825,6 +2062,29 @@
     <div class="modal__foot">
       <button class="btn btn--ghost btn--sm" type="button" data-close-layer>取消</button>
       <button class="btn btn--primary btn--sm" type="button" id="msp-confirm">保存价格</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="mc-title">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div class="drawer__title" id="mc-title">确认操作</div>
+      <div class="drawer__sub" id="mc-sub">该操作会影响小程序前台的可见状态</div>
+    </div>
+    <div class="modal__body">
+      <div class="confirm-box">
+        <span class="confirm-box__icon"><svg class="icon" aria-hidden="true"><use href="#i-warning"/></svg></span>
+        <div>
+          <div class="confirm-box__title" id="mc-name">—</div>
+          <p class="confirm-box__desc" id="mc-desc">—</p>
+        </div>
+      </div>
+      <ul class="confirm-list" id="mc-list"></ul>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost btn--sm" type="button" data-close-layer>取消</button>
+      <button class="btn btn--danger-solid btn--sm" type="button" id="mc-confirm">确认下架</button>
     </div>
   </div>
 </div>

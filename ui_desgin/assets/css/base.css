@@ -14,6 +14,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* hidden 属性必须始终生效：组件类里的 display 规则不得覆盖它 */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -252,8 +257,20 @@ table {
   --btn-bd: transparent;
 }
 
-.btn--danger:hover:not(:disabled) {
-  background: var(--rust-300);
+.link-btn--danger {
+  color: var(--rust-700);
+}
+
+.btn--danger-solid {
+  --btn-bg: var(--rust-600);
+  --btn-fg: var(--cream-50);
+  --btn-bd: var(--rust-700);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn--danger-solid:hover:not(:disabled) {
+  background: var(--rust-700);
+  border-color: var(--rust-700);
 }
 
 .btn--tech {
@@ -375,6 +392,17 @@ table {
   background: var(--bg-surface-alt);
   color: var(--text-faint);
   cursor: not-allowed;
+}
+
+.input[readonly] {
+  background: var(--bg-surface-alt);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.input[readonly]:focus {
+  border-color: var(--line);
+  box-shadow: none;
 }
 
 .select {

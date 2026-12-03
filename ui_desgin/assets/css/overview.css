@@ -787,3 +787,38 @@
   .design-toc a { white-space: normal; }
   .scale-row { grid-template-columns: 1fr; gap: var(--sp-1); }
 }
+
+/* ---------- 规范页：声明签署示例 ---------- */
+.declare-demo__doc {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-3);
+  border-radius: var(--r-sm);
+  border: var(--border-w) solid var(--line);
+  background: var(--cream-50);
+  font-size: var(--fs-caption);
+  line-height: 1.7;
+  color: var(--text-body);
+}
+.declare-demo__doc b {
+  color: var(--text-strong);
+  font-weight: var(--fw-semibold);
+}
+.declare-demo__pad {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--leaf-400);
+  border-radius: var(--r-sm);
+  background: var(--cream-50);
+}
+.declare-demo__pad img {
+  width: 120px;
+  height: 40px;
+  object-fit: contain;
+}
+.declare-demo__pad span {
+  font-size: var(--fs-micro);
+  color: var(--leaf-700);
+}

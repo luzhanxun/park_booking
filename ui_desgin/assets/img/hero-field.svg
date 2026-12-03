@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="黄昏稻田与远山">
+  <defs>
+    <linearGradient id="hf-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081B12"/>
+      <stop offset="0.5" stop-color="#0F2A1D"/>
+      <stop offset="1" stop-color="#1E4E37"/>
+    </linearGradient>
+    <radialGradient id="hf-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#EBCB8A" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#DCAE4F" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#DCAE4F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hf-near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#276544" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#081B12" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="hf-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123023" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#0B2218" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="560" fill="url(#hf-sky)"/>
+  <circle cx="828" cy="176" r="180" fill="url(#hf-sun)"/>
+  <circle cx="828" cy="176" r="34" fill="#FDF8EC" opacity="0.86"/>
+
+  <path d="M0 296c112-30 214-38 330-22 108 15 178 40 296 34 132-7 236-40 494-16v268H0z" fill="#0B2218" opacity="0.75"/>
+  <path d="M0 336c140-34 232-40 348-22 116 18 200 44 322 36 128-9 246-34 450-14v224H0z" fill="url(#hf-mid)"/>
+
+  <g fill="none" stroke="#82C296" stroke-linecap="round" opacity="0.22">
+    <path d="M0 358c140-32 232-36 348-18s200 42 322 34c128-9 246-32 450-12" stroke-width="1.4"/>
+    <path d="M0 384c150-30 240-32 356-14s196 40 318 32c130-8 252-30 446-10" stroke-width="1.2"/>
+    <path d="M0 414c158-26 250-28 366-10s190 36 312 28c132-8 258-26 442-6" stroke-width="1"/>
+  </g>
+
+  <path d="M0 400c150-32 246-34 362-14 116 20 196 44 318 34 128-10 252-30 440-8v148H0z" fill="url(#hf-near)"/>
+
+  <g stroke="#B4DCBF" stroke-width="1" opacity="0.16" fill="none">
+    <path d="M-20 470c180-40 300-42 440-12 150 32 250 34 400 6 120-22 220-22 320-4"/>
+    <path d="M-20 502c180-40 300-42 440-12 150 32 250 34 400 6 120-22 220-22 320-4"/>
+    <path d="M-20 534c180-40 300-42 440-12 150 32 250 34 400 6 120-22 220-22 320-4"/>
+  </g>
+
+  <g fill="#081B12" opacity="0.82">
+    <path d="M96 452h72v40H96z"/>
+    <path d="M88 452l44-30 44 30z"/>
+    <path d="M150 462h8v14h-8z"/>
+    <path d="M214 470c0-22 6-34 10-34s10 12 10 34z"/>
+    <path d="M238 476c0-16 4-24 7-24s7 8 7 24z"/>
+  </g>
+  <g stroke="#EBCB8A" stroke-width="1.2" opacity="0.3" fill="none">
+    <path d="M96 470h72"/>
+    <path d="M120 492v-14M144 492v-14"/>
+  </g>
+</svg>

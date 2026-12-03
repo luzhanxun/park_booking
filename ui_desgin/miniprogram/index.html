@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>小程序原型 · 我有一亩田</title>
-<meta name="description" content="我有一亩田微信小程序可点击原型：首页、公园列表、地图选营位、下单、支付、我的预约、订单详情与现场核销。">
+<title>小程序原型 · 斗留位</title>
+<meta name="description" content="斗留位微信小程序可点击原型：首页、公园列表、地图选营位、下单、支付、我的预约、订单详情与现场核销。">
 <link rel="icon" href="../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/base.css">
@@ -44,13 +44,14 @@
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 6.1M17.5 14.3c2 .7 3.5 2.6 3.5 5.7"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m13.5 4.5 6 6"/></symbol>
 </svg>
 
 <header class="site-nav">
   <a class="brand" href="../index.html">
     <img class="brand__mark" src="../assets/img/logo-mark.svg" alt="">
     <span class="brand__name">
-      <strong>我有一亩田</strong>
+      <strong>斗留位</strong>
       <span>PARK BOOKING · PROTOTYPE</span>
     </span>
   </a>
@@ -70,11 +71,11 @@
   <div class="mp-intro">
     <div>
       <h1>小程序原型</h1>
-      <p>双业务线共用一套订单与核销模型：主题活动（选日期 → 选票种与数量 → 提交支付）与公园露营（选营位 → 确认 → 支付）。所有屏幕共享同一份演示状态，订单一经确认会同步到“我的预约”“订单详情”和“核销工作台”。</p>
+      <p>双业务线共用一套订单与核销模型：主题活动（选日期 → 选票种与数量 → 提交支付）与公园露营（选营位 → 确认 → 支付）。所有屏幕共享同一份演示状态，订单一经确认会同步到“我的预约”“订单详情”以及“活动核销工作台 / 营地核销工作台”。</p>
     </div>
     <div class="mp-intro__chips">
       <span class="badge badge--neutral">390 × 844</span>
-      <span class="badge badge--neutral">13 屏</span>
+      <span class="badge badge--neutral">16 屏</span>
       <span class="badge badge--neutral">中文界面</span>
     </div>
   </div>
@@ -85,11 +86,11 @@
     <nav class="mp-nav" aria-label="界面目录">
       <div class="mp-nav__title">
         <span>界面目录</span>
-        <span class="u-mono">1 / 13</span>
+        <span class="u-mono">1 / 15</span>
       </div>
       <button class="mp-nav__item is-active" type="button" data-nav="home">
         <span class="mp-nav__num">01</span>
-        <span><span class="mp-nav__name">首页</span><span class="mp-nav__hint">品牌区 · 双入口</span></span>
+        <span><span class="mp-nav__name">首页</span><span class="mp-nav__hint">活动优先 · 工作台</span></span>
       </button>
       <button class="mp-nav__item" type="button" data-nav="acts">
         <span class="mp-nav__num">02</span>
@@ -127,16 +128,28 @@
         <span class="mp-nav__num">10</span>
         <span><span class="mp-nav__name">订单详情</span><span class="mp-nav__hint">二维码 · 时间轴</span></span>
       </button>
-      <button class="mp-nav__item" type="button" data-nav="scan">
+      <button class="mp-nav__item" type="button" data-nav="workbench">
         <span class="mp-nav__num">11</span>
-        <span><span class="mp-nav__name">核销工作台</span><span class="mp-nav__hint">扫码 · 输码</span></span>
+        <span><span class="mp-nav__name">活动核销工作台</span><span class="mp-nav__hint">活动核销员 · 选活动</span></span>
+      </button>
+      <button class="mp-nav__item" type="button" data-nav="averify">
+        <span class="mp-nav__num">12</span>
+        <span><span class="mp-nav__name">活动核销</span><span class="mp-nav__hint">扫码 · 校验结果</span></span>
+      </button>
+      <button class="mp-nav__item" type="button" data-nav="cworkbench">
+        <span class="mp-nav__num">13</span>
+        <span><span class="mp-nav__name">营地核销工作台</span><span class="mp-nav__hint">园区核销员 · 选营地</span></span>
+      </button>
+      <button class="mp-nav__item" type="button" data-nav="scan">
+        <span class="mp-nav__num">14</span>
+        <span><span class="mp-nav__name">营地核销</span><span class="mp-nav__hint">扫码输码 · 校验</span></span>
       </button>
       <button class="mp-nav__item" type="button" data-nav="verify">
-        <span class="mp-nav__num">12</span>
-        <span><span class="mp-nav__name">核销确认 / 结果</span><span class="mp-nav__hint">5 种校验结果</span></span>
+        <span class="mp-nav__num">15</span>
+        <span><span class="mp-nav__name">营地核销确认</span><span class="mp-nav__hint">5 种校验结果</span></span>
       </button>
       <button class="mp-nav__item" type="button" data-nav="profile">
-        <span class="mp-nav__num">13</span>
+        <span class="mp-nav__num">16</span>
         <span><span class="mp-nav__name">我的</span><span class="mp-nav__hint">员工入口</span></span>
       </button>
       <div class="mp-nav__foot">
@@ -178,46 +191,58 @@
                 </button>
               </div>
 
-              <div class="home-hero u-stagger">
+              <div class="home-hero u-stagger" id="home-hero">
+                <img class="home-hero__bg" id="home-hero-bg" src="../assets/img/hero-field.svg" alt="">
+                <span class="home-hero__scrim" id="home-hero-scrim" aria-hidden="true"></span>
                 <span class="home-hero__label">
                   <svg class="icon icon--sm" aria-hidden="true"><use href="#i-leaf"/></svg>
-                  我有一亩田 · 平台主打主题活动
+                  <span id="home-hero-label">斗留位 · 本季推荐</span>
                 </span>
-                <h1 class="home-hero__title">把周末，<br>种进田野里。</h1>
-                <p class="home-hero__desc">认领一亩真实稻田，插秧、管水、收割全程参与；也可先买体验票试试。</p>
+                <h1 class="home-hero__title" id="home-hero-title">把周末，种进田野里。</h1>
+                <p class="home-hero__desc" id="home-hero-desc">认领一亩真实稻田，插秧、管水、收割全程参与；也可先买体验票试试。</p>
                 <div class="home-hero__foot">
                   <span class="home-hero__weather">
                     <svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"/></svg>
                     晴 22°C · 适合下田
                   </span>
-                  <button class="btn btn--primary btn--sm" type="button" data-act="a0">预约我有一亩田</button>
+                  <button class="btn btn--primary btn--sm" type="button" data-act="a0" id="home-hero-cta">预约我有一亩田</button>
                 </div>
               </div>
 
-              <div class="entry-grid u-stagger">
-                <button class="entry-card entry-card--warm" type="button" data-go="acts">
-                  <span class="entry-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-                  <h3>主题活动</h3>
-                  <p>选日期与票种数量，提交后线上支付</p>
+              <div class="entry-stack entry-stack--tiles u-stagger" id="home-entries">
+                <button class="entry-tile" type="button" data-go="acts">
+                  <span class="entry-tile__icon">
+                    <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  </span>
+                  <span class="entry-tile__title">主题活动预约</span>
+                  <span class="entry-tile__desc">选日期与票种，含免费活动；确认即出核销码</span>
+                  <svg class="icon icon--sm entry-tile__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                 </button>
-                <button class="entry-card" type="button" data-go="parks">
-                  <span class="entry-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></span>
-                  <h3>公园露营</h3>
-                  <p>按日 + 时段预约，地图上直接点选营位</p>
+                <button class="entry-tile" type="button" data-go="parks">
+                  <span class="entry-tile__icon">
+                    <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>
+                  </span>
+                  <span class="entry-tile__title">公园露营预约</span>
+                  <span class="entry-tile__desc">看平面图选营位，按日与时段预约</span>
+                  <svg class="icon icon--sm entry-tile__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                 </button>
               </div>
 
-              <div class="section-row">
-                <h2>附近可约公园</h2>
-                <button class="section-row__more" type="button" data-go="parks">全部 3 个</button>
+              <div class="home-block" id="home-acts-block">
+                <div class="section-row">
+                  <h2>本周活动</h2>
+                  <button class="section-row__more" type="button" data-go="acts">全部活动</button>
+                </div>
+                <div id="home-acts" class="u-stagger"></div>
               </div>
-              <div id="home-parks" class="u-stagger"></div>
 
-              <div class="section-row">
-                <h2>本周活动</h2>
-                <button class="section-row__more" type="button" data-go="acts">全部活动</button>
+              <div class="home-block" id="home-parks-block">
+                <div class="section-row">
+                  <h2>公园露营 · 附近可约</h2>
+                  <button class="section-row__more" type="button" data-go="parks">全部 3 个</button>
+                </div>
+                <div id="home-parks" class="u-stagger"></div>
               </div>
-              <div id="home-acts" class="u-stagger"></div>
 
               <div class="mp-card u-mt-4">
                 <div class="u-row u-row--between">
@@ -234,7 +259,7 @@
               <button class="mp-topbar__back" type="button" data-back="home" aria-label="返回首页">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
               </button>
-              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">主题活动</h1>
+              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">活动预约</h1>
               <button class="mp-topbar__action" type="button" data-toast="按开始时间与余票排序（原型示意）">排序</button>
             </div>
             <div class="screen__scroll">
@@ -310,7 +335,7 @@
                 </div>
                 <ul class="notice-list u-mt-2">
                   <li>票种按人计价，儿童须由成人陪同入场。</li>
-                  <li>活动开始前 24 小时可免费取消，逾期不支持退款。</li>
+                  <li id="ad-cancel-note">活动开始前 24 小时可免费取消，逾期不支持退款。</li>
                   <li>雨天活动将改期或全额退款，并短信通知。</li>
                 </ul>
               </div>
@@ -372,12 +397,18 @@
                 </label>
               </div>
 
+              <div class="mp-card u-mt-3" id="ac-declare" hidden></div>
+
               <div class="mp-card u-mt-3">
                 <div class="u-xs" style="font-weight:600;margin-bottom:var(--sp-2)">费用明细</div>
                 <div class="rows" id="ac-fee-list"></div>
                 <div class="total-bar u-mt-2">
                   <span class="u-micro u-muted">应付合计</span>
                   <span class="total-bar__price" id="ac-total">¥98</span>
+                </div>
+                <div class="free-hint" id="ac-free-hint" hidden>
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>
+                  <span>免费活动：确认后立即生成核销码，无需支付</span>
                 </div>
               </div>
 
@@ -403,7 +434,10 @@
           <!-- 05 公园列表 -->
           <section class="screen" data-screen="parks" data-tab="parks" aria-label="公园列表">
             <div class="mp-topbar">
-              <div>
+              <button class="mp-topbar__back" type="button" data-back="home" aria-label="返回首页">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <div style="flex:1">
                 <div class="u-micro u-faint">探索</div>
                 <h1 class="mp-topbar__title">公园露营</h1>
               </div>
@@ -643,6 +677,8 @@
                 </label>
               </div>
 
+              <div class="mp-card u-mt-3" id="cf-declare" hidden></div>
+
               <div class="mp-card u-mt-3">
                 <div class="u-xs" style="font-weight:600;margin-bottom:var(--sp-2)">费用明细</div>
                 <div class="rows">
@@ -661,7 +697,7 @@
                 <ul class="notice-list">
                   <li>每个订单仅对应 1 个日期、1 个时段与 1 个营位，不支持多日连住与包场。</li>
                   <li>核销码在支付成功后生成，入园时由工作人员扫码核销。</li>
-                  <li>开场前 24 小时可免费取消；开场后未到场视为已使用。</li>
+                  <li id="cf-notice-cancel">开场前 24 小时可免费取消；开场后未到场视为已使用。</li>
                   <li>如遇恶劣天气闭园，将全额退款并短信通知。</li>
                 </ul>
               </div>
@@ -682,7 +718,7 @@
               <button class="mp-topbar__back" type="button" data-back="home" aria-label="返回首页">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
               </button>
-              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">支付结果</h1>
+              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)" id="pay-topbar-title">支付结果</h1>
               <span class="mp-topbar__spacer"></span>
             </div>
             <div class="screen__scroll">
@@ -706,11 +742,11 @@
                   <div class="row"><dt id="pay-park-label">公园</dt><dd id="pay-park">斗门水乡公园</dd></div>
                   <div class="row"><dt id="pay-time-label">使用时间</dt><dd id="pay-time">3 月 16 日 · 上午场</dd></div>
                   <div class="row"><dt id="pay-seat-label">营位</dt><dd id="pay-seat">A03 · 水岸营位</dd></div>
-                  <div class="row"><dt>实付金额</dt><dd id="pay-amount">¥73</dd></div>
+                  <div class="row"><dt id="pay-amount-label">实付金额</dt><dd id="pay-amount">¥73</dd></div>
                 </div>
               </div>
 
-              <div class="u-center u-mt-3">
+              <div class="u-center u-mt-3" id="pay-fail-wrap">
                 <button class="btn btn--ghost btn--sm" type="button" id="pay-fail-btn">演示支付失败 / 超时</button>
               </div>
             </div>
@@ -723,7 +759,10 @@
           <!-- 09 我的预约 -->
           <section class="screen" data-screen="orders" data-tab="orders" aria-label="我的预约">
             <div class="mp-topbar">
-              <div>
+              <button class="mp-topbar__back" type="button" data-back="home" aria-label="返回首页">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <div style="flex:1">
                 <div class="u-micro u-faint">我的</div>
                 <h1 class="mp-topbar__title">我的预约</h1>
               </div>
@@ -766,13 +805,134 @@
             <div class="screen__scroll" id="order-detail"></div>
           </section>
 
-          <!-- 11 核销工作台 -->
-          <section class="screen" data-screen="scan" aria-label="核销工作台">
+          <!-- 11 活动核销工作台 -->
+          <section class="screen" data-screen="workbench" aria-label="活动核销工作台">
             <div class="mp-topbar">
               <button class="mp-topbar__back" type="button" data-back="profile" aria-label="返回我的">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
               </button>
-              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">核销工作台</h1>
+              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">活动核销工作台</h1>
+              <span class="mp-topbar__spacer"></span>
+            </div>
+            <div class="screen__scroll">
+              <div class="staff-card">
+                <span class="staff-card__avatar">林</span>
+                <div class="staff-card__body">
+                  <div class="staff-card__name">林小满</div>
+                  <div class="staff-card__meta">138****6621 · 活动核销员</div>
+                </div>
+                <span class="badge badge--leaf">已登录</span>
+              </div>
+
+              <div class="section-row">
+                <h2>我的活动</h2>
+                <span class="u-micro u-faint">由活动管理员按手机号指派</span>
+              </div>
+              <div id="wb-acts"></div>
+
+              <div class="mp-card u-mt-3">
+                <div class="u-row" style="gap:var(--sp-2);align-items:flex-start">
+                  <svg class="icon icon--sm" aria-hidden="true" style="color:var(--wheat-700);margin-top:2px"><use href="#i-warning"/></svg>
+                  <p class="u-micro u-muted" style="line-height:1.7">
+                    核销员不需要后台账号：用被指派手机号登录小程序，即可在「我的 → 活动核销工作台」核销对应活动。一个手机号可同时核销多个活动，核销记录实时同步后台。
+                  </p>
+                </div>
+              </div>
+              <div class="mp-card u-mt-3">
+                <div class="u-row u-row--between">
+                  <div>
+                    <div class="u-xs" style="font-weight:600">需要核销营地订单？</div>
+                    <div class="u-micro u-faint">营地核销在独立的营地核销工作台</div>
+                  </div>
+                  <button class="btn btn--ghost btn--sm" type="button" data-go="cworkbench">前往</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 11b 营地核销工作台 -->
+          <section class="screen" data-screen="cworkbench" aria-label="营地核销工作台">
+            <div class="mp-topbar">
+              <button class="mp-topbar__back" type="button" data-back="profile" aria-label="返回我的">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">营地核销工作台</h1>
+              <span class="mp-topbar__spacer"></span>
+            </div>
+            <div class="screen__scroll">
+              <div class="staff-card">
+                <span class="staff-card__avatar">林</span>
+                <div class="staff-card__body">
+                  <div class="staff-card__name">林小满</div>
+                  <div class="staff-card__meta">138****6621 · 园区核销员</div>
+                </div>
+                <span class="badge badge--leaf">已登录</span>
+              </div>
+
+              <div class="section-row">
+                <h2>我负责的营地</h2>
+                <span class="u-micro u-faint">由营地负责人按手机号指派</span>
+              </div>
+              <div id="cw-parks"></div>
+
+              <div class="mp-card u-mt-3">
+                <div class="u-row" style="gap:var(--sp-2);align-items:flex-start">
+                  <svg class="icon icon--sm" aria-hidden="true" style="color:var(--wheat-700);margin-top:2px"><use href="#i-warning"/></svg>
+                  <p class="u-micro u-muted" style="line-height:1.7">
+                    核销权限与营地绑定：只能核销被指派营地的露营订单，跨营地核销会被拒绝并记录操作日志。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 12 活动核销 -->
+          <section class="screen" data-screen="averify" aria-label="活动核销">
+            <div class="mp-topbar">
+              <button class="mp-topbar__back" type="button" data-back="workbench" aria-label="返回核销工作台">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">活动核销</h1>
+              <span class="mp-topbar__spacer"></span>
+            </div>
+            <div class="screen__scroll">
+              <div class="mp-card verify-act">
+                <span class="badge badge--wheat">活动</span>
+                <h2 class="verify-act__title" id="av-act">春耕插秧体验</h2>
+                <p class="u-micro u-faint" id="av-meta">3 月 20 日 · 09:00–11:30 · 斗门水乡公园</p>
+                <div class="verify-act__stats">
+                  <div><b id="av-pending">0</b><span>待核销</span></div>
+                  <div><b id="av-done">0</b><span>已核销</span></div>
+                </div>
+              </div>
+
+              <div class="mp-card u-mt-3">
+                <div class="u-row u-row--between" style="margin-bottom:var(--sp-2)">
+                  <span class="u-xs" style="font-weight:600">扫码或输入核销码</span>
+                  <span class="u-micro u-faint">仅限本活动</span>
+                </div>
+                <button class="scan-btn scan-btn--lg" type="button" id="av-scan" aria-label="模拟扫码">
+                  <svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>
+                </button>
+                <div class="scan-card__hint verify-scan__hint">点击模拟扫码，或输入核销编码</div>
+                <div class="scan-input scan-input--light">
+                  <input class="input" id="av-input" type="text" placeholder="AC-20261204-A1-29" aria-label="活动核销编码">
+                  <button class="btn btn--primary" type="button" id="av-submit">查询</button>
+                </div>
+                <div class="code-picks" id="av-picks"></div>
+              </div>
+
+              <div id="averify-body"></div>
+            </div>
+          </section>
+
+          <!-- 13 营地核销 -->
+          <section class="screen" data-screen="scan" aria-label="营地核销">
+            <div class="mp-topbar">
+              <button class="mp-topbar__back" type="button" data-back="cworkbench" aria-label="返回营地核销工作台">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">营地核销</h1>
               <span class="mp-topbar__spacer"></span>
             </div>
             <div class="screen__scroll">
@@ -810,10 +970,10 @@
             </div>
           </section>
 
-          <!-- 12 核销确认 / 结果 -->
+          <!-- 14 营地核销确认 / 结果 -->
           <section class="screen" data-screen="verify" aria-label="核销确认与结果">
             <div class="mp-topbar">
-              <button class="mp-topbar__back" type="button" data-back="scan" aria-label="返回核销工作台">
+              <button class="mp-topbar__back" type="button" data-back="scan" aria-label="返回营地核销">
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
               </button>
               <h1 class="mp-topbar__title" style="font-size:var(--fs-h4)">核销确认</h1>
@@ -831,10 +991,13 @@
             </div>
           </section>
 
-          <!-- 13 我的 -->
+          <!-- 15 我的 -->
           <section class="screen" data-screen="profile" data-tab="profile" aria-label="我的">
             <div class="mp-topbar">
-              <div>
+              <button class="mp-topbar__back" type="button" data-back="home" aria-label="返回首页">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <div style="flex:1">
                 <div class="u-micro u-faint">账户</div>
                 <h1 class="mp-topbar__title">我的</h1>
               </div>
@@ -861,10 +1024,16 @@
                   我的预约
                   <svg class="icon icon--sm menu-item__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                 </button>
-                <button class="menu-item" type="button" data-go="scan">
+                <button class="menu-item" type="button" data-go="workbench">
+                  <svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>
+                  活动核销工作台
+                  <span class="badge badge--leaf" style="margin-left:auto">活动核销员</span>
+                  <svg class="icon icon--sm menu-item__arrow" aria-hidden="true" style="margin-left:0"><use href="#i-chevron-right"/></svg>
+                </button>
+                <button class="menu-item" type="button" data-go="cworkbench">
                   <svg class="icon icon--sm" aria-hidden="true"><use href="#i-scan"/></svg>
-                  核销工作台
-                  <span class="badge badge--leaf" style="margin-left:auto">员工</span>
+                  营地核销工作台
+                  <span class="badge badge--cyan" style="margin-left:auto">园区核销员</span>
                   <svg class="icon icon--sm menu-item__arrow" aria-hidden="true" style="margin-left:0"><use href="#i-chevron-right"/></svg>
                 </button>
                 <button class="menu-item" type="button" data-toast="帮助中心在原型中未展开">
@@ -878,28 +1047,33 @@
                   <svg class="icon icon--sm menu-item__arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
                 </button>
               </div>
-              <p class="u-micro u-faint u-center u-mt-4">我有一亩田 · 原型 V1.0 · 不接真实支付</p>
+              <p class="u-micro u-faint u-center u-mt-4">斗留位 · 原型 V1.0 · 不接真实支付</p>
             </div>
           </section>
 
         </div>
 
         <nav class="tabbar" id="tabbar" aria-label="底部导航">
+          <span class="tabbar__indicator" id="tab-indicator" aria-hidden="true"></span>
           <button class="tabbar__item is-active" type="button" data-go="home">
             <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
-            首页
+            <span class="tabbar__label">首页</span>
+          </button>
+          <button class="tabbar__item" type="button" data-go="acts">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+            <span class="tabbar__label">活动预约</span>
           </button>
           <button class="tabbar__item" type="button" data-go="parks">
             <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>
-            公园露营
+            <span class="tabbar__label">公园露营</span>
           </button>
           <button class="tabbar__item" type="button" data-go="orders">
             <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>
-            我的预约
+            <span class="tabbar__label">我的预约</span>
           </button>
           <button class="tabbar__item" type="button" data-go="profile">
             <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
-            我的
+            <span class="tabbar__label">我的</span>
           </button>
         </nav>
       </div>
@@ -913,7 +1087,7 @@
         <h3 id="note-title">首页</h3>
         <p id="note-desc">品牌区 + 双入口大卡，明确“公园露营”是本期主链路。</p>
         <ul id="note-list">
-          <li>底部 Tab 固定四项：首页、公园露营、我的预约、我的。</li>
+          <li>底部 Tab 固定五项：首页、活动预约、公园露营、我的预约、我的。</li>
           <li>“主题活动”仅保留入口，不进入本期下单流程。</li>
         </ul>
       </div>
@@ -948,7 +1122,7 @@
 
 <footer class="site-foot">
   <div class="wrap site-foot__inner">
-    <span>我有一亩田 · 小程序与后台管理系统升级原型 · V1.0</span>
+    <span>斗留位 · 小程序与后台管理系统升级原型 · V1.0</span>
     <span>依据《小程序及后台管理系统升级需求文档 V1.0》绘制 · 中文界面</span>
   </div>
 </footer>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="星空下的帐篷营地">
+  <defs>
+    <linearGradient id="hn-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#081318"/>
+      <stop offset="0.55" stop-color="#0B2218"/>
+      <stop offset="1" stop-color="#123023"/>
+    </linearGradient>
+    <radialGradient id="hn-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#EBCB8A" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#DCAE4F" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#DCAE4F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hn-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E4E37" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#081B12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="560" fill="url(#hn-sky)"/>
+  <ellipse cx="606" cy="404" rx="360" ry="150" fill="url(#hn-glow)"/>
+
+  <g fill="#FDF8EC">
+    <circle cx="120" cy="72" r="2" opacity="0.8"/>
+    <circle cx="196" cy="126" r="1.4" opacity="0.55"/>
+    <circle cx="286" cy="58" r="1.8" opacity="0.7"/>
+    <circle cx="368" cy="168" r="1.3" opacity="0.45"/>
+    <circle cx="470" cy="86" r="2.2" opacity="0.85"/>
+    <circle cx="556" cy="140" r="1.4" opacity="0.5"/>
+    <circle cx="664" cy="62" r="1.7" opacity="0.7"/>
+    <circle cx="742" cy="120" r="1.2" opacity="0.42"/>
+    <circle cx="836" cy="72" r="2" opacity="0.75"/>
+    <circle cx="924" cy="146" r="1.5" opacity="0.5"/>
+    <circle cx="1010" cy="88" r="1.8" opacity="0.65"/>
+    <circle cx="1064" cy="176" r="1.2" opacity="0.4"/>
+    <circle cx="412" cy="230" r="1.3" opacity="0.35"/>
+    <circle cx="888" cy="222" r="1.2" opacity="0.32"/>
+  </g>
+  <g fill="#FDF8EC" opacity="0.28">
+    <path d="M470 66v26M457 79h26" stroke="#FDF8EC" stroke-width="1.4"/>
+    <path d="M836 52v20M826 62h20" stroke="#FDF8EC" stroke-width="1.2"/>
+  </g>
+
+  <path d="M0 330c86-26 156-30 240-14 96 18 168 40 268 34 118-8 214-40 318-34 108 6 198 30 294 22v222H0z" fill="#0B2218" opacity="0.8"/>
+  <path d="M0 392c120-30 220-32 330-12s200 44 316 34c124-10 246-32 474-14v160H0z" fill="url(#hn-ground)"/>
+
+  <g>
+    <path d="M488 424l62-92 62 92z" fill="#123023"/>
+    <path d="M550 332l62 92h-124z" fill="none" stroke="#82C296" stroke-width="1.4" opacity="0.5"/>
+    <path d="M550 372l26 52h-52z" fill="#EBCB8A" opacity="0.82"/>
+    <path d="M550 332v92" stroke="#82C296" stroke-width="1.2" opacity="0.35"/>
+    <path d="M470 424h164" stroke="#82C296" stroke-width="1.4" opacity="0.25"/>
+  </g>
+
+  <g fill="#081B12" opacity="0.9">
+    <path d="M352 452c0-26 8-40 12-40s12 14 12 40z"/>
+    <path d="M384 460c0-20 6-30 9-30s9 10 9 30z"/>
+    <path d="M700 446c0-30 9-46 14-46s14 16 14 46z"/>
+    <path d="M742 458c0-22 7-34 10-34s10 12 10 34z"/>
+    <path d="M774 464c0-16 5-24 8-24s8 8 8 24z"/>
+  </g>
+
+  <g stroke="#DCAE4F" stroke-width="1.1" opacity="0.28" fill="none">
+    <path d="M430 470c90-14 190-14 300 2"/>
+    <path d="M452 494c78-10 156-10 246 2"/>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-/* 我有一亩田 · 小程序原型交互
+/* 斗留位 · 小程序原型交互
  * 纯原生 JS，无构建、无外部依赖，可直接双击 index.html 运行。
  * 状态集中于 state，所有屏幕共享同一份演示数据。
  */
@@ -54,6 +54,11 @@
 
   function icon(id, cls) {
     return '<svg class="icon ' + (cls || '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>';
+  }
+
+  /* 0 元票统一显示为「免费」，避免出现「¥0」 */
+  function priceText(n) {
+    return Number(n) > 0 ? '¥' + n : '免费';
   }
 
   var SEAT_STATE = {
@@ -264,7 +269,7 @@
     {
       id: 'a0',
       title: '我有一亩田',
-      parkId: 'p1',
+      place: '斗门水乡公园 · 示范稻田',
       cat: 'flag',
       catName: '平台主打',
       flagship: true,
@@ -283,7 +288,7 @@
     {
       id: 'a1',
       title: '春耕插秧体验',
-      parkId: 'p1',
+      place: '斗门水乡公园 · 示范稻田',
       cat: 'family',
       catName: '亲子',
       time: '09:00–11:30',
@@ -300,7 +305,7 @@
     {
       id: 'a2',
       title: '湿地观鸟晨课',
-      parkId: 'p2',
+      place: '黄杨河湿地公园 · 芦苇观鸟区',
       cat: 'nature',
       catName: '自然',
       time: '06:30–08:30',
@@ -316,23 +321,24 @@
     {
       id: 'a3',
       title: '稻田手作市集',
-      parkId: 'p1',
+      place: '斗门水乡公园 · 稻田市集区',
       cat: 'craft',
       catName: '手作',
       time: '14:00–17:00',
       duration: '自由进场',
-      intro: '稻田边的周末市集：草编、扎染与米食摊位，凭票可任选 1 项手作体验。',
-      tags: ['手作', '市集', '可随到随玩'],
+      intro: '稻田边的周末市集：草编、扎染与米食摊位，免费入场，凭票可任选 1 项手作体验。',
+      tags: ['手作', '市集', '免费入场', '可随到随玩'],
+      free: true,
       saleFrom: 3, saleTo: 12, closed: [], cap: 120, taken: 30, limit: 6,
       tiers: [
-        { id: 'adult', name: '市集通票', note: '含 1 项手作体验', price: 30, stock: 60, sold: 20 },
-        { id: 'family', name: '亲子套票', note: '1 大 1 小，含 2 项手作', price: 50, stock: 30, sold: 11 }
+        { id: 'free', name: '免费入场票', note: '免费入场，含 1 项手作体验', price: 0, stock: 80, sold: 20 },
+        { id: 'kit', name: '手作材料包', note: '加购材料包，成品可带走', price: 50, stock: 30, sold: 11 }
       ]
     },
     {
       id: 'a4',
       title: '星空露营夜谈',
-      parkId: 'p3',
+      place: '霞山梯田营地 · 观景梯台',
       cat: 'night',
       catName: '夜游',
       time: '19:00–21:30',
@@ -388,6 +394,14 @@
 
   /* ---------------- 状态 ---------------- */
 
+  /* 演示用笔迹：直接内联 SVG，避免额外文件（需在种子订单前定义） */
+  var SEED_SIGN = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">' +
+    '<g fill="none" stroke="#1F3B2C" stroke-width="2.2" stroke-linecap="round">' +
+    '<path d="M16 45c7-19 15-31 21-31s1 23 8 27 10-21 18-23 3 17 11 17 12-15 20-13 6 15 16 13 12-9 22-7"/>' +
+    '<path d="M120 52h62" stroke-width="1.4" opacity="0.45"/>' +
+    '</g></svg>');
+
   var orderSeq = 128;
 
   function makeOrder(o) {
@@ -412,7 +426,8 @@
       status: o.status,
       createdAt: o.createdAt || (TODAY.getMonth() + 1 + ' 月 ' + TODAY.getDate() + ' 日 09:12'),
       verifiedAt: o.verifiedAt || '',
-      remark: o.remark || ''
+      remark: o.remark || '',
+      sign: o.sign || null
     };
   }
 
@@ -425,15 +440,15 @@
     return {
       type: 'activity',
       no: 'AC' + base.stamp + ('000' + orderSeq).slice(-3),
-      code: 'AC-' + base.iso.replace(/-/g, '') + '-' + act.id.toUpperCase(),
+      code: 'AC-' + base.iso.replace(/-/g, '') + '-' + act.id.toUpperCase() + '-' + ('0' + orderSeq).slice(-2),
       actId: act.id,
       actTitle: act.title,
-      parkId: act.parkId,
-      parkName: getPark(act.parkId).name,
+      place: act.place,
       time: act.time,
       date: base,
       lines: o.lines,
       qty: qty,
+      free: !!o.free || total === 0,
       ticketText: o.lines.map(function (l) { return l.name + ' ×' + l.qty; }).join('、'),
       holder: o.holder || '林小满',
       phone: o.phone || '13800006621',
@@ -441,14 +456,20 @@
       status: o.status,
       createdAt: o.createdAt || ((TODAY.getMonth() + 1) + ' 月 ' + TODAY.getDate() + ' 日 10:26'),
       verifiedAt: o.verifiedAt || '',
-      remark: o.remark || ''
+      remark: o.remark || '',
+      sign: o.sign || null
     };
   }
 
   function seedOrders() {
     return [
-      makeActOrder({ act: ACTS[0], off: 2, lines: [{ name: '亲子套票', price: 98, qty: 1 }], status: 'unused' }),
-      makeOrder({ parkId: 'p1', seatId: 'A03', seatName: '水岸营位', date: DATES[2], slotId: 'am', people: 2, amount: 93, status: 'unused' }),
+      makeActOrder({ act: ACTS[0], off: 2, lines: [{ name: '亲子套票', price: 98, qty: 1 }], status: 'unused',
+        sign: { docs: ['免责声明', '身体状况声明'], method: 'hand', at: '3 月 15 日 09:04', url: SEED_SIGN } }),
+      makeActOrder({ act: ACTS[3], off: 4, lines: [{ name: '免费入场票', price: 0, qty: 2 }], status: 'unused' }),
+      makeActOrder({ act: ACTS[1], off: 1, lines: [{ name: '成人票', price: 68, qty: 2 }], status: 'unused' }),
+      makeActOrder({ act: ACTS[1], off: 1, lines: [{ name: '儿童票', price: 38, qty: 1 }], status: 'unused' }),
+      makeOrder({ parkId: 'p1', seatId: 'A03', seatName: '水岸营位', date: DATES[2], slotId: 'am', people: 2, amount: 93, status: 'unused',
+        sign: { docs: ['免责声明', '身体状况声明'], method: 'hand', at: '3 月 15 日 09:12', url: SEED_SIGN } }),
       makeActOrder({ act: ACTS[1], off: -6, lines: [{ name: '双人票', price: 80, qty: 1 }], status: 'used', verifiedAt: '3 月 10 日 06:38' }),
       makeOrder({ parkId: 'p2', seatId: 'B02', seatName: '观鸟营位', date: dateInfo(dayAt(-5)), slotId: 'am', people: 4, amount: 103, status: 'used', verifiedAt: '3 月 11 日 08:42' }),
       makeActOrder({ act: ACTS[2], off: 5, lines: [{ name: '市集通票', price: 30, qty: 2 }, { name: '亲子套票', price: 50, qty: 1 }], status: 'unpaid' }),
@@ -478,6 +499,10 @@
     actId: 'a1',
     actDate: 0,
     actQty: {},
+    verifyActId: 'a0',
+    verifyPark: 'p1',
+    avgResult: null,
+    avgOrderNo: null,
     verifying: 'success',
     verifyDone: false,
     payFailed: false,
@@ -494,17 +519,160 @@
     countdownTimer: null
   };
 
+  /* ---------------- 后台可配置项（首页装修 / 预约声明） ---------------- */
+
+  var HOME_KEY = 'park.home.v1';
+  var BOOKING_KEY = 'park.booking.v1';
+  var IMG_BASE = '../assets/img/';
+
+  var HOME_DEFAULT = {
+    label: '斗留位 · 本季推荐',
+    title: '把周末，种进田野里。',
+    desc: '认领一亩真实稻田，插秧、管水、收割全程参与；也可先买体验票试试。',
+    cta: '预约我有一亩田',
+    bg: 'hero-field.svg',
+    scrim: 46,
+    palette: 'leaf',
+    modules: { entries: true, parks: true, acts: true }
+  };
+
+  /* 配色只在既有令牌之间切换，不引入新的品牌色 */
+  var HOME_PALETTES = {
+    leaf: { label: '稻田绿', main: 'var(--leaf-600)', strong: 'var(--leaf-700)', light: 'var(--leaf-300)', soft: 'var(--leaf-100)', softer: 'var(--leaf-50)' },
+    wheat: { label: '麦穗金', main: 'var(--wheat-700)', strong: 'var(--wheat-700)', light: 'var(--wheat-400)', soft: 'var(--wheat-100)', softer: 'var(--wheat-50)' },
+    cyan: { label: '科技青', main: 'var(--cyan-700)', strong: 'var(--cyan-700)', light: 'var(--cyan-300)', soft: 'var(--cyan-100)', softer: 'var(--cyan-50)' },
+    forest: { label: '墨林绿', main: 'var(--forest-600)', strong: 'var(--forest-700)', light: 'var(--leaf-300)', soft: 'var(--mist-100)', softer: 'var(--mist-50)' }
+  };
+
+  var BOOKING_DEFAULT = {
+    payMinutes: 10,
+    cancelHours: 24,
+    disclaimer: {
+      on: true,
+      text: '1. 请按预约的日期与时段入场，逾期未到场视为已使用，不予退款。\n' +
+            '2. 营地内请勿使用明火、燃放烟花；离场前请清理个人垃圾。\n' +
+            '3. 未成年人须由监护人全程陪同，监护人对其安全负责。\n' +
+            '4. 如遇台风、暴雨等不可抗力闭园，将全额退款并短信通知。\n' +
+            '5. 因个人原因造成设施损坏的，需按价赔偿。'
+    },
+    health: {
+      on: true,
+      text: '1. 本人确认无心脏病、高血压、癫痫、严重哮喘等不适宜户外活动的疾病。\n' +
+            '2. 本人及同行人当前未处于发热、呕吐、腹泻等急性病症期。\n' +
+            '3. 孕妇、术后恢复期人员及 65 岁以上长者参与前请咨询医生，并全程有人陪同。\n' +
+            '4. 如有食物过敏、蚊虫过敏或需携带处方药，请在备注中说明。\n' +
+            '5. 本人已知悉活动强度并自愿参加，如隐瞒健康状况，后果由本人承担。'
+    },
+    signMode: 'hand',
+    required: true
+  };
+
+  function readStore(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function homeConfig() {
+    var saved = readStore(HOME_KEY) || {};
+    var cfg = {};
+    Object.keys(HOME_DEFAULT).forEach(function (k) {
+      if (k === 'modules') return;
+      cfg[k] = saved[k] === '' || saved[k] == null ? HOME_DEFAULT[k] : saved[k];
+    });
+    cfg.modules = {};
+    Object.keys(HOME_DEFAULT.modules).forEach(function (k) {
+      var v = saved.modules && saved.modules[k];
+      cfg.modules[k] = typeof v === 'boolean' ? v : HOME_DEFAULT.modules[k];
+    });
+    return cfg;
+  }
+
+  /* 每个活动 / 公园各自持有预约规则与声明；缺失时回落到默认值 */
+  function entityBucket(kind) {
+    var saved = readStore(BOOKING_KEY) || {};
+    var ents = saved.entities;
+    if (!ents) return null;
+    var bucket = kind === 'act' ? ents.acts : ents.parks;
+    var id = kind === 'act' ? state.actId : state.parkId;
+    return bucket ? bucket[id] : null;
+  }
+
+  function entityCfg(kind) {
+    var own = entityBucket(kind) || {};
+    var rules = own.rules || {};
+    var d = own.disclaimer, h = own.health;
+    return {
+      payMinutes: Number(rules.payMinutes) || BOOKING_DEFAULT.payMinutes,
+      cancelHours: isNaN(Number(rules.cancelHours)) ? BOOKING_DEFAULT.cancelHours : Number(rules.cancelHours),
+      signMode: rules.signMode === 'check' ? 'check' : 'hand',
+      required: typeof rules.required === 'boolean' ? rules.required : BOOKING_DEFAULT.required,
+      disclaimer: {
+        on: d && typeof d.on === 'boolean' ? d.on : BOOKING_DEFAULT.disclaimer.on,
+        text: d && d.text ? d.text : BOOKING_DEFAULT.disclaimer.text
+      },
+      health: {
+        on: h && typeof h.on === 'boolean' ? h.on : BOOKING_DEFAULT.health.on,
+        text: h && h.text ? h.text : BOOKING_DEFAULT.health.text
+      }
+    };
+  }
+
+  function declareCfg(kind) {
+    return entityCfg(kind);
+  }
+
+  /* 当前屏幕属于哪条业务线：用于倒计时与退改文案 */
+  function activeKind() {
+    return state.screen === 'actconfirm' || state.screen === 'pay-act' ? 'act' : 'camp';
+  }
+
+  var PALETTE_KEYS = ['--leaf-600', '--leaf-700', '--leaf-300', '--leaf-100', '--leaf-50'];
+
+  function applyHomeConfig() {
+    var cfg = homeConfig();
+    var pal = HOME_PALETTES[cfg.palette] || HOME_PALETTES.leaf;
+    var rootStyle = document.documentElement.style;
+
+    if (cfg.palette === 'leaf') {
+      PALETTE_KEYS.forEach(function (k) { rootStyle.removeProperty(k); });
+    } else {
+      rootStyle.setProperty('--leaf-600', pal.main);
+      rootStyle.setProperty('--leaf-700', pal.strong);
+      rootStyle.setProperty('--leaf-300', pal.light);
+      rootStyle.setProperty('--leaf-100', pal.soft);
+      rootStyle.setProperty('--leaf-50', pal.softer);
+    }
+
+    if ($('#home-hero-bg')) $('#home-hero-bg').src = IMG_BASE + cfg.bg;
+    if ($('#home-hero-scrim')) {
+      $('#home-hero-scrim').style.opacity = String(Math.max(0, Math.min(90, Number(cfg.scrim) || 0)) / 100);
+    }
+    if ($('#home-hero-label')) $('#home-hero-label').textContent = cfg.label;
+    if ($('#home-hero-title')) $('#home-hero-title').textContent = cfg.title;
+    if ($('#home-hero-desc')) $('#home-hero-desc').textContent = cfg.desc;
+    if ($('#home-hero-cta')) $('#home-hero-cta').textContent = cfg.cta;
+    if ($('#home-entries')) $('#home-entries').hidden = !cfg.modules.entries;
+    if ($('#home-parks-block')) $('#home-parks-block').hidden = !cfg.modules.parks;
+    if ($('#home-acts-block')) $('#home-acts-block').hidden = !cfg.modules.acts;
+  }
+
   /* ---------------- 屏幕路由 ---------------- */
 
   var NOTE = {
     home: {
       step: '01',
       title: '首页',
-      desc: '品牌区 + 双入口大卡，“活动预约”与“公园露营”两条业务线并行。',
+      desc: '首页只呈现后台「首页装修」启用的模块：品牌区 + 两条业务入口 + 内容模块。',
       list: [
-        '底部 Tab 固定四项：首页、公园露营、我的预约、我的。',
-        '“主题活动”与“公园露营”并列为主链路，入口直接进入活动列表。',
-        '附近公园卡片直接展示余位与价格，减少一次点击。'
+        '底部 Tab 固定五项：首页、活动预约、公园露营、我的预约、我的。',
+        '两条业务入口等权并排，页面上不预设谁主推、谁次要，权重由运营在后台决定。',
+        '免费活动在详情页直接「确认预约」，不发起支付，确认即生成核销码。',
+        '核销入口不放首页：活动核销员 / 园区核销员统一从「我的」进入各自的工作台。',
+        '背景图、标题、整体配色与首页模块由后台「首页装修」配置，两条业务主入口不可关闭。'
       ]
     },
     acts: {
@@ -533,8 +701,10 @@
       desc: '确认日期、票种与联系人后提交并支付，支付成功即生成核销码。',
       list: [
         '联系人与手机号为必填，错误提示就地展示、不弹窗。',
-        '费用明细按票种行列，与选票页金额一致。',
-        '提交后复用统一支付页，与露营订单共用核销码体系。'
+        '费用明细按票种行列，与选票页金额一致；0 元票显示「免费」。',
+        '提交后复用统一支付页，与露营订单共用核销码体系。',
+        '免费活动不发起支付：按钮为「确认预约（免费）」，确认后直接生成核销码。',
+        '声明与签名规则与露营预约共用同一套后台配置。'
       ]
     },
     parks: {
@@ -565,15 +735,17 @@
       list: [
         '一个订单只包含 1 个日期、1 个时段、1 个营位。',
         '手机号与协议勾选为必填，错误提示就地展示。',
-        '同行人数不得超过营位容纳上限。'
+        '同行人数不得超过营位容纳上限。',
+        '若后台启用免责 / 身体状况声明，须逐条阅读、勾选并手写签名后才能提交支付。'
       ]
     },
     pay: {
       step: '08',
-      title: '支付结果',
-      desc: '支付成功即生成核销码；失败与超时保留订单并允许重新支付。',
+      title: '支付 / 预约结果',
+      desc: '付费活动支付成功即生成核销码；免费活动确认即生成，不发起支付。失败与超时保留订单并允许重新支付。',
       list: [
-        '核销码 = 二维码 + 可人工输入的 16 位编码。',
+        '核销码 = 二维码 + 可人工输入的编码。',
+        '免费活动不出现支付失败入口，标题为「预约成功」。',
         '失败态不重复创建订单，避免出现重复占位。',
         '成功后可直接进入“我的预约”查看。'
       ]
@@ -598,19 +770,51 @@
         '已核销订单展示核销时间与操作员。'
       ]
     },
-    scan: {
+    workbench: {
       step: '11',
-      title: '核销工作台',
-      desc: '面向园区工作人员的极简入口：扫码或输码，一步进入校验结果。',
+      title: '活动核销工作台',
+      desc: '活动核销员用手机号登录小程序即可进入，不需要后台账号；先选活动，再核销该活动的票。',
       list: [
-        '核销员与公园绑定，页面顶部常驻当前园区。',
+        '只列出被活动管理员指派的本人活动，一个账号可负责多个活动。',
+        '每个活动显示待核销票数，进入后扫码或输入核销码。',
+        '营地核销已拆分为独立的「营地核销工作台」，这里只处理活动票。',
+        '核销记录实时同步后台，无需额外登录。'
+      ]
+    },
+    cworkbench: {
+      step: '13',
+      title: '营地核销工作台',
+      desc: '园区核销员进入后先选定营地，再扫码核销该营地的露营订单。',
+      list: [
+        '只列出被营地负责人指派的本人营地，一个账号可负责多个营地。',
+        '每个营地显示待核销订单数与会话范围，进入后扫码或输码。',
+        '核销权限严格按营地隔离，跨营地核销会被拦截并记入日志。'
+      ]
+    },
+    averify: {
+      step: '12',
+      title: '活动核销',
+      desc: '核销范围锁定在当前活动：跨活动、重复核销、已失效都会被拦下并说明原因。',
+      list: [
+        '演示用待核销编码自动列出，点击即可填入。',
+        '校验顺序：是否本活动 → 订单状态 → 是否已核销 → 场次。',
+        '可核销时需二次确认，避免误触放行。',
+        '确认后待核销与已核销计数同步刷新。'
+      ]
+    },
+    scan: {
+      step: '14',
+      title: '营地核销',
+      desc: '在营地核销工作台选定营地后进入：扫码或输码，一步得到校验结果。',
+      list: [
+        '核销员与营地绑定，页面顶部常驻当前营地。',
         '保留最近核销记录，便于现场回溯。',
         '扫码失败可改用编码输入，不阻断排队。'
       ]
     },
     verify: {
-      step: '12',
-      title: '核销确认 / 结果',
+      step: '15',
+      title: '营地核销确认 / 结果',
       desc: '五类校验结果统一视觉语言：成功绿、异常红、提示黄。',
       list: [
         '校验顺序：订单状态 → 园区权限 → 是否重复核销 → 有效期。',
@@ -619,18 +823,18 @@
       ]
     },
     profile: {
-      step: '13',
+      step: '16',
       title: '我的',
       desc: '普通用户与核销员共用一套账户，员工入口按权限显示。',
       list: [
         '统计卡直接反映待使用与已核销数量。',
-        '“核销工作台”仅对核销员可见。',
+        '活动核销工作台与营地核销工作台是两个独立入口，各自只做一类核销。',
         '客服与常见问题保留入口，原型中不展开。'
       ]
     }
   };
 
-  var TAB_SCREENS = { home: 'home', parks: 'parks', orders: 'orders', profile: 'profile' };
+  var TAB_SCREENS = { home: 'home', acts: 'acts', parks: 'parks', orders: 'orders', profile: 'profile' };
 
   /* 屏幕层级：用于判断「进入」还是「返回」，让转场方向符合心智 */
   var SCREEN_DEPTH = {
@@ -638,9 +842,28 @@
     parks: 1, park: 2, confirm: 3, pay: 4,
     orders: 1, order: 2,
     acts: 1, act: 2, actconfirm: 3,
-    scan: 1, verify: 2,
+    workbench: 2, averify: 3, cworkbench: 2, scan: 3, verify: 4,
     profile: 1
   };
+
+  /* 底部导航选中滑块：宽度与位置贴合当前项 */
+  function syncTabIndicator() {
+    var bar = $('#tabbar');
+    var ind = $('#tab-indicator');
+    if (!bar || !ind) return;
+    var active = bar.querySelector('.tabbar__item.is-active');
+    if (!active || bar.classList.contains('is-hidden') || !bar.offsetWidth) {
+      ind.style.width = '0px';
+      return;
+    }
+    var br = bar.getBoundingClientRect();
+    var ar = active.getBoundingClientRect();
+    var inset = 6;
+    ind.style.width = Math.max(0, Math.round(ar.width - inset * 2)) + 'px';
+    ind.style.transform = 'translateX(' + Math.round(ar.left - br.left + inset) + 'px)';
+  }
+
+  window.addEventListener('resize', syncTabIndicator);
 
   function setScreen(name) {
     if (!NOTE[name]) name = 'home';
@@ -662,6 +885,8 @@
     $$('#tabbar .tabbar__item').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-go') === tab);
     });
+
+    syncTabIndicator();
 
     var index = 1;
     $$('.mp-nav__item').forEach(function (b, i) {
@@ -693,10 +918,14 @@
     if (name === 'pay') renderPay();
     if (name === 'orders') renderOrders();
     if (name === 'order') renderOrderDetail();
+    if (name === 'workbench') renderWorkbench();
+    if (name === 'cworkbench') renderCWorkbench();
+    if (name === 'averify') renderAVerify();
     if (name === 'scan') renderScanRecords();
     if (name === 'verify') renderVerify();
     if (name === 'profile') renderProfile();
     if (name === 'home') {
+      applyHomeConfig();
       renderHomeParks();
       renderHomeActs();
       window.UI.countUp($('.screen[data-screen="home"]'));
@@ -709,13 +938,13 @@
     var min = park.priceFrom;
     var free = park.seats.filter(function (s) { return s.state === 'ok' || s.state === 'low'; }).length;
     return '' +
-      '<button class="park-card" type="button" data-park="' + park.id + '">' +
-        '<img class="park-card__img" src="' + park.cover + '" alt="">' +
-        '<span class="park-card__body">' +
-          '<span class="park-card__name">' + esc(park.name) + '</span>' +
-          '<span class="park-card__meta">' + esc(park.area) + ' · ' + park.dist + ' · ' + park.hours + '</span>' +
-          '<span class="park-card__meta">' + park.tags.map(function (t) { return '#' + t; }).join(' ') + '</span>' +
-          '<span class="park-card__foot">' +
+      '<button class="row-card" type="button" data-park="' + park.id + '">' +
+        '<img class="row-card__img" src="' + park.cover + '" alt="">' +
+        '<span class="row-card__body">' +
+          '<span class="row-card__name">' + esc(park.name) + '</span>' +
+          '<span class="row-card__meta">' + esc(park.area) + ' · ' + park.dist + ' · ' + park.hours + '</span>' +
+          '<span class="row-card__meta">' + park.tags.map(function (t) { return '#' + t; }).join(' ') + '</span>' +
+          '<span class="row-card__foot">' +
             '<span class="price">¥' + min + '<small>起 / 场</small></span>' +
             '<span class="badge ' + (free > 4 ? 'badge--leaf' : 'badge--wheat') + '">' + free + ' 个可约</span>' +
           '</span>' +
@@ -1120,13 +1349,14 @@
         '<span class="act-card__body">' +
           '<span class="act-card__tags">' +
             (a.flagship ? '<span class="act-card__flag">重点展示</span>' : '') +
+            (a.free ? '<span class="act-card__free">免费</span>' : '') +
             '<span class="act-card__cat">' + esc(a.catName) + '</span>' +
           '</span>' +
           '<span class="act-card__title">' + esc(a.title) + '</span>' +
-          '<span class="act-card__meta">' + esc(getPark(a.parkId).name) + ' · ' + a.time + '</span>' +
+          '<span class="act-card__meta">' + esc(a.catName) + ' · ' + a.time + '</span>' +
           '<span class="act-card__meta">可售 ' + actSaleLabel(a) + ' · 每单限 ' + a.limit + ' 张</span>' +
           '<span class="act-card__foot">' +
-            '<span class="price">¥' + min + '<small>起 / 张</small></span>' +
+            '<span class="price">' + (min > 0 ? '¥' + min + '<small>起 / 张</small>' : '免费<small> · 入场</small>') + '</span>' +
             '<span class="badge ' + b.cls + '">' + b.text + '</span>' +
           '</span>' +
         '</span>' +
@@ -1140,7 +1370,7 @@
     var list = ACTS.filter(function (a) {
       if (state.actCat !== 'all' && a.cat !== state.actCat) return false;
       if (!kw) return true;
-      return (a.title + getPark(a.parkId).name + a.catName + a.tags.join('')).indexOf(kw) >= 0;
+      return (a.title + a.place + a.catName + a.tags.join('')).indexOf(kw) >= 0;
     });
     list = sortActs(list);
     $('#act-count').textContent = '共 ' + list.length + ' 场活动';
@@ -1162,11 +1392,20 @@
       return;
     }
     host.innerHTML = sortActs(ACTS).slice(0, 2).map(function (a) {
-      return '<button class="activity-card" type="button" data-act="' + a.id + '">' +
-        '<img src="' + ACT_COVER + '" alt="">' +
-        '<span class="activity-card__body">' +
-          '<span class="activity-card__title">' + esc(a.title) + ' · ' + dateInfo(dayAt(a.saleFrom)).md + ' 起</span>' +
-          '<span class="activity-card__meta">' + esc(getPark(a.parkId).name) + ' · ' + a.catName + ' · ' + actBadge(a).text + '</span>' +
+      var b = actBadge(a);
+      var min = a.tiers.reduce(function (n, t) {
+        return t.price > 0 && (n === 0 || t.price < n) ? t.price : n;
+      }, 0);
+      return '<button class="row-card" type="button" data-act="' + a.id + '">' +
+        '<img class="row-card__img" src="' + ACT_COVER + '" alt="">' +
+        '<span class="row-card__body">' +
+          '<span class="row-card__name">' + esc(a.title) + '</span>' +
+          '<span class="row-card__meta">' + esc(a.catName) + ' · ' + a.time + '</span>' +
+          '<span class="row-card__meta">可售 ' + actSaleLabel(a) + ' · 每单限 ' + a.limit + ' 张</span>' +
+          '<span class="row-card__foot">' +
+            '<span class="price">' + (min > 0 ? '¥' + min + '<small>起 / 张</small>' : '免费<small> · 入场</small>') + '</span>' +
+            '<span class="badge ' + b.cls + '">' + b.text + '</span>' +
+          '</span>' +
         '</span>' +
       '</button>';
     }).join('');
@@ -1202,19 +1441,24 @@
   function renderAct() {
     var d = actDraft();
     var a = d.act;
-    var park = getPark(a.parkId);
 
     $('#ad-img').src = ACT_COVER;
     $('#ad-title').textContent = a.title;
-    $('#ad-sub').textContent = park.name + ' · ' + a.time;
+    $('#ad-sub').textContent = a.catName + ' · ' + a.time;
     $('#ad-tags').innerHTML = a.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
-    $('#ad-park').textContent = park.name;
+    $('#ad-park').textContent = a.place;
     $('#ad-time').textContent = a.time + ' · ' + a.duration;
     $('#ad-sale').textContent = actSaleLabel(a);
     $('#ad-left').textContent = '剩余 ' + actLeft(a) + ' 张';
     $('#ad-intro').textContent = a.intro;
     $('#ad-limit-hint').textContent = '每单最多 ' + a.limit + ' 张';
     $('#ad-date-hint').textContent = '可选 ' + d.dates.length + ' 天';
+    if ($('#ad-cancel-note')) {
+      var acH = entityCfg('act').cancelHours;
+      $('#ad-cancel-note').textContent = acH > 0
+        ? '活动开始前 ' + acH + ' 小时可免费取消，逾期不支持退款。'
+        : '本活动不支持取消，请确认行程后再预约。';
+    }
 
     $('#ad-dates').innerHTML = d.dates.map(function (item, i) {
       var full = item.left <= 0;
@@ -1236,7 +1480,7 @@
           '<div class="ticket-row__meta">' + esc(t.note) + ' · ' + (soldOut ? '本日已售罄' : '剩余 ' + left + ' 张') + '</div>' +
         '</div>' +
         '<div class="ticket-row__side">' +
-          '<div class="ticket-row__price">¥' + t.price + '</div>' +
+          '<div class="ticket-row__price' + (t.price === 0 ? ' is-free' : '') + '">' + priceText(t.price) + '</div>' +
           '<div class="stepper">' +
             '<button class="stepper__btn" type="button" data-ticket-dec="' + t.id + '"' + (n <= 0 ? ' disabled' : '') + ' aria-label="减少' + esc(t.name) + '">−</button>' +
             '<span class="stepper__val">' + n + '</span>' +
@@ -1252,10 +1496,13 @@
   function syncActTotals() {
     var d = actDraft();
     $('#ad-qty').textContent = d.count;
-    $('#ad-total').textContent = '¥' + d.total;
-    $('#ad-total-bar').textContent = '¥' + d.total;
+    $('#ad-total').textContent = priceText(d.total);
+    $('#ad-total-bar').textContent = priceText(d.total);
+    $('#ad-total').classList.toggle('is-free', d.total === 0 && d.count > 0);
+    $('#ad-total-bar').classList.toggle('is-free', d.total === 0 && d.count > 0);
     var next = $('#act-next');
     next.disabled = d.count < 1;
+    next.textContent = d.count > 0 && d.total === 0 ? '免费预约' : '下一步';
     next.setAttribute('aria-disabled', String(d.count < 1));
   }
 
@@ -1337,16 +1584,23 @@
     $('#ac-title').textContent = a.title;
     $('#ac-date').textContent = d.date.info.label + ' ' + d.date.info.dow;
     $('#ac-time').textContent = a.time;
-    $('#ac-park').textContent = getPark(a.parkId).name;
+    $('#ac-park').textContent = a.place;
     $('#ac-tickets').textContent = d.lines.map(function (l) { return l.name + ' ×' + l.qty; }).join('、') || '未选票种';
     $('#ac-fee-list').innerHTML = d.lines.map(function (l) {
-      return '<div class="row"><dt>' + esc(l.name) + ' ×' + l.qty + '</dt><dd>¥' + (l.price * l.qty) + '</dd></div>';
-    }).join('') + '<div class="row"><dt>服务费</dt><dd>¥0</dd></div>';
-    $('#ac-total').textContent = '¥' + d.total;
-    $('#ac-pay-amount').textContent = '¥' + d.total;
+      return '<div class="row"><dt>' + esc(l.name) + ' ×' + l.qty + '</dt><dd>' + priceText(l.price * l.qty) + '</dd></div>';
+    }).join('') + '<div class="row"><dt>服务费</dt><dd>免费</dd></div>';
+    var free = d.total === 0;
+    $('#ac-total').textContent = priceText(d.total);
+    $('#ac-pay-amount').textContent = priceText(d.total);
+    $('#ac-pay-amount').style.color = free ? 'var(--leaf-700)' : 'var(--rust-700)';
+    $('#ac-pay-btn').textContent = free ? '确认预约（免费）' : '提交并支付';
+    if ($('#ac-free-hint')) {
+      $('#ac-free-hint').hidden = !free;
+    }
     if (!$('#ac-name').value) $('#ac-name').value = '林小满';
     if (!$('#ac-phone').value) $('#ac-phone').value = '13800006621';
-    startCountdown();
+    renderDeclare('act');
+    startCountdown('act');
   }
 
   function validateActBooking() {
@@ -1369,12 +1623,14 @@
       window.UI.toast('请先阅读并勾选《活动预约须知》');
       return false;
     }
+    if (!validateDeclare('act')) return false;
     return true;
   }
 
   function submitActOrder() {
     if (!validateActBooking()) return;
     var d = actDraft();
+    var free = d.total === 0;
     var btn = $('#ac-pay-btn');
     if (btn.disabled) return;
     btn.classList.add('is-loading');
@@ -1392,7 +1648,9 @@
         holder: $('#ac-name').value.trim(),
         phone: $('#ac-phone').value.trim(),
         remark: $('#ac-remark').value.trim(),
-        status: 'unpaid'
+        sign: signPayload('act'),
+        free: free,
+        status: free ? 'unused' : 'unpaid'
       });
       state.orders.unshift(order);
       state.payOrder = order;
@@ -1400,11 +1658,270 @@
       state.payFailed = false;
       state.actQtyFor = null;
 
+      /* 免费活动不走支付：确认即生效并直接生成核销码 */
+      if (free) {
+        setScreen('pay');
+        return;
+      }
+
       setTimeout(function () {
         if (!state.payFailed) order.status = 'unused';
         setScreen('pay');
       }, 450);
     }, 700);
+  }
+
+  /* ---------------- 声明与签署 ---------------- */
+
+  var SIGNS = { camp: null, act: null };
+  var PADS = {};
+
+  function declareDocs(cfg) {
+    var docs = [];
+    if (cfg.disclaimer.on && String(cfg.disclaimer.text).trim()) {
+      docs.push({ title: '免责声明', text: cfg.disclaimer.text });
+    }
+    if (cfg.health.on && String(cfg.health.text).trim()) {
+      docs.push({ title: '身体状况声明', text: cfg.health.text });
+    }
+    return docs;
+  }
+
+  function declareVisible(kind) {
+    var cfg = declareCfg(kind);
+    return declareDocs(cfg).length > 0;
+  }
+
+  function declarePrefix(kind) { return kind === 'act' ? 'ac' : 'cf'; }
+
+  function renderDeclare(kind) {
+    var px = declarePrefix(kind);
+    var card = $(kind === 'act' ? '#ac-declare' : '#cf-declare');
+    if (!card) return;
+    var cfg = declareCfg(kind);
+    var docs = declareDocs(cfg);
+    var show = docs.length > 0;
+    var key = JSON.stringify(docs) + '|' + cfg.signMode + '|' + cfg.required;
+
+    if (!show) {
+      card.hidden = true;
+      card.innerHTML = '';
+      card.dataset.key = '';
+      SIGNS[kind] = null;
+      PADS[kind] = null;
+      return;
+    }
+
+    card.hidden = false;
+    if (card.dataset.key === key && card.querySelector('.declare__doc')) return;
+
+    card.dataset.key = key;
+    SIGNS[kind] = null;
+    PADS[kind] = null;
+
+    card.innerHTML =
+      '<div class="declare__head">' +
+        '<div>' +
+          '<div class="declare__title">' + icon('i-shield') + '签署声明</div>' +
+          '<div class="declare__sub">共 ' + docs.length + ' 份 · ' + (cfg.required ? '签署后才能提交支付' : '可选签署') + ' · 条款可滑动查看</div>' +
+        '</div>' +
+        '<span class="badge ' + (cfg.required ? 'badge--wheat' : 'badge--neutral') + '">' +
+          (cfg.signMode === 'hand' ? '手写签名' : '勾选确认') +
+        '</span>' +
+      '</div>' +
+      docs.map(function (d, i) {
+        return '<div class="declare__doc">' +
+          '<h4>' + (i + 1) + '. ' + esc(d.title) + '</h4>' +
+          String(d.text).split(/\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        '</div>';
+      }).join('') +
+      '<label class="checkbox u-mt-3">' +
+        '<input type="checkbox" id="' + px + '-declare-agree">' +
+        '<span>我已逐条阅读并同意以上' + (docs.length > 1 ? '两份声明' : '声明') + '</span>' +
+      '</label>' +
+      (cfg.signMode === 'hand'
+        ? '<div class="u-mt-3">' +
+            '<div class="u-row u-row--between u-mb-2">' +
+              '<span class="u-micro u-muted">手写签名' + (cfg.required ? '<span class="field__req">*</span>' : '') + '</span>' +
+              '<button class="link-btn" type="button" data-sign-clear="' + kind + '">清除重签</button>' +
+            '</div>' +
+            '<div class="sign-pad" id="' + px + '-sign-pad">' +
+              '<canvas id="' + px + '-sign-canvas" aria-label="手写签名区域"></canvas>' +
+              '<span class="sign-pad__hint">请在此签名（手指或鼠标书写）</span>' +
+            '</div>' +
+            '<div class="sign-pad__bar u-mt-2">' +
+              '<span class="sign-pad__state" id="' + px + '-sign-state">' + icon('i-pen', 'icon--sm') + '未签名</span>' +
+              '<span class="u-micro u-faint" id="' + px + '-sign-time"></span>' +
+            '</div>' +
+          '</div>'
+        : '') +
+      '<p class="u-micro u-faint u-mt-2">签署记录（签署人与时间）随订单归档，可在订单详情查看。</p>';
+
+    if (cfg.signMode === 'hand') initSignPad(kind);
+  }
+
+  function initSignPad(kind) {
+    var px = declarePrefix(kind);
+    var canvas = $('#' + px + '-sign-canvas');
+    if (!canvas) return;
+    var host = $('#' + px + '-sign-pad');
+    var stateEl = $('#' + px + '-sign-state');
+    var timeEl = $('#' + px + '-sign-time');
+    var rect = canvas.getBoundingClientRect();
+
+    /* 屏幕刚切到可见时可能还没完成布局，下一帧再量一次 */
+    if (rect.width < 8 || rect.height < 8) {
+      window.requestAnimationFrame(function () { initSignPad(kind); });
+      return;
+    }
+
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink-800').trim() || '#22302A';
+
+    var drawing = false;
+    var last = null;
+    var has = false;
+
+    function point(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function stamp() {
+      has = true;
+      host.classList.add('is-signed');
+      stateEl.classList.add('is-on');
+      stateEl.innerHTML = icon('i-check', 'icon--sm') + '已签名';
+      var d = new Date();
+      timeEl.textContent = (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 ' +
+        pad(d.getHours()) + ':' + pad(d.getMinutes());
+      SIGNS[kind] = { method: 'hand', at: timeEl.textContent, url: canvas.toDataURL('image/png') };
+    }
+
+    canvas.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button > 0) return;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      last = point(e);
+      ctx.beginPath();
+      ctx.moveTo(last.x, last.y);
+      ctx.lineTo(last.x + 0.01, last.y + 0.01);
+      ctx.stroke();
+      stamp();
+    });
+
+    canvas.addEventListener('pointermove', function (e) {
+      if (!drawing) return;
+      var p = point(e);
+      ctx.beginPath();
+      ctx.moveTo(last.x, last.y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      last = p;
+    });
+
+    function endDraw() {
+      if (!drawing) return;
+      drawing = false;
+      stamp();
+    }
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+    canvas.addEventListener('pointerleave', endDraw);
+
+    PADS[kind] = {
+      clear: function () {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        has = false;
+        host.classList.remove('is-signed');
+        stateEl.classList.remove('is-on');
+        stateEl.innerHTML = icon('i-pen', 'icon--sm') + '未签名';
+        timeEl.textContent = '';
+        SIGNS[kind] = null;
+      },
+      isEmpty: function () { return !has; }
+    };
+  }
+
+  function clearSign(kind) {
+    if (PADS[kind]) PADS[kind].clear();
+    SIGNS[kind] = null;
+    window.UI.toast('已清除签名，请重新签署');
+  }
+
+  function validateDeclare(kind) {
+    var cfg = declareCfg(kind);
+    if (!declareVisible(kind)) return true;
+
+    /* 「可选签署」时只记录、不拦截；「必须签署」时勾选与手写签名都要满足 */
+    if (cfg.required) {
+      var box = $('#' + declarePrefix(kind) + '-declare-agree');
+      if (box && !box.checked) {
+        window.UI.toast('请先阅读并勾选声明');
+        return false;
+      }
+      if (cfg.signMode === 'hand') {
+        if (!SIGNS[kind] || (PADS[kind] && PADS[kind].isEmpty())) {
+          window.UI.toast('请完成手写签名后再提交');
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  function signPayload(kind) {
+    var cfg = declareCfg(kind);
+    var docs = declareDocs(cfg);
+    if (!docs.length) return null;
+    var sig = SIGNS[kind];
+    if (!sig && cfg.signMode === 'check') {
+      var box = $('#' + declarePrefix(kind) + '-declare-agree');
+      if (!box || !box.checked) return null;
+      var d = new Date();
+      sig = {
+        method: 'check',
+        at: (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes()),
+        url: ''
+      };
+    }
+    if (!sig) return null;
+    return {
+      docs: docs.map(function (d) { return d.title; }),
+      method: sig.method,
+      at: sig.at,
+      url: sig.url || ''
+    };
+  }
+
+  function signCard(o) {
+    if (!o.sign) return '';
+    var s = o.sign;
+    var hand = s.method === 'hand' && !!s.url;
+    return '<div class="mp-card u-mt-3">' +
+      '<div class="u-row u-row--between">' +
+        '<div class="declare__title">' + icon('i-shield') + '声明已签署</div>' +
+        '<span class="badge badge--leaf">' + (hand ? '手写签名' : '勾选确认') + '</span>' +
+      '</div>' +
+      '<div class="declare__signed">' +
+        (hand
+          ? '<img class="sign-thumb" src="' + s.url + '" alt="签署笔迹">'
+          : '<span class="u-micro u-muted">签署方式：勾选确认</span>') +
+        '<div>' +
+          '<div class="u-xs" style="font-weight:600">' + esc(o.holder) + '</div>' +
+          '<div class="u-micro u-faint">' + esc(s.at || '—') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="u-micro u-faint u-mt-2">已签署：' + (s.docs || []).map(esc).join('、') + '，记录随订单归档。</p>' +
+    '</div>';
   }
 
   /* ---------------- 订单确认 ---------------- */
@@ -1433,12 +1950,17 @@
     if (Number($('#cf-count').value) > d.seat.cap) $('#cf-count').value = d.seat.cap;
     if (!$('#cf-name').value) $('#cf-name').value = '林小满';
     if (!$('#cf-phone').value) $('#cf-phone').value = '13800006621';
-    startCountdown();
+    if ($('#cf-notice-cancel')) {
+      $('#cf-notice-cancel').textContent =
+        '开场前 ' + entityCfg('camp').cancelHours + ' 小时可免费取消；开场后未到场视为已使用。';
+    }
+    renderDeclare('camp');
+    startCountdown('camp');
   }
 
-  function startCountdown() {
+  function startCountdown(kind) {
     stopCountdown();
-    state.countdown = 600;
+    state.countdown = entityCfg(kind || activeKind()).payMinutes * 60;
     paintCountdown();
     state.countdownTimer = setInterval(function () {
       state.countdown -= 1;
@@ -1487,6 +2009,7 @@
       window.UI.toast('请先阅读并勾选《预订须知》');
     }
     if (!ok && $('#cf-agree').checked) window.UI.toast('请检查联系人与同行人数');
+    if (ok && !validateDeclare('camp')) ok = false;
     return ok;
   }
 
@@ -1513,6 +2036,7 @@
         phone: $('#cf-phone').value.trim(),
         amount: d.total,
         remark: $('#cf-remark').value.trim(),
+        sign: signPayload('camp'),
         status: 'unpaid'
       });
       state.orders.unshift(order);
@@ -1537,19 +2061,23 @@
       state.payOrder = order;
     }
     var fail = state.payFailed;
+    var free = !fail && (order.free || Number(order.amount) === 0);
     var hero = $('#pay-hero');
     hero.classList.toggle('result-hero--fail', fail);
     $('#pay-icon').innerHTML = '<use href="#' + (fail ? 'i-close' : 'i-check') + '"/>';
-    $('#pay-title').textContent = fail ? '支付未完成' : '支付成功';
+    $('#pay-title').textContent = fail ? '支付未完成' : (free ? '预约成功' : '支付成功');
+    if ($('#pay-topbar-title')) $('#pay-topbar-title').textContent = fail ? '支付结果' : (free ? '预约结果' : '支付结果');
     $('#pay-desc').textContent = fail
       ? '支付已超时或被取消，订单已保留 10 分钟，可重新发起支付。'
-      : '核销码已生成，请在入园时出示。订单可在“我的预约”中查看。';
+      : (free
+        ? '免费活动无需支付，核销码已生成，请在入场时出示。'
+        : '核销码已生成，请在入场时出示。订单可在“我的预约”中查看。');
     $('#pay-qr-wrap').style.display = fail ? 'none' : '';
     $('#pay-code').textContent = order.code;
     $('#pay-order-no').textContent = order.no;
     var isAct = order.type === 'activity';
     $('#pay-park').textContent = isAct ? order.actTitle : order.parkName;
-    $('#pay-amount').textContent = '¥' + order.amount;
+    $('#pay-amount').textContent = priceText(order.amount);
 
     $('#pay-park-label').textContent = isAct ? '活动' : '公园';
     $('#pay-time-label').textContent = isAct ? '参与时间' : '使用时间';
@@ -1558,6 +2086,8 @@
       ? order.date.label + ' ' + order.date.dow + ' · ' + order.time
       : order.date.label + ' ' + order.date.dow + ' · ' + order.slotName;
     $('#pay-seat').textContent = isAct ? order.ticketText : order.seatId + ' · ' + order.seatName;
+    if ($('#pay-amount-label')) $('#pay-amount-label').textContent = free ? '费用' : '实付金额';
+    if ($('#pay-fail-wrap')) $('#pay-fail-wrap').hidden = free;
     $('#pay-fail-btn').textContent = fail ? '重新发起支付（演示成功）' : '演示支付失败 / 超时';
   }
 
@@ -1569,7 +2099,9 @@
         '<button class="btn btn--primary btn--sm" type="button" data-order-act="pay" data-no="' + o.no + '">去支付</button>';
     }
     if (o.status === 'unused') {
-      return '<button class="btn btn--secondary btn--sm" type="button" data-order-act="refund" data-no="' + o.no + '">申请退款</button>' +
+      return (o.free
+        ? '<button class="btn btn--secondary btn--sm" type="button" data-order-act="cancel" data-no="' + o.no + '">取消预约</button>'
+        : '<button class="btn btn--secondary btn--sm" type="button" data-order-act="refund" data-no="' + o.no + '">申请退款</button>') +
         '<button class="btn btn--primary btn--sm" type="button" data-order-act="detail" data-no="' + o.no + '">查看核销码</button>';
     }
     if (o.status === 'used') {
@@ -1591,13 +2123,13 @@
           '<span class="order-card__thumb order-card__thumb--act">' + o.qty + ' 张<br>' + o.date.md + '</span>' +
           '<span class="order-card__info">' +
             '<span class="order-card__line">' + o.date.label + ' ' + o.date.dow + ' · ' + o.time + '</span>' +
-            '<span class="order-card__line u-faint">' + esc(o.parkName) + '</span>' +
+            '<span class="order-card__line u-faint">' + esc(o.parkName || o.place) + '</span>' +
             '<span class="order-card__line u-faint">' + esc(o.ticketText) + '</span>' +
             '<span class="order-card__line u-faint u-mono">' + o.no + '</span>' +
           '</span>' +
         '</div>' +
         '<div class="order-card__foot">' +
-          '<span class="order-card__amount">实付 <b>¥' + o.amount + '</b></span>' +
+          '<span class="order-card__amount">' + (o.free ? '费用' : '实付') + ' <b>' + priceText(o.amount) + '</b></span>' +
           '<span class="order-card__actions">' + actOrderActions(o) + '</span>' +
         '</div>' +
       '</div>';
@@ -1623,7 +2155,7 @@
     return '' +
       '<div class="order-card" data-order="' + o.no + '">' +
         '<div class="order-card__head">' +
-          '<span class="order-card__park">' + esc(o.parkName) + '</span>' +
+          '<span class="order-card__park">' + esc(o.parkName || o.place) + '</span>' +
           '<span class="badge ' + st.badge + '">' + st.label + '</span>' +
         '</div>' +
         '<div class="order-card__body">' +
@@ -1694,15 +2226,18 @@
       actions = '<button class="btn btn--secondary btn--block" type="button" data-order-act="cancel" data-no="' + o.no + '">取消预约</button>' +
         '<button class="btn btn--primary btn--block u-mt-2" type="button" data-order-act="pay" data-no="' + o.no + '">继续支付 ¥' + o.amount + '</button>';
     } else if (o.status === 'unused') {
-      actions = '<button class="btn btn--secondary btn--block" type="button" data-order-act="refund" data-no="' + o.no + '">申请退款</button>' +
-        '<button class="btn btn--primary btn--block u-mt-2" type="button" data-toast="已放大核销码，现场扫码即可">放大核销码</button>';
+      actions = o.free
+        ? '<button class="btn btn--secondary btn--block" type="button" data-order-act="cancel" data-no="' + o.no + '">取消预约</button>' +
+          '<button class="btn btn--primary btn--block u-mt-2" type="button" data-toast="已放大核销码，现场扫码即可">放大核销码</button>'
+        : '<button class="btn btn--secondary btn--block" type="button" data-order-act="refund" data-no="' + o.no + '">申请退款</button>' +
+          '<button class="btn btn--primary btn--block u-mt-2" type="button" data-toast="已放大核销码，现场扫码即可">放大核销码</button>';
     } else {
       actions = '<button class="btn btn--primary btn--block" type="button" data-order-act="again" data-no="' + o.no + '">再约一次</button>';
     }
 
     var timeline = [
       { title: '预约创建', meta: o.createdAt, icon: 'i-ticket', on: true },
-      { title: o.status === 'unpaid' ? '等待支付' : '支付成功', meta: o.status === 'unpaid' ? '请在 10 分钟内完成支付' : '支付方式：微信支付（演示）', icon: 'i-wallet', on: o.status !== 'unpaid' },
+      { title: o.status === 'unpaid' ? '等待支付' : (o.free ? '预约成功' : '支付成功'), meta: o.status === 'unpaid' ? '请在 ' + entityCfg('act').payMinutes + ' 分钟内完成支付' : (o.free ? '免费活动 · 无需支付，已生成核销码' : '支付方式：微信支付（演示）'), icon: o.free ? 'i-check' : 'i-wallet', on: o.status !== 'unpaid' },
       { title: o.status === 'used' ? '已核销' : (o.status === 'cancelled' ? '预约已取消' : (o.status === 'refunded' ? '退款已完成' : '待现场核销')), meta: o.status === 'used' ? (o.verifiedAt || '') : (o.status === 'cancelled' ? '用户取消，票量已释放' : (o.status === 'refunded' ? '退款原路返回，1–3 个工作日到账' : '凭核销码在 ' + o.date.label + ' ' + o.time + ' 入场')), icon: o.status === 'cancelled' || o.status === 'refunded' ? 'i-close' : (o.status === 'used' ? 'i-check' : 'i-scan'), on: o.status !== 'expired' }
     ];
 
@@ -1710,7 +2245,7 @@
       '<div class="detail-head">' +
         '<h2>' + st.label + '</h2>' +
         '<p class="u-mono">' + o.no + '</p>' +
-        '<div class="detail-head__amount">¥' + o.amount + '</div>' +
+        '<div class="detail-head__amount' + (o.free ? ' is-free' : '') + '">' + priceText(o.amount) + '</div>' +
         '<div class="detail-head__actions">' +
           '<span class="badge badge--wheat">活动</span>' +
           '<span class="badge badge--forest">' + o.date.label + ' ' + o.date.dow + '</span>' +
@@ -1721,13 +2256,14 @@
       '<div class="mp-card u-mt-3">' +
         '<div class="summary-card__title">' + esc(o.actTitle) + '</div>' +
         '<div class="rows u-mt-2">' +
-          '<div class="row"><dt>活动地点</dt><dd>' + esc(o.parkName) + '</dd></div>' +
+          '<div class="row"><dt>活动地点</dt><dd>' + esc(o.place || o.parkName) + '</dd></div>' +
           '<div class="row"><dt>场次时间</dt><dd>' + o.time + '</dd></div>' +
           '<div class="row"><dt>票种与数量</dt><dd>' + esc(o.ticketText) + '（共 ' + o.qty + ' 张）</dd></div>' +
           '<div class="row"><dt>联系人</dt><dd>' + esc(o.holder) + ' · ' + o.phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2') + '</dd></div>' +
           (o.remark ? '<div class="row"><dt>备注</dt><dd>' + esc(o.remark) + '</dd></div>' : '') +
         '</div>' +
       '</div>' +
+      signCard(o) +
       '<div class="mp-card u-mt-3">' +
         '<div class="u-xs" style="font-weight:600;margin-bottom:var(--sp-3)">预约进度</div>' +
         '<div class="timeline">' + timeline.map(function (t) {
@@ -1743,12 +2279,12 @@
       '<div class="mp-card u-mt-3">' +
         '<div class="u-xs" style="font-weight:600;margin-bottom:var(--sp-2)">费用与退改</div>' +
         '<div class="rows">' + o.lines.map(function (l) {
-          return '<div class="row"><dt>' + esc(l.name) + ' ×' + l.qty + '</dt><dd>¥' + (l.price * l.qty) + '</dd></div>';
+          return '<div class="row"><dt>' + esc(l.name) + ' ×' + l.qty + '</dt><dd>' + priceText(l.price * l.qty) + '</dd></div>';
         }).join('') +
-          '<div class="row"><dt>服务费</dt><dd>¥0</dd></div>' +
-          '<div class="row"><dt>实付</dt><dd>¥' + o.amount + '</dd></div>' +
+          '<div class="row"><dt>服务费</dt><dd>免费</dd></div>' +
+          '<div class="row"><dt>' + (o.free ? '费用' : '实付') + '</dt><dd>' + priceText(o.amount) + '</dd></div>' +
         '</div>' +
-        '<p class="u-micro u-faint u-mt-2">活动开始前 24 小时可免费取消；逾期不支持退款；雨天活动改期或全额退款。</p>' +
+        '<p class="u-micro u-faint u-mt-2">活动开始前 ' + entityCfg('act').cancelHours + ' 小时可免费取消；逾期不支持退款；雨天活动改期或全额退款。</p>' +
       '</div>' +
       '<div class="u-mt-4">' + actions + '</div>';
   }
@@ -1789,7 +2325,7 @@
 
     var timeline = [
       { title: '订单创建', meta: o.createdAt, icon: 'i-ticket', on: true },
-      { title: o.status === 'unpaid' ? '等待支付' : '支付成功', meta: o.status === 'unpaid' ? '请在 10 分钟内完成支付' : '支付方式：微信支付（演示）', icon: 'i-wallet', on: o.status !== 'unpaid' },
+      { title: o.status === 'unpaid' ? '等待支付' : '支付成功', meta: o.status === 'unpaid' ? '请在 ' + entityCfg('camp').payMinutes + ' 分钟内完成支付' : '支付方式：微信支付（演示）', icon: 'i-wallet', on: o.status !== 'unpaid' },
       { title: o.status === 'used' ? '已核销' : (o.status === 'cancelled' ? '订单已取消' : (o.status === 'refunded' ? '退款已完成' : '待入园核销')), meta: o.status === 'used' ? (o.verifiedAt || '') : (o.status === 'cancelled' ? '用户取消，未占用营位' : (o.status === 'refunded' ? '退款原路返回，1–3 个工作日到账' : '凭核销码在 ' + o.date.label + ' ' + o.slotName + ' 入场')), icon: o.status === 'cancelled' || o.status === 'refunded' ? 'i-close' : (o.status === 'used' ? 'i-check' : 'i-scan'), on: o.status !== 'expired' }
     ];
 
@@ -1805,7 +2341,7 @@
       '</div>' +
       qr +
       '<div class="mp-card u-mt-3">' +
-        '<div class="summary-card__title">' + esc(o.parkName) + '</div>' +
+        '<div class="summary-card__title">' + esc(o.parkName || o.place) + '</div>' +
         '<div class="rows u-mt-2">' +
           '<div class="row"><dt>营位</dt><dd>' + o.seatId + ' · ' + o.seatName + '</dd></div>' +
           '<div class="row"><dt>入园时段</dt><dd>' + o.slotName + ' ' + o.slotTime + '</dd></div>' +
@@ -1815,6 +2351,7 @@
           (o.remark ? '<div class="row"><dt>备注</dt><dd>' + esc(o.remark) + '</dd></div>' : '') +
         '</div>' +
       '</div>' +
+      signCard(o) +
       '<div class="mp-card u-mt-3">' +
         '<div class="u-xs" style="font-weight:600;margin-bottom:var(--sp-3)">订单进度</div>' +
         '<div class="timeline">' + timeline.map(function (t) {
@@ -1834,7 +2371,7 @@
           '<div class="row"><dt>保险费</dt><dd>¥5</dd></div>' +
           '<div class="row"><dt>实付</dt><dd>¥' + o.amount + '</dd></div>' +
         '</div>' +
-        '<p class="u-micro u-faint u-mt-2">开场前 24 小时可免费取消；开场后未到场视为已使用；恶劣天气闭园全额退款。</p>' +
+        '<p class="u-micro u-faint u-mt-2">开场前 ' + entityCfg('camp').cancelHours + ' 小时可免费取消；开场后未到场视为已使用；恶劣天气闭园全额退款。</p>' +
       '</div>' +
       '<div class="u-mt-4">' + actions + '</div>';
   }
@@ -1842,7 +2379,7 @@
   /* ---------------- 核销 ---------------- */
 
   function renderScanRecords() {
-    var park = getPark('p1');
+    var park = getPark(state.verifyPark || 'p1');
     $('#scan-park').textContent = park.name + ' · 核销员';
     $('#scan-records').innerHTML = state.records.map(function (r) {
       return '<div class="record-row">' +
@@ -1925,7 +2462,14 @@
   }
 
   function renderVerify() {
-    var v = VERIFY[state.verifying] || VERIFY.success;
+    var raw = VERIFY[state.verifying] || VERIFY.success;
+    var curPark = getPark(state.verifyPark || 'p1').name;
+    var swap = function (t) { return String(t || '').split('斗门水乡公园').join(curPark); };
+    var v = {
+      kind: raw.kind, icon: raw.icon, title: raw.title,
+      desc: swap(raw.desc),
+      checks: raw.checks.map(function (c) { return { ok: c.ok, text: swap(c.text), note: swap(c.note) }; })
+    };
     $$('#verify-tabs .chip').forEach(function (c) {
       c.classList.toggle('is-active', c.getAttribute('data-result') === state.verifying);
     });
@@ -1989,6 +2533,189 @@
     window.UI.toast('核销成功，已记录操作日志');
   }
 
+  /* ---------------- 活动核销工作台 ---------------- */
+
+  var ME = { name: '林小满', phone: '13800006621', masked: '138****6621' };
+
+  /* 活动管理员在后台按手机号指派；这里是该账号被指派的活动 */
+  var MY_VERIFY_ACTS = ['a0', 'a1'];
+
+  function myVerifyActs() {
+    return MY_VERIFY_ACTS.map(function (id) { return getAct(id); });
+  }
+
+  function actPendingTickets(actId) {
+    return state.orders.reduce(function (n, o) {
+      return n + (o.type === 'activity' && o.actId === actId && o.status === 'unused' ? o.qty : 0);
+    }, 0);
+  }
+
+  /* 首页只按后台「首页装修」的配置展示内容模块，不再单独插入核销入口 */
+
+  function actUsedTickets(actId) {
+    return state.orders.reduce(function (n, o) {
+      return n + (o.type === 'activity' && o.actId === actId && o.status === 'used' ? o.qty : 0);
+    }, 0);
+  }
+
+  var MY_VERIFY_PARKS = ['p1', 'p2'];
+
+  function campPendingOf(parkId) {
+    return state.orders.reduce(function (n, o) {
+      return n + (o.type === 'camp' && o.parkId === parkId && o.status === 'unused' ? 1 : 0);
+    }, 0);
+  }
+
+  function renderCWorkbench() {
+    var box = $('#cw-parks');
+    if (!box) return;
+    box.innerHTML = MY_VERIFY_PARKS.map(function (id) {
+      var p = getPark(id);
+      var pending = campPendingOf(id);
+      return '<button class="wb-act" type="button" data-verify-park="' + id + '">' +
+        '<span class="wb-act__main">' +
+          '<span class="wb-act__title">' + esc(p.name) + '</span>' +
+          '<span class="wb-act__meta">' + esc(p.code || p.id.toUpperCase()) + ' · ' + esc(p.hours || '08:00–20:00') + '</span>' +
+        '</span>' +
+        '<span class="wb-act__count"><b>' + pending + '</b>待核销</span>' +
+        icon('i-chevron-right', 'icon--sm') +
+      '</button>';
+    }).join('') || emptyState('暂无指派的营地', '请联系营地负责人把你加为营地核销员。');
+  }
+
+  function renderWorkbench() {
+    var acts = myVerifyActs();
+    $('#wb-acts').innerHTML = acts.map(function (a) {
+      var pending = actPendingTickets(a.id);
+      return '<button class="wb-act" type="button" data-verify-act="' + a.id + '">' +
+        '<span class="wb-act__main">' +
+          '<span class="wb-act__title">' + esc(a.title) + '</span>' +
+          '<span class="wb-act__meta">' + esc(a.catName) + ' · ' + a.time + '</span>' +
+        '</span>' +
+        '<span class="wb-act__count"><b>' + pending + '</b>待核销</span>' +
+        icon('i-chevron-right', 'icon--sm') +
+      '</button>';
+    }).join('') || emptyState('暂无指派的活动', '请联系平台管理员把你加为活动核销员。');
+  }
+
+  function actOrderList(actId, status) {
+    return state.orders.filter(function (o) {
+      return o.type === 'activity' && o.actId === actId && o.status === status;
+    });
+  }
+
+  function findActOrder(code) {
+    var q = String(code || '').replace(/\s+/g, '').toUpperCase();
+    if (!q) return null;
+    var list = state.orders.filter(function (o) { return o.type === 'activity'; });
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i];
+      if (o.code.replace(/-/g, '').toUpperCase() === q.replace(/-/g, '') ||
+          o.no.toUpperCase() === q ||
+          o.no.slice(-6).toUpperCase() === q) return o;
+    }
+    return null;
+  }
+
+  function renderAVerify() {
+    var act = getAct(state.verifyActId);
+    var pending = actOrderList(act.id, 'unused');
+    var used = actOrderList(act.id, 'used');
+
+    $('#av-act').textContent = act.title;
+    $('#av-meta').textContent = act.place + ' · ' + act.time + ' · ' + (act.free ? '免费活动' : '付费活动');
+    $('#av-pending').textContent = actPendingTickets(act.id);
+    $('#av-done').textContent = actUsedTickets(act.id);
+
+    $('#av-picks').innerHTML = pending.length
+      ? '<span class="u-micro u-faint" style="width:100%">演示用待核销订单，点击填入：</span>' +
+        pending.slice(0, 3).map(function (o) {
+          return '<button class="chip chip--xs" type="button" data-av-code="' + o.code + '">' + o.code + '</button>';
+        }).join('')
+      : '<span class="u-micro u-faint">本活动暂无待核销订单，可在小程序下一单后回到这里。</span>';
+
+    var body = $('#averify-body');
+    if (!state.avgResult) {
+      body.innerHTML = '<div class="mp-card u-mt-3 u-center">' +
+        '<div class="u-micro u-faint">扫码或输入核销码后，这里会显示校验结果</div>' +
+      '</div>';
+      return;
+    }
+
+    var order = state.avgOrderNo ? orderByNo(state.avgOrderNo) : null;
+    var meta = {
+      success: { kind: 'ok', icon: 'i-check', title: '可以核销', desc: '订单属于本活动、未核销且未失效，确认后即完成核销。' },
+      done: { kind: 'ok', icon: 'i-check', title: '核销完成', desc: '已放行游客，核销记录与操作员已同步到后台。' },
+      duplicate: { kind: 'fail', icon: 'i-close', title: '该票已核销', desc: '同一核销码只能使用一次，请勿重复放行。' },
+      wrong: { kind: 'fail', icon: 'i-shield', title: '不属于本活动', desc: '该核销码属于其他活动。你只能核销被指派的活动。' },
+      invalid: { kind: 'warn', icon: 'i-warning', title: '该订单已失效', desc: '订单已取消、已退款或已过期，无法核销。' },
+      notfound: { kind: 'warn', icon: 'i-search', title: '没有找到该核销码', desc: '请核对编码后重试，或让游客在「我的预约」中打开核销码。' }
+    }[state.avgResult] || { kind: 'warn', icon: 'i-info', title: '请重新扫码', desc: '未获取到有效结果。' };
+
+    var checks = [];
+    if (order) {
+      checks = [
+        { ok: order.actId === act.id, text: '活动匹配：' + act.title, note: order.actId === act.id ? '属于你被指派的活动' : '实际属于「' + order.actTitle + '」' },
+        { ok: order.status === 'unused', text: '订单状态：' + (STATUS[order.status] || {}).label, note: order.status === 'unused' ? '未核销' : '不可再次核销' },
+        { ok: true, text: '游客：' + esc(order.holder), note: order.qty + ' 张 · ' + order.ticketText },
+        { ok: true, text: '场次：' + order.date.label + ' ' + order.time, note: '与活动排期一致' }
+      ];
+    }
+
+    var cta = state.avgResult === 'success'
+      ? '<button class="btn btn--primary btn--lg btn--block u-mt-4" type="button" id="av-confirm">确认核销并放行</button>'
+      : (state.avgResult === 'done'
+        ? '<button class="btn btn--secondary btn--block u-mt-4" type="button" data-av-reset>继续核销</button>'
+        : '<button class="btn btn--secondary btn--block u-mt-4" type="button" data-av-reset>重新扫码</button>');
+
+    body.innerHTML = '<div class="verify-result ' + (meta.kind === 'ok' ? '' : (meta.kind === 'warn' ? 'verify-result--warn' : 'verify-result--fail')) + '">' +
+        '<div class="verify-result__icon">' + icon(meta.icon, 'icon--lg') + '</div>' +
+        '<h2>' + meta.title + '</h2><p>' + meta.desc + '</p>' +
+      '</div>' +
+      (order
+        ? '<div class="mp-card">' +
+            '<div class="summary-card__title">' + esc(order.actTitle) + '</div>' +
+            '<div class="rows u-mt-2">' +
+              '<div class="row"><dt>核销编码</dt><dd class="u-mono">' + order.code + '</dd></div>' +
+              '<div class="row"><dt>票种与数量</dt><dd>' + esc(order.ticketText) + '</dd></div>' +
+              '<div class="row"><dt>参与日期</dt><dd>' + order.date.label + ' · ' + order.time + '</dd></div>' +
+            '</div>' +
+            '<div class="check-list u-mt-3">' + checks.map(function (c) {
+              return '<div class="check-row' + (c.ok ? '' : ' check-row--fail') + '">' +
+                icon(c.ok ? 'i-check' : 'i-warning') +
+                '<span>' + c.text + (c.note ? '<span class="check-row__note">' + c.note + '</span>' : '') + '</span>' +
+              '</div>';
+            }).join('') + '</div>' +
+          '</div>'
+        : '') +
+      cta;
+  }
+
+  function lookupActCode(code) {
+    var input = code != null ? code : ($('#av-input').value || '');
+    var act = getAct(state.verifyActId);
+    var order = findActOrder(input);
+    state.avgOrderNo = order ? order.no : null;
+    if (!order) state.avgResult = 'notfound';
+    else if (order.actId !== act.id) state.avgResult = 'wrong';
+    else if (order.status === 'used') state.avgResult = 'duplicate';
+    else if (order.status !== 'unused') state.avgResult = 'invalid';
+    else state.avgResult = 'success';
+    if ($('#av-input')) $('#av-input').value = String(input == null ? '' : input).trim();
+    renderAVerify();
+  }
+
+  function confirmActVerify() {
+    var order = state.avgOrderNo ? orderByNo(state.avgOrderNo) : null;
+    if (!order) return;
+    order.status = 'used';
+    order.verifiedAt = '今天 ' + pad(new Date().getHours()) + ':' + pad(new Date().getMinutes());
+    state.avgResult = 'done';
+    state.avgOrderNo = null;
+    renderAVerify();
+    window.UI.toast('「' + order.actTitle + '」核销成功，已同步后台');
+  }
+
   /* ---------------- 我的 ---------------- */
 
   function renderProfile() {
@@ -2023,6 +2750,41 @@
 
   document.addEventListener('click', function (e) {
     var target = e.target;
+
+    var signClear = target.closest('[data-sign-clear]');
+    if (signClear) { clearSign(signClear.getAttribute('data-sign-clear')); return; }
+
+    var verifyActBtn = target.closest('[data-verify-act]');
+    if (verifyActBtn) {
+      state.verifyActId = verifyActBtn.getAttribute('data-verify-act');
+      state.avgResult = null;
+      state.avgOrderNo = null;
+      if ($('#av-input')) $('#av-input').value = '';
+      go('averify');
+      return;
+    }
+
+    var verifyParkBtn = target.closest('[data-verify-park]');
+    if (verifyParkBtn) {
+      state.verifyPark = verifyParkBtn.getAttribute('data-verify-park');
+      state.verifying = 'success';
+      state.verifyDone = false;
+      go('scan');
+      return;
+    }
+
+    var avCode = target.closest('[data-av-code]');
+    if (avCode) { lookupActCode(avCode.getAttribute('data-av-code')); return; }
+
+    if (target.closest('[data-av-reset]')) {
+      state.avgResult = null;
+      state.avgOrderNo = null;
+      if ($('#av-input')) $('#av-input').value = '';
+      renderAVerify();
+      return;
+    }
+
+    if (target.closest('#av-confirm')) { confirmActVerify(); return; }
 
     var nav = target.closest('[data-nav]');
     if (nav) { go(nav.getAttribute('data-nav')); return; }
@@ -2394,6 +3156,21 @@
     go('verify');
   });
 
+  /* 活动核销：模拟扫码 / 输码 */
+  $('#av-scan').addEventListener('click', function () {
+    var pending = actOrderList(state.verifyActId, 'unused');
+    if (!pending.length) { window.UI.toast('本活动暂无待核销订单'); return; }
+    lookupActCode(pending[0].code);
+  });
+
+  $('#av-submit').addEventListener('click', function () { lookupActCode(); });
+
+  $('#av-input').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    lookupActCode();
+  });
+
   /* 演示开关 */
   $('#sw-map-fail').addEventListener('change', function () {
     state.broken = this.checked;
@@ -2430,6 +3207,7 @@
       parkId: 'p1', dateIdx: 0, slotId: 'am', seatId: null, view: 'map',
       zoom: 1, tx: 0, ty: 0, broken: false, empty: false, filter: 'all',
       typeFilter: 'all', actCat: 'all', actId: 'a1', actDate: 0, actQtyFor: null, actQty: {},
+      verifyActId: 'a0', verifyPark: 'p1', avgResult: null, avgOrderNo: null,
       verifying: 'success', verifyDone: false, payFailed: false,
       currentOrder: null, payOrder: null
     };
@@ -2442,6 +3220,18 @@
     $('#scan-input').value = '';
     $('#cf-agree').checked = false;
     $('#ac-agree').checked = false;
+    SIGNS.camp = null;
+    SIGNS.act = null;
+    PADS.camp = null;
+    PADS.act = null;
+    ['#cf-declare', '#ac-declare'].forEach(function (sel) {
+      var card = $(sel);
+      if (!card) return;
+      card.hidden = true;
+      card.innerHTML = '';
+      card.dataset.key = '';
+    });
+    applyHomeConfig();
     $$('#park-filters .chip').forEach(function (c, i) { c.classList.toggle('is-active', i === 0); });
     $$('#order-filters .chip').forEach(function (c, i) { c.classList.toggle('is-active', i === 0); });
     $$('#order-type-filters .seg__btn').forEach(function (c, i) { c.classList.toggle('is-active', i === 0); });
@@ -2451,6 +3241,7 @@
   });
 
   /* 首屏 */
+  applyHomeConfig();
   renderHomeParks();
   renderHomeActs();
   setScreen('home');

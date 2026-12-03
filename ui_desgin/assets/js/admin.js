@@ -15,6 +15,7 @@
 
   var ROLE_NAMES = {
     super: '超级管理员',
+    act: '活动管理员',
     park: '园区管理员',
     audit: '审核员',
     staff: '核销员'
@@ -22,6 +23,7 @@
 
   var ROLE_USERS = {
     super: { name: '陈静', initial: '陈' },
+    act: { name: '罗嘉明', initial: '罗' },
     park: { name: '李伟', initial: '李' },
     audit: { name: '周敏', initial: '周' },
     staff: { name: '吴涛', initial: '吴' }
@@ -30,16 +32,11 @@
   var VIEW_META = {
     dash: '运营工作台',
     parks: '公园管理',
-    versions: '地图版本与审批',
-    editor: '地图编辑器',
-    seats: '营位与价格',
-    orders: '露营订单',
-    verify: '露营核销',
-    refunds: '退款管理',
-    schedule: '排期与库存',
-    report: '经营数据',
+    park: '营地工作台',
     acts: '活动管理',
-    staff: '核销员与权限',
+    act: '活动工作台',
+    home: '首页装修',
+    users: '用户管理',
     logs: '操作日志'
   };
 
@@ -48,6 +45,22 @@
   var ACT_IMAGES = ['activity-cover.svg', 'park-cover-1.svg', 'park-cover-2.svg', 'park-cover-3.svg'];
   var PARK_TAGS = ['水乡', '亲子', '湿地', '观鸟', '骑行', '梯田', '日落', '星空', '可带宠物', '可烧烤', '可过夜'];
   var ACT_TAGS = ['亲子', '自然', '手作', '夜游', '农事', '含器材', '含工具', '含热饮', '周末', '雨天照常'];
+
+  /* 新建活动 / 公园时的声明初始文本；之后各自独立维护 */
+  var DEFAULT_DECLARE = {
+    disclaimer:
+      '1. 请按预约的日期与时段入场，逾期未到场视为已使用，不予退款。\n' +
+      '2. 场地内请勿使用明火、燃放烟花；离场前请清理个人垃圾。\n' +
+      '3. 未成年人须由监护人全程陪同，监护人对其安全负责。\n' +
+      '4. 如遇台风、暴雨等不可抗力闭园，将全额退款并短信通知。\n' +
+      '5. 因个人原因造成设施损坏的，需按价赔偿。',
+    health:
+      '1. 本人确认无心脏病、高血压、癫痫、严重哮喘等不适宜户外活动的疾病。\n' +
+      '2. 本人及同行人当前未处于发热、呕吐、腹泻等急性病症期。\n' +
+      '3. 孕妇、术后恢复期人员及 65 岁以上长者参与前请咨询医生，并全程有人陪同。\n' +
+      '4. 如有食物过敏、蚊虫过敏或需携带处方药，请在备注中说明。\n' +
+      '5. 本人已知悉活动强度并自愿参加，如隐瞒健康状况，后果由本人承担。'
+  };
 
   function buildParks() {
     return [
@@ -63,7 +76,23 @@
       tags: ['湿地', '观鸟', '骑行', '带状营地'],
       gallery: ['park-cover-2.svg', 'park-cover-1.svg'],
       notice: '观鸟区禁止无人机；涨潮时段部分栈道临时关闭，请留意现场提示。',
-      phone: '0756-5533 902', updated: '2026-03-14 10:22'
+      phone: '0756-5533 902', updated: '2026-03-14 10:22',
+      admins: ['u2'],
+      verifiers: ['13800006621'],
+      declare: {
+        disclaimer: { on: true, text:
+          '1. 请按预约的日期与时段入场，逾期未到场视为已使用，不予退款。\n' +
+          '2. 沿河栈道湿滑，请勿翻越护栏或下水；涨潮时段部分路段临时关闭。\n' +
+          '3. 观鸟区禁止无人机与外放音响，请勿投喂或追逐鸟类。\n' +
+          '4. 如遇台风、暴雨等不可抗力闭园，将全额退款并短信通知。'
+        },
+        health: { on: true, text:
+          '1. 本人确认无心脑血管疾病、癫痫、严重哮喘等不适宜户外步行的疾病。\n' +
+          '2. 带状营地全程步行约 1.1 公里，请确认同行人具备相应体力。\n' +
+          '3. 孕妇、术后恢复期人员及 65 岁以上长者参与前请咨询医生，并全程有人陪同。\n' +
+          '4. 如有蚊虫过敏或需携带处方药，请在备注中说明。'
+        }
+      }
     },
     {
       id: 'p1', name: '斗门水乡公园', code: 'PARK-001', cover: 'park-cover-1.svg',
@@ -76,7 +105,23 @@
       tags: ['水乡', '亲子', '可带宠物'],
       gallery: ['park-cover-1.svg', 'park-cover-3.svg'],
       notice: '请自备防蚊用品；22:00 后请勿使用外放音响；宠物须牵引并自行清理。',
-      phone: '0756-5568 210', updated: '2026-03-15 16:40'
+      phone: '0756-5568 210', updated: '2026-03-15 16:40',
+      admins: ['u2'],
+      verifiers: ['13800006621', '13800000004'],
+      declare: {
+        disclaimer: { on: true, text:
+          '1. 请按预约的日期与时段入场，逾期未到场视为已使用，不予退款。\n' +
+          '2. 园区三面环水，儿童须由监护人全程看护，禁止下水与攀爬河岸。\n' +
+          '3. 22:00 后请勿使用外放音响；宠物须牵引并自行清理。\n' +
+          '4. 台风、暴雨等不可抗力闭园时全额退款，已使用时段除外。'
+        },
+        health: { on: true, text:
+          '1. 本人确认无心脏病、高血压、癫痫等不适宜户外活动的疾病。\n' +
+          '2. 本人及同行人当前未处于发热、呕吐、腹泻等急性病症期。\n' +
+          '3. 孕妇、术后恢复期人员参与前请咨询医生，并全程有人陪同。\n' +
+          '4. 如有食物过敏或需携带处方药，请在备注中说明。'
+        }
+      }
     },
     {
       id: 'p3', name: '霞山梯田营地', code: 'PARK-003', cover: 'park-cover-3.svg',
@@ -89,7 +134,23 @@
       tags: ['梯田', '日落', '星空'],
       gallery: ['park-cover-3.svg'],
       notice: '山路较窄，20:00 后禁止车辆上山；用火须在指定柴火灶内，离场前确认熄灭。',
-      phone: '0756-5598 771', updated: '2026-03-10 09:15'
+      phone: '0756-5598 771', updated: '2026-03-10 09:15',
+      admins: [],
+      verifiers: ['13900001234'],
+      declare: {
+        disclaimer: { on: true, text:
+          '1. 请按预约的日期与时段入场，逾期未到场视为已使用，不予退款。\n' +
+          '2. 山路较窄，20:00 后禁止车辆上山；夜间请携带照明并结伴同行。\n' +
+          '3. 用火须在指定柴火灶内，离场前确认熄灭，禁止在草地生火。\n' +
+          '4. 恶劣天气闭园将全额退款并短信通知。'
+        },
+        health: { on: true, text:
+          '1. 本人确认无心脑血管疾病、癫痫、严重哮喘等不适宜登山活动的疾病。\n' +
+          '2. 营地依山而建，台阶较多，请确认同行人具备相应体力。\n' +
+          '3. 孕妇、术后恢复期人员及 65 岁以上长者参与前请咨询医生。\n' +
+          '4. 如有夜间视力障碍或需服用药物，请在备注中说明。'
+        }
+      }
     }
     ];
   }
@@ -222,7 +283,8 @@
 
   function buildOrders() {
     return [
-      { no: 'PB20260318001', guest: '张颖', phone: '138****6621', parkId: 'p1', seat: 'A03', date: '2026-03-18', slot: 'day', amount: 198, status: 'unused', created: '03-16 09:42' },
+      { no: 'PB20260318001', guest: '张颖', phone: '138****6621', parkId: 'p1', seat: 'A03', date: '2026-03-18', slot: 'day', amount: 198, status: 'unused', created: '03-16 09:42',
+        sign: { docs: ['免责声明', '身体状况声明'], method: 'hand', at: '03-16 09:43' } },
       { no: 'PB20260318002', guest: '黄一鸣', phone: '139****3310', parkId: 'p2', seat: 'W02', date: '2026-03-18', slot: 'am', amount: 148, status: 'unused', created: '03-16 09:18' },
       { no: 'PB20260317001', guest: '林清', phone: '137****8842', parkId: 'p1', seat: 'C01', date: '2026-03-17', slot: 'day', amount: 228, status: 'used', created: '03-15 20:02' },
       { no: 'PB20260317002', guest: '苏文轩', phone: '135****2093', parkId: 'p3', seat: 'T01', date: '2026-03-17', slot: 'day', amount: 198, status: 'unused', created: '03-15 18:36' },
@@ -242,7 +304,12 @@
   /* 活动预约订单（与露营订单同模型，用 type 区分）*/
   function buildActOrders() {
     return [
-      { no: 'AC20260318001', guest: '张颖', phone: '138****6621', actId: 'a1', parkId: 'p1', tierText: '成人票 ×1', qty: 1, date: '2026-03-23', time: '09:00–11:30', amount: 68, status: 'unused', created: '03-16 09:42', verified: '' },
+      { no: 'AC20260318003', guest: '周恬', phone: '137****4419', actId: 'a0', parkId: 'p1', tierText: '亲子套票（1 大 1 小） ×1', qty: 1, date: '2026-03-22', time: '09:00–16:00', amount: 158, status: 'unused', created: '03-17 10:12', verified: '',
+      sign: { docs: ['免责声明', '身体状况声明'], method: 'hand', at: '03-17 10:13' } },
+    { no: 'AC20260317003', guest: '陈凯', phone: '136****8820', actId: 'a0', parkId: 'p1', tierText: '单人体验票 ×2', qty: 2, date: '2026-03-21', time: '09:00–16:00', amount: 176, status: 'used', created: '03-15 16:40', verified: '03-21 09:12' },
+    { no: 'AC20260316003', guest: '叶琳', phone: '159****2277', actId: 'a0', parkId: 'p1', tierText: '一亩田季卡 ×1', qty: 1, date: '2026-03-28', time: '09:00–16:00', amount: 1980, status: 'used', created: '03-14 09:05', verified: '03-28 08:50' },
+    { no: 'AC20260318001', guest: '张颖', phone: '138****6621', actId: 'a1', parkId: 'p1', tierText: '成人票 ×1', qty: 1, date: '2026-03-23', time: '09:00–11:30', amount: 68, status: 'unused', created: '03-16 09:42', verified: '',
+        sign: { docs: ['免责声明'], method: 'check', at: '03-16 09:42' } },
       { no: 'AC20260318002', guest: '黄一鸣', phone: '139****3310', actId: 'a2', parkId: 'p2', tierText: '单人票 ×2', qty: 2, date: '2026-03-24', time: '06:30–08:30', amount: 90, status: 'unused', created: '03-16 09:18', verified: '' },
       { no: 'AC20260317001', guest: '林清', phone: '137****8842', actId: 'a1', parkId: 'p1', tierText: '成人票 ×2', qty: 2, date: '2026-03-22', time: '09:00–11:30', amount: 136, status: 'used', created: '03-15 20:02', verified: '03-22 09:06' },
       { no: 'AC20260317002', guest: '苏文轩', phone: '135****2093', actId: 'a3', parkId: 'p1', tierText: '市集通票 ×1', qty: 1, date: '2026-03-21', time: '14:00–17:00', amount: 30, status: 'used', created: '03-15 18:36', verified: '03-21 14:12' },
@@ -256,10 +323,15 @@
 
   function buildRefunds() {
     return [
-      { id: 'RF-20260316-001', orderNo: 'PB20260316002', guest: '何雨', parkId: 'p2', seat: 'W07', date: '2026-03-16', amount: 168, reason: '临时有事，提前 2 天取消', state: 'pending', created: '03-16 08:40' },
-      { id: 'RF-20260314-002', orderNo: 'PB20260314001', guest: '许安', parkId: 'p3', seat: 'T05', date: '2026-03-14', amount: 288, reason: '天气原因（暴雨预警）', state: 'done', created: '03-13 21:10' },
-      { id: 'RF-20260313-003', orderNo: 'PB20260313001', guest: '范晓', parkId: 'p2', seat: 'W09', date: '2026-03-13', amount: 168, reason: '行程变更', state: 'done', created: '03-12 10:25' },
-      { id: 'RF-20260312-004', orderNo: 'PB20260312001', guest: '崔乐', parkId: 'p1', seat: 'A02', date: '2026-03-12', amount: 168, reason: '已在现场使用后申请', state: 'rejected', created: '03-12 22:02' }
+      { id: 'RF-20260316-001', orderNo: 'PB20260316002', guest: '何雨', type: 'camp', parkId: 'p2', seat: 'W07 · 浅滩营位', date: '2026-03-16', amount: 168, reason: '临时有事，提前 2 天取消', state: 'pending', created: '03-16 08:40' },
+      { id: 'RF-20260314-002', orderNo: 'PB20260314001', guest: '许安', type: 'camp', parkId: 'p3', seat: 'T05 · 梯田营位', date: '2026-03-14', amount: 288, reason: '天气原因（暴雨预警）', state: 'done', created: '03-13 21:10' },
+      { id: 'RF-20260313-003', orderNo: 'PB20260313001', guest: '范晓', type: 'camp', parkId: 'p2', seat: 'W09 · 浅滩营位', date: '2026-03-13', amount: 168, reason: '行程变更', state: 'done', created: '03-12 10:25' },
+      { id: 'RF-20260312-004', orderNo: 'PB20260312001', guest: '崔乐', type: 'camp', parkId: 'p1', seat: 'A02 · 湿地营位', date: '2026-03-12', amount: 168, reason: '已在现场使用后申请', state: 'rejected', created: '03-12 22:02' },
+      { id: 'RF-20260316-005', orderNo: 'AC20260314001', guest: '许安', type: 'activity', actId: 'a1', parkId: 'p1', seat: '亲子套票 ×2', date: '2026-03-20', amount: 196, reason: '孩子发烧，提前 3 天取消', state: 'pending', created: '03-16 09:05' },
+      { id: 'RF-20260315-006', orderNo: 'AC20260313001', guest: '范晓', type: 'activity', actId: 'a3', parkId: 'p1', seat: '亲子套票 ×2', date: '2026-03-22', amount: 100, reason: '行程冲突', state: 'done', created: '03-15 11:32' },
+      { id: 'RF-20260314-007', orderNo: 'AC20260316002', guest: '何雨', type: 'activity', actId: 'a4', parkId: 'p3', seat: '双人票 ×1', date: '2026-03-25', amount: 158, reason: '已过免费取消时限', state: 'rejected', created: '03-14 20:18' },
+      { id: 'RF-20260317-008', orderNo: 'AC20260318003', guest: '周恬', type: 'activity', actId: 'a0', parkId: 'p1', seat: '亲子套票（1 大 1 小） ×1', date: '2026-03-22', amount: 158, reason: '孩子临时发烧，提前 5 天取消', state: 'pending', created: '03-17 11:20' },
+      { id: 'RF-20260316-009', orderNo: 'AC20260316003', guest: '叶琳', type: 'activity', actId: 'a0', parkId: 'p1', seat: '一亩田季卡 ×1', date: '2026-03-28', amount: 1980, reason: '已核销后申请，不在退款范围', state: 'rejected', created: '03-16 18:02' }
     ];
   }
 
@@ -272,16 +344,6 @@
       { at: '2026-03-15 09:05', no: 'PB20260315001', parkId: 'p2', seat: 'W01', staff: '罗嘉明', ok: true, note: '核销成功，已放行' },
       { at: '2026-03-14 09:30', no: 'PB20260314002', parkId: 'p1', seat: 'B03', staff: '吴涛', ok: false, note: '订单已取消，不可核销' },
       { at: '2026-03-13 08:58', no: 'PB20260313002', parkId: 'p1', seat: 'C02', staff: '吴涛', ok: false, note: '订单已过期（使用日期 03-13 已结束）' }
-    ];
-  }
-
-  function buildStaff() {
-    return [
-      { name: '吴涛', phone: '139****0031', parkId: 'p1', role: '核销员', state: '正常' },
-      { name: '罗嘉明', phone: '137****8820', parkId: 'p2', role: '核销员', state: '正常' },
-      { name: '何丽', phone: '135****4416', parkId: 'p3', role: '核销员', state: '已停用' },
-      { name: '李伟', phone: '138****7710', parkId: 'p1', role: '园区管理员', state: '正常' },
-      { name: '周敏', phone: '136****2205', parkId: '—', role: '审核员', state: '正常' }
     ];
   }
 
@@ -300,11 +362,34 @@
     ];
   }
 
+  /* 原型的“当前日期”：活动状态由它 + 上下架状态 + 日期场次推导 */
+  var TODAY = '2026-03-22';
+
+  /* 活动状态 = 是否上架 + 日期与场次，不再单独存字段 */
+  function actStatus(a) {
+    if (!a) return '未开始';
+    if (a.offline) return '已下架';
+    var dates = (a.dates || []).slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; });
+    if (!dates.length) return '未开始';
+    var open = dates.filter(function (d) { return d.state === '开放'; });
+    if (!open.length) return '已结束';
+    var started = open.some(function (d) { return d.date <= TODAY; });
+    var remains = open.some(function (d) { return d.date >= TODAY; });
+    if (!started) return '未开始';
+    return remains ? '进行中' : '已结束';
+  }
+
+  function actStatusCls(st) {
+    return st === '进行中' ? 'badge--leaf'
+      : st === '未开始' ? 'badge--wheat'
+      : st === '已下架' ? 'badge--neutral' : 'badge--rust';
+  }
+
   function buildActivities() {
     return [
       {
-        id: 'a0', title: '我有一亩田', parkId: 'p1', cat: '平台主打', flagship: true,
-        range: '2026-03-20 – 04-26', time: '09:00–16:00', state: '进行中', limit: 8,
+        id: 'a0', title: '我有一亩田', cat: '平台主打', flagship: true, place: '斗门水乡公园 · 示范稻田',
+        range: '2026-03-20 – 04-26', time: '09:00–16:00', limit: 8,
         cover: 'activity-cover.svg', views: 18620,
         desc: '平台主打主题活动：认领属于自己的一亩田，从插秧、管水到收割全程参与，一年四季都有得玩。',
         intro: '「我有一亩田」是本平台的自有主题活动。参与者按季认领一块真实稻田，由本地农人带着完成插秧、' +
@@ -314,6 +399,22 @@
         tags: ['平台主打', '亲子', '农事', '含工具', '含午餐'],
         gallery: ['activity-cover.svg', 'park-cover-1.svg', 'park-cover-3.svg'],
         sessionStock: 80,
+        admins: ['u2'],
+        verifiers: ['13800006621', '13900001234'],
+        declare: {
+          disclaimer: { on: true, text:
+            '1. 请按预约日期到场，逾期未到场视为已使用，不予退款。\n' +
+            '2. 下田须换穿提供的雨靴，听从农人指引，不得独自进入未开放田块。\n' +
+            '3. 未成年人须由监护人全程陪同，监护人对其安全负责。\n' +
+            '4. 如遇台风、暴雨闭园，将全额退款或改期并短信通知。'
+          },
+          health: { on: true, text:
+            '1. 本人确认无心脏病、高血压、癫痫、严重哮喘等不宜下田劳作的疾病。\n' +
+            '2. 本人及同行人当前未处于发热、呕吐、腹泻等急性病症期。\n' +
+            '3. 孕妇、术后恢复期人员及 65 岁以上长者参与前请咨询医生。\n' +
+            '4. 如有皮肤过敏、蚊虫过敏或需携带处方药，请在备注中说明。'
+          }
+        },
         dates: [
           { date: '2026-03-21', time: '09:00–16:00', state: '开放' },
           { date: '2026-03-22', time: '09:00–16:00', state: '开放' },
@@ -329,7 +430,7 @@
         ]
       },
       {
-        id: 'a1', title: '春耕插秧体验', parkId: 'p1', cat: '亲子',        range: '2026-03-20 – 03-29', time: '09:00–11:30', state: '进行中', limit: 6,
+        id: 'a1', title: '春耕插秧体验', cat: '亲子', place: '斗门水乡公园 · 示范稻田',        range: '2026-03-20 – 03-29', time: '09:00–11:30', limit: 6,
         cover: 'activity-cover.svg', views: 2841,
         desc: '跟着农人下田插秧，含秧苗、工具与农事讲解，适合 4 岁以上亲子家庭。',
         intro: '在水乡公园的稻田里，跟着当地农人学习插秧：分发秧苗、下水插秧、认识田埂与水渠，' +
@@ -338,6 +439,22 @@
         tags: ['亲子', '农事', '含工具'],
         gallery: ['activity-cover.svg', 'park-cover-1.svg'],
         sessionStock: 40,
+        admins: ['u5'],
+        verifiers: ['13800006621'],
+        declare: {
+          disclaimer: { on: true, text:
+            '1. 请按预约日期与场次到场，逾期未到场视为已使用，不予退款。\n' +
+            '2. 水田内请穿园区提供的雨靴，禁止奔跑、推搡与独自离队。\n' +
+            '3. 4 岁以下儿童不建议参加；儿童须由成人一对一陪同。\n' +
+            '4. 雨天改为棚内农事课堂，不另行收费；暴雨闭园则全额退款。'
+          },
+          health: { on: true, text:
+            '1. 本人确认无心脏病、高血压、癫痫、严重哮喘等不宜下水劳作的疾病。\n' +
+            '2. 本人及同行儿童当前未处于发热、呕吐、腹泻等急性病症期。\n' +
+            '3. 有开放性伤口或皮肤感染者请勿下水。\n' +
+            '4. 如有过敏史或需携带药物，请在备注中说明。'
+          }
+        },
         dates: [
           { date: '2026-03-20', time: '09:00–11:30', state: '开放' },
           { date: '2026-03-21', time: '09:00–11:30', state: '开放' },
@@ -352,8 +469,8 @@
         ]
       },
       {
-        id: 'a2', title: '湿地观鸟晨课', parkId: 'p2', cat: '自然',
-        range: '2026-03-20 – 03-29', time: '06:30–08:30', state: '进行中', limit: 4,
+        id: 'a2', title: '湿地观鸟晨课', cat: '自然', place: '黄杨河湿地公园 · 芦苇观鸟区',
+        range: '2026-03-20 – 03-29', time: '06:30–08:30', limit: 4,
         cover: 'park-cover-2.svg', views: 1726,
         desc: '清晨跟着鸟导在芦苇荡观鸟，提供望远镜与鸟类图鉴。',
         intro: '由本地鸟导带队，沿黄杨河湿地栈道观察白鹭、黑翅长脚鹬等水鸟，讲解候鸟迁徙与湿地保护。' +
@@ -361,6 +478,22 @@
         tags: ['自然', '含器材'],
         gallery: ['park-cover-2.svg'],
         sessionStock: 24,
+        admins: ['u5', 'u3'],
+        verifiers: ['13900001234'],
+        declare: {
+          disclaimer: { on: true, text:
+            '1. 请按预约场次到场（06:30 集合），迟到不单独延长行程。\n' +
+            '2. 全程保持安静，不追逐、不投喂鸟类，禁止使用无人机。\n' +
+            '3. 望远镜与图鉴为借用物资，损坏需按价赔偿。\n' +
+            '4. 出发前遇雷雨或大风预警将取消并全额退款。'
+          },
+          health: { on: true, text:
+            '1. 本人确认无严重心肺疾病，可完成约 2 小时的缓步行走。\n' +
+            '2. 本人当前未处于感冒发热等急性病症期。\n' +
+            '3. 不建议 6 岁以下儿童参加；长者参与请评估体力。\n' +
+            '4. 如有夜间视力障碍或需携带药物，请在备注中说明。'
+          }
+        },
         dates: [
           { date: '2026-03-20', time: '06:30–08:30', state: '开放' },
           { date: '2026-03-21', time: '06:30–08:30', state: '开放' },
@@ -373,27 +506,43 @@
         ]
       },
       {
-        id: 'a3', title: '稻田手作市集', parkId: 'p1', cat: '手作',
-        range: '2026-03-21 – 03-22', time: '14:00–17:00', state: '进行中', limit: 6,
+        id: 'a3', title: '稻田手作市集', cat: '手作', place: '斗门水乡公园 · 稻田市集区',
+        range: '2026-03-21 – 03-29', time: '14:00–17:00', limit: 6,
+        free: true,
         cover: 'activity-cover.svg', views: 966,
-        desc: '稻田边的周末市集，扎染、草编与米食手作一次玩够。',
-        intro: '市集设在稻田边的林荫步道，20 个摊位分成扎染、草编、米食三个区域，凭通票可任选两项体验。' +
+        desc: '稻田边的周末市集，免费入场，扎染、草编与米食手作一次玩够。',
+        intro: '市集设在稻田边的林荫步道，20 个摊位分成扎染、草编、米食三个区域，免费入场，可加购材料包任选体验。' +
           '现场设休息区与儿童游乐角，雨天照常（棚内举行）。',
-        tags: ['手作', '周末', '雨天照常'],
+        tags: ['手作', '周末', '免费入场', '雨天照常'],
         gallery: ['activity-cover.svg', 'park-cover-3.svg'],
         sessionStock: 60,
+        admins: ['u2'],
+        verifiers: [],
+        declare: {
+          disclaimer: { on: true, text:
+            '1. 免费入场仍需按预约日期到场，逾期二维码失效。\n' +
+            '2. 使用剪刀、刻刀等手作工具时请听从摊位老师指导，儿童须由成人陪同。\n' +
+            '3. 材料包一人一份，成品请自行妥善保管。\n' +
+            '4. 市集雨天改在棚内照常举行，不单独退款。'
+          },
+          health: { on: false, text:
+            '1. 本人及同行人当前未处于发热、呕吐、腹泻等急性病症期。\n' +
+            '2. 如有过敏史，请在参与手作前告知摊位老师。'
+          }
+        },
         dates: [
           { date: '2026-03-21', time: '14:00–17:00', state: '开放' },
-          { date: '2026-03-22', time: '14:00–17:00', state: '开放' }
+          { date: '2026-03-22', time: '14:00–17:00', state: '开放' },
+          { date: '2026-03-29', time: '14:00–17:00', state: '开放' }
         ],
         tiers: [
-          { name: '市集通票', price: 30, stock: 60, sold: 20, state: '在售' },
-          { name: '亲子套票', price: 50, stock: 30, sold: 11, state: '在售' }
+          { name: '免费入场票', price: 0, stock: 80, sold: 20, state: '在售' },
+          { name: '手作材料包', price: 50, stock: 30, sold: 11, state: '在售' }
         ]
       },
       {
-        id: 'a4', title: '星空露营夜谈', parkId: 'p3', cat: '夜游',
-        range: '2026-03-24 – 03-26', time: '19:00–21:30', state: '未开始', limit: 4,
+        id: 'a4', title: '星空露营夜谈', cat: '夜游', place: '霞山梯田营地 · 观景梯台',
+        range: '2026-03-24 – 03-26', time: '19:00–21:30', limit: 4,
         cover: 'park-cover-3.svg', views: 5120,
         desc: '梯田营地的夜间观察与故事会，含热饮与星图。',
         intro: '从梯田观景平台出发，先用指星笔认识当季星座，再围坐分享本地村落故事，提供热饮与星图卡。' +
@@ -401,6 +550,22 @@
         tags: ['夜游', '含热饮'],
         gallery: ['park-cover-3.svg'],
         sessionStock: 16,
+        admins: [],
+        verifiers: ['13900001234'],
+        declare: {
+          disclaimer: { on: true, text:
+            '1. 请于 19:00 前到达梯田观景平台集合，迟到不单独延长行程。\n' +
+            '2. 夜间山路无路灯，请携带手电、穿防滑鞋，全程跟随领队。\n' +
+            '3. 观星时请勿使用强光手电直射他人或镜头。\n' +
+            '4. 遇阴雨或大风取消活动，全额退款或改期。'
+          },
+          health: { on: true, text:
+            '1. 本人确认无心脏病、癫痫、严重哮喘等不宜夜间登山活动的疾病。\n' +
+            '2. 本人当前未处于感冒发热等急性病症期。\n' +
+            '3. 孕妇、术后恢复期人员及 65 岁以上长者不建议参加。\n' +
+            '4. 如有夜间视力障碍或需服药，请在备注中说明。'
+          }
+        },
         dates: [
           { date: '2026-03-24', time: '19:00–21:30', state: '开放' },
           { date: '2026-03-25', time: '19:00–21:30', state: '停售' },
@@ -453,6 +618,73 @@
 
   var ACTIVITIES = buildActivities();
 
+  /* 后台用户池：系统管理员在「用户管理」把用户分配到活动 / 公园 */
+  var ADMIN_USERS = [
+    { id: 'u1', name: '陈静', phone: '13800000001', role: '超级管理员' },
+    { id: 'u2', name: '李伟', phone: '13800000002', role: '园区管理员' },
+    { id: 'u3', name: '周敏', phone: '13800000003', role: '审核员' },
+    { id: 'u4', name: '吴涛', phone: '13800000004', role: '核销员' },
+    { id: 'u5', name: '罗嘉明', phone: '13800000005', role: '活动管理员' },
+    { id: 'u6', name: '林小满', phone: '13800006621', role: '核销员' },
+    { id: 'u7', name: '何丽', phone: '13900001234', role: '核销员' }
+  ];
+
+  var ADMIN_USERS_SEED = clone(ADMIN_USERS);
+
+  function userById(id) {
+    return ADMIN_USERS.filter(function (u) { return u.id === id; })[0] || null;
+  }
+
+  function phoneOwner(phone) {
+    return ADMIN_USERS.filter(function (u) { return u.phone === phone; })[0] || null;
+  }
+
+  /* 管理员 / 核销员都存在实体上：activity.admins / activity.verifiers */
+  function allEntities() {
+    return ACTIVITIES.map(function (a) { return { kind: 'act', id: a.id, title: a.title, obj: a }; })
+      .concat(PARKS.map(function (p) { return { kind: 'park', id: p.id, title: p.name, obj: p }; }));
+  }
+
+  function entitiesOfUser(userId) {
+    return {
+      acts: ACTIVITIES.filter(function (a) { return (a.admins || []).indexOf(userId) > -1; }),
+      parks: PARKS.filter(function (p) { return (p.admins || []).indexOf(userId) > -1; })
+    };
+  }
+
+  function ensureEntityFields() {
+    allEntities().forEach(function (e) {
+      if (!e.obj.admins) e.obj.admins = [];
+      if (!e.obj.verifiers) e.obj.verifiers = [];
+      if (!e.obj.rules) {
+        e.obj.rules = {
+          payMinutes: RULES_DEFAULT.payMinutes,
+          cancelHours: RULES_DEFAULT.cancelHours,
+          signMode: RULES_DEFAULT.signMode,
+          required: RULES_DEFAULT.required
+        };
+      }
+      if (!e.obj.declare) {
+        e.obj.declare = {
+          disclaimer: { on: true, text: DEFAULT_DECLARE.disclaimer },
+          health: { on: true, text: DEFAULT_DECLARE.health }
+        };
+      }
+    });
+  }
+
+  /* 核销员统一成 { phone, name }，兼容早期的纯手机号数组 */
+  function normVerifiers(list) {
+    return (list || []).map(function (v) {
+      if (v && typeof v === 'object') {
+        var owner = phoneOwner(v.phone);
+        return { phone: String(v.phone || ''), name: (owner ? owner.name : v.name) || '' };
+      }
+      var u = phoneOwner(String(v));
+      return { phone: String(v), name: u ? u.name : '' };
+    }).filter(function (v) { return v.phone; });
+  }
+
   function buildVersions() {
     return {
     p1: [
@@ -504,17 +736,15 @@
   var state = {
     view: 'dash',
     role: 'super',
-    trend: 'count',
     orders: buildOrders().concat(buildActOrders()),
     refunds: buildRefunds(),
     verifyLogs: buildVerifyLogs(),
-    staff: buildStaff(),
     logs: buildLogs(),
-    seatPark: 'p2',
+    parkId: 'p1',
+    parkTab: 'content',
     orderStatus: 'all',
     refundStatus: 'pending',
-    actPane: 'tickets',
-    actPark: 'all',
+    actCat: 'all',
     aeTab: 'content',
     verPark: 'p2',
     verIndex: 0,
@@ -527,7 +757,8 @@
     schDay: 16,
     stock: {},
     pendingRefund: null,
-    pendingVersion: null
+    pendingVersion: null,
+    assignUser: null
   };
 
   /* ------------------------------------------------------------------
@@ -564,6 +795,13 @@
     return badge(s.label, s.cls);
   }
 
+  /* 子页面归属哪个导航项：活动页归活动管理，营地页归公园管理 */
+  function navViewOf(view) {
+    if (view === 'act') return 'acts';
+    if (view === 'park') return state.role === 'staff' ? 'park' : 'parks';
+    return view;
+  }
+
   /* ------------------------------------------------------------------
      视图切换
      ------------------------------------------------------------------ */
@@ -574,25 +812,21 @@
     $$('.ad-view').forEach(function (el) {
       el.classList.toggle('is-active', el.getAttribute('data-view') === view);
     });
+    var navView = navViewOf(view);
     $$('.ad-nav__item').forEach(function (el) {
-      el.classList.toggle('is-active', el.getAttribute('data-view') === view);
+      el.classList.toggle('is-active', el.getAttribute('data-view') === navView);
     });
     $('#crumb-cur').textContent = VIEW_META[view];
-    document.title = VIEW_META[view] + ' · 我有一亩田后台原型';
+    document.title = VIEW_META[view] + ' · 斗留位后台原型';
     window.scrollTo({ top: 0, behavior: window.UI.reduceMotion ? 'auto' : 'smooth' });
 
     if (view === 'dash') renderDashboard();
     if (view === 'parks') renderParks();
-    if (view === 'versions') renderVersions();
-    if (view === 'editor') renderEditor();
-    if (view === 'seats') renderSeats();
-    if (view === 'orders') renderOrders();
-    if (view === 'verify') renderVerifyLogs();
-    if (view === 'refunds') renderRefunds();
-    if (view === 'schedule') renderSchedule();
-    if (view === 'report') renderReport();
+    if (view === 'park') renderParkWorkspace();
     if (view === 'acts') renderActs();
-    if (view === 'staff') renderStaff();
+    if (view === 'act') renderActWorkspace();
+    if (view === 'home') renderHomeDecor();
+    if (view === 'users') renderUsers();
     if (view === 'logs') renderLogs();
 
     playEnter(view);
@@ -624,18 +858,22 @@
     $$('.ad-user .avatar').forEach(function (el) { el.textContent = user.initial; });
 
     var currentAllowed = false;
+    var navView = navViewOf(state.view);
     $$('.ad-nav__item').forEach(function (el) {
       var roles = (el.getAttribute('data-roles') || '').split(',');
       var allowed = roles.indexOf(role) > -1;
       el.hidden = !allowed;
       el.style.display = allowed ? '' : 'none';
-      if (allowed && el.getAttribute('data-view') === state.view) currentAllowed = true;
+      if (allowed && el.getAttribute('data-view') === navView) currentAllowed = true;
     });
 
     if (!currentAllowed) go('dash');
+    else if (state.view === 'park') renderParkWorkspace();
 
     if (role === 'staff') {
       toast('核销员仅可访问工作台与露营核销', 'info');
+    } else if (role === 'act') {
+      toast('活动管理员只看到活动管理：可维护活动并添加核销员', 'info');
     } else if (role === 'audit') {
       toast('审核员可审批地图版本，但不能编辑地图', 'info');
     } else {
@@ -649,15 +887,11 @@
     Object.keys(VERSIONS).forEach(function (k) {
       VERSIONS[k].forEach(function (v) { if (v.state === 'pending') pendingVer++; });
     });
-    var pendingRefund = state.refunds.filter(function (r) { return r.state === 'pending'; }).length;
-
     var bv = $('#nav-badge-ver');
-    bv.textContent = pendingVer;
-    bv.style.display = pendingVer ? '' : 'none';
-
-    var br = $('#nav-badge-refund');
-    br.textContent = pendingRefund;
-    br.style.display = pendingRefund ? '' : 'none';
+    if (bv) {
+      bv.textContent = pendingVer;
+      bv.style.display = pendingVer ? '' : 'none';
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -682,164 +916,148 @@
     return { padL: padL, padR: padR, padT: padT, padB: padB, innerW: innerW, innerH: innerH, svg: out };
   }
 
-  function trendChart(mode) {
-    var labels = ['3-10', '3-11', '3-12', '3-13', '3-14', '3-15', '3-16'];
-    var cur = mode === 'amount' ? [9800, 12400, 11200, 15800, 21400, 18900, 18640] : [72, 86, 79, 104, 148, 132, 128];
-    var prev = mode === 'amount' ? [9100, 10200, 11800, 13400, 17600, 16100, 15800] : [66, 74, 81, 92, 121, 109, 108];
-    var w = 640, h = 220;
-    var max = Math.max.apply(null, cur.concat(prev));
-    var maxRounded = mode === 'amount' ? Math.ceil(max / 5000) * 5000 : Math.ceil(max / 40) * 40;
-    var f = chartFrame(w, h, maxRounded, labels, 4);
-    var groupW = f.innerW / labels.length;
-    var barW = Math.min(18, groupW / 3.4);
-    var bars = '';
-
-    for (var i = 0; i < labels.length; i++) {
-      var cx = f.padL + groupW * (i + 0.5);
-      var hCur = (cur[i] / maxRounded) * f.innerH;
-      var hPrev = (prev[i] / maxRounded) * f.innerH;
-      bars += '<rect class="bar" x="' + (cx - barW - 2).toFixed(1) + '" y="' + (f.padT + f.innerH - hCur).toFixed(1) +
-        '" width="' + barW.toFixed(1) + '" height="' + hCur.toFixed(1) + '" rx="3"><title>' + labels[i] + ' 本期 ' +
-        (mode === 'amount' ? money(cur[i]) : cur[i] + ' 单') + '</title></rect>';
-      bars += '<rect class="bar bar--alt" x="' + (cx + 2).toFixed(1) + '" y="' + (f.padT + f.innerH - hPrev).toFixed(1) +
-        '" width="' + barW.toFixed(1) + '" height="' + hPrev.toFixed(1) + '" rx="3"><title>' + labels[i] + ' 上周 ' +
-        (mode === 'amount' ? money(prev[i]) : prev[i] + ' 单') + '</title></rect>';
-    }
-
-    return '<svg class="chart__svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="近 7 日订单趋势">' +
-      f.svg + bars + '</svg>';
-  }
-
-  function revenueChart() {
-    var w = 640, h = 220;
-    var points = [8200, 9400, 11200, 9800, 12600, 14800, 13200, 10800, 9600, 11800, 13400, 15600, 18200, 14200,
-      12400, 13800, 15200, 16800, 21400, 18900, 16400, 14800, 13600, 15400, 17200, 19800, 22400, 20600, 17800, 16200, 14200];
-    var max = 24000;
-    var f = chartFrame(w, h, max, ['1', '5', '10', '15', '20', '25', '31'], 4);
-    var stepX = f.innerW / (points.length - 1);
-    var line = '';
-    var area = 'M' + f.padL + ' ' + (f.padT + f.innerH);
-
-    points.forEach(function (v, i) {
-      var x = f.padL + stepX * i;
-      var y = f.padT + f.innerH - (v / max) * f.innerH;
-      line += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-      area += 'L' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-    });
-    area += 'L' + (f.padL + f.innerW) + ' ' + (f.padT + f.innerH) + 'Z';
-
-    return '<svg class="chart__svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="3 月日营收趋势">' +
-      '<defs><linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="var(--leaf-400)" stop-opacity="0.34"/>' +
-        '<stop offset="100%" stop-color="var(--leaf-400)" stop-opacity="0"/>' +
-      '</linearGradient></defs>' +
-      f.svg +
-      '<path class="area" d="' + area + '"/>' +
-      '<path class="line" pathLength="2200" d="' + line + '"/>' +
-      '<circle class="dot" cx="' + (f.padL + stepX * 18).toFixed(1) + '" cy="' +
-        (f.padT + f.innerH - (points[18] / max) * f.innerH).toFixed(1) + '" r="4"/>' +
-      '</svg>';
-  }
-
-  function parkChart() {
-    var cats = ['斗门水乡', '黄杨河湿地', '霞山梯田'];
-    var cur = [524, 612, 290];
-    var prev = [478, 536, 312];
-    var w = 640, h = 220;
-    var max = 700;
-    var f = chartFrame(w, h, max, cats, 4);
-    var groupW = f.innerW / cats.length;
-    var barW = 34;
-    var out = '';
-
-    for (var i = 0; i < cats.length; i++) {
-      var cx = f.padL + groupW * (i + 0.5);
-      var h1 = (cur[i] / max) * f.innerH;
-      var h2 = (prev[i] / max) * f.innerH;
-      out += '<rect class="bar" x="' + (cx - barW - 4).toFixed(1) + '" y="' + (f.padT + f.innerH - h1).toFixed(1) +
-        '" width="' + barW + '" height="' + h1.toFixed(1) + '" rx="4"><title>' + cats[i] + ' 本周 ' + cur[i] + ' 单</title></rect>';
-      out += '<rect class="bar bar--alt" x="' + (cx + 4).toFixed(1) + '" y="' + (f.padT + f.innerH - h2).toFixed(1) +
-        '" width="' + barW + '" height="' + h2.toFixed(1) + '" rx="4"><title>' + cats[i] + ' 上周 ' + prev[i] + ' 单</title></rect>';
-      out += '<text x="' + (cx - barW - 4 + barW / 2).toFixed(1) + '" y="' + (f.padT + f.innerH - h1 - 6).toFixed(1) +
-        '" text-anchor="middle" style="fill:var(--text-strong)">' + cur[i] + '</text>';
-    }
-
-    return '<svg class="chart__svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="园区订单对比">' + f.svg + out + '</svg>';
-  }
-
-  function slotChart() {
-    var data = [
-      { label: '整日场', value: 62, color: 'var(--leaf-500)' },
-      { label: '上午场', value: 18, color: 'var(--wheat-500)' },
-      { label: '下午场', value: 20, color: 'var(--cyan-500)' }
-    ];
-    var size = 220, cx = 110, cy = 110, r = 74, sw = 26;
-    var circ = 2 * Math.PI * r;
-    var offset = 0;
-    var arcs = '';
-
-    data.forEach(function (d) {
-      var len = (d.value / 100) * circ;
-      arcs += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + d.color +
-        '" stroke-width="' + sw + '" stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len).toFixed(2) +
-        '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')">' +
-        '<title>' + d.label + ' ' + d.value + '%</title></circle>';
-      offset += len;
-    });
-
-    var legend = data.map(function (d) {
-      return '<div class="kv__row" style="display:flex;justify-content:space-between;padding:4px 0;font-size:var(--fs-caption)">' +
-        '<span class="chart__key"><i class="chart__swatch" style="background:' + d.color + '"></i>' + d.label + '</span>' +
-        '<b style="font-family:var(--font-num)">' + d.value + '%</b></div>';
-    }).join('');
-
-    return '<div class="u-row" style="gap:var(--sp-5);align-items:center;flex-wrap:wrap">' +
-      '<svg class="chart__svg" viewBox="0 0 ' + size + ' ' + size + '" style="width:180px;flex:none" role="img" aria-label="时段分布">' +
-        arcs +
-        '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">总计</text>' +
-        '<text x="' + cx + '" y="' + (cy + 18) + '" text-anchor="middle" style="font-family:var(--font-num);font-size:20px;fill:var(--text-strong)">1,426</text>' +
-      '</svg>' +
-      '<div style="flex:1;min-width:160px">' + legend + '</div>' +
-      '</div>';
-  }
-
-  function rankList(target, items) {
-    var max = items[0].value;
-    target.innerHTML = items.map(function (item, i) {
-      return '<div class="rank">' +
-        '<span class="rank__no' + (i < 3 ? ' rank__no--top' : '') + '">' + (i + 1) + '</span>' +
-        '<div><div class="rank__name">' + item.name + '</div>' +
-          '<div class="rank__bar"><div class="rank__fill" style="width:' + Math.round((item.value / max) * 100) + '%"></div></div></div>' +
-        '<span class="rank__val">' + item.value + '</span>' +
-      '</div>';
-    }).join('');
-  }
-
   /* ------------------------------------------------------------------
-     01 工作台
+     01 运营工作台：跨实体的横向概览，点进去即进入实体自己的页面
      ------------------------------------------------------------------ */
 
+  function actOverview(a) {
+    var orders = actOrdersOf(a.id);
+    var sold = (a.tiers || []).reduce(function (n, t) { return n + (Number(t.sold) || 0); }, 0);
+    var stock = (a.tiers || []).reduce(function (n, t) { return n + (Number(t.stock) || 0); }, 0);
+    var pending = orders.filter(function (o) { return o.status === 'unused'; })
+      .reduce(function (n, o) { return n + o.qty; }, 0);
+    var revenue = orders.filter(function (o) { return o.status === 'unused' || o.status === 'used'; })
+      .reduce(function (n, o) { return n + o.amount; }, 0);
+    return { orders: orders, sold: sold, stock: stock, pending: pending, revenue: revenue };
+  }
+
   function renderDashboard() {
-    $('#chart-trend').innerHTML = trendChart(state.trend);
+    var camps = PARKS.map(function (p) { return { p: p, st: parkSeatStats(p.id) }; });
+    var acts = ACTIVITIES.map(function (a) {
+      var o = actOverview(a);
+      o.a = a;
+      return o;
+    });
 
-    var recent = state.orders.slice(0, 6);
-    $('#dash-orders').innerHTML = recent.map(function (o) {
-      var p = parkById(o.parkId);
+    var liveActs = acts.filter(function (x) { return x.a.state !== '已下架'; });
+    var liveParks = camps.filter(function (x) { return x.p.status === 'online'; });
+    var campPending = camps.reduce(function (n, x) { return n + x.st.pending; }, 0);
+    var actPending = acts.reduce(function (n, x) { return n + x.pending; }, 0);
+
+    var pendingVers = [];
+    Object.keys(VERSIONS).forEach(function (pid) {
+      VERSIONS[pid].forEach(function (v) {
+        if (v.state === 'pending') pendingVers.push({ pid: pid, v: v });
+      });
+    });
+    var pendingRefunds = state.refunds.filter(function (r) { return r.state === 'pending'; });
+
+    /* KPI */
+    $('#dash-kpi-acts').innerHTML = liveActs.length + '<small>个</small>';
+    $('#dash-kpi-acts-foot').textContent = '共 ' + acts.length + ' 个活动 · ' +
+      acts.filter(function (x) { return x.a.state === '未开始'; }).length + ' 个未开始';
+    $('#dash-kpi-parks').innerHTML = liveParks.length + '<small>个</small>';
+    $('#dash-kpi-parks-foot').textContent = '共 ' + camps.length + ' 个营地 · ' +
+      camps.reduce(function (n, x) { return n + x.st.total; }, 0) + ' 个营位';
+    $('#dash-kpi-pending').innerHTML = (campPending + actPending) + '<small>单</small>';
+    $('#dash-kpi-pending-foot').textContent = '营地 ' + campPending + ' 单 · 活动 ' + actPending + ' 单';
+    $('#dash-kpi-todo').innerHTML = (pendingVers.length + pendingRefunds.length) + '<small>项</small>';
+    $('#dash-kpi-todo-foot').textContent = '退款 ' + pendingRefunds.length + ' 笔 · 地图审批 ' + pendingVers.length + ' 个';
+
+    /* 营地概览 */
+    $('#dash-parks').innerHTML = camps.length ? camps.map(function (x) {
+      var p = x.p;
       return '<tr>' +
-        '<td class="u-mono" style="font-size:var(--fs-micro)">' + o.no + '</td>' +
-        '<td>' + o.guest + '<div class="cell-main__meta">' + o.phone + '</div></td>' +
-        '<td>' + p.name + ' · ' + o.seat + '</td>' +
-        '<td class="u-mono">' + o.date.slice(5) + ' ' + SLOT_LABEL[o.slot] + '</td>' +
-        '<td class="is-num">' + money(o.amount) + '</td>' +
-        '<td>' + orderBadge(o.status) + '</td>' +
+        '<td><div class="cell-main__name">' + esc(p.name) + '</div>' +
+          '<div class="cell-main__meta">' + p.code + ' · ' + p.mode + '</div></td>' +
+        '<td class="is-num">' + x.st.total + '</td>' +
+        '<td class="is-num">' + x.st.orders + '</td>' +
+        '<td class="is-num">' + x.st.pending + '</td>' +
+        '<td class="is-num">' + money(x.st.revenue) + '</td>' +
+        '<td>' + (p.status === 'online' ? badge('营业中', 'badge--leaf') : badge('已下架', 'badge--neutral')) + '</td>' +
+        '<td><button class="link-btn" type="button" data-park-jump="' + p.id + '" data-park-tab="orders">进入管理</button></td>' +
       '</tr>';
-    }).join('');
+    }).join('') : emptyRow(7, '还没有营地', '到「公园管理」新增第一个营地。');
 
-    rankList($('#rank-list'), [
-      { name: '黄杨河湿地公园', value: 612 },
-      { name: '斗门水乡公园', value: 524 },
-      { name: '霞山梯田营地', value: 290 }
-    ]);
+    /* 活动概览 */
+    $('#dash-acts').innerHTML = acts.length ? acts.map(function (x) {
+      var a = x.a;
+      var st = actStatus(a);
+      var stateCls = actStatusCls(st);
+      return '<tr>' +
+        '<td><div class="cell-main__name">' + esc(a.title) + '</div>' +
+          '<div class="cell-main__meta">' + esc(a.cat) + '</div></td>' +
+        '<td>' + badge(st, stateCls) + '</td>' +
+        '<td class="is-num">' + x.sold + ' / ' + x.stock + '</td>' +
+        '<td class="is-num">' + x.pending + '</td>' +
+        '<td class="is-num">' + money(x.revenue) + '</td>' +
+        '<td><button class="link-btn" type="button" data-act-jump="' + a.id + '" data-act-tab="orders">进入管理</button></td>' +
+      '</tr>';
+    }).join('') : emptyRow(6, '还没有活动', '到「活动管理」新建第一个主题活动。');
+
+    /* 待处理事项 */
+    var todos = [];
+    pendingVers.forEach(function (item) {
+      todos.push({
+        icon: 'i-layers', cls: 'todo__icon--warn',
+        title: parkById(item.pid).name + ' 地图 ' + item.v.v + ' 待审批',
+        meta: item.v.by + ' · ' + item.v.at + ' · ' + item.v.summary,
+        label: '去审批', kind: 'park', id: item.pid, tab: 'map'
+      });
+    });
+    pendingRefunds.forEach(function (r) {
+      var isAct = r.type === 'activity';
+      todos.push({
+        icon: 'i-wallet', cls: 'todo__icon--danger',
+        title: (isAct ? actById(r.actId).title : parkById(r.parkId).name) + ' · 退款待处理',
+        meta: r.orderNo + ' · ' + money(r.amount) + ' · ' + r.guest + ' · ' + r.reason,
+        label: '去处理', kind: isAct ? 'act' : 'park',
+        id: isAct ? r.actId : r.parkId, tab: 'refunds'
+      });
+    });
+
+    $('#dash-todo-count').textContent = todos.length + ' 项';
+    $('#dash-todo').innerHTML = todos.length ? todos.map(function (t) {
+      var attr = t.kind === 'act'
+        ? 'data-act-jump="' + t.id + '" data-act-tab="' + t.tab + '"'
+        : 'data-park-jump="' + t.id + '" data-park-tab="' + t.tab + '"';
+      return '<div class="todo">' +
+        '<span class="todo__icon ' + t.cls + '">' + icon(t.icon, 'icon--sm') + '</span>' +
+        '<div class="todo__body">' +
+          '<div class="todo__title">' + esc(t.title) + '</div>' +
+          '<div class="todo__meta">' + esc(t.meta) + '</div>' +
+        '</div>' +
+        '<button class="link-btn" type="button" ' + attr + '>' + t.label + '</button>' +
+      '</div>';
+    }).join('') : '<div class="state" style="padding:var(--sp-6) 0">' +
+        '<div class="state__title">没有待处理事项</div>' +
+        '<p class="state__desc">地图审批与退款申请都已处理完毕。</p></div>';
+
+    /* 营收排行：活动 + 营地 */
+    var rank = camps.map(function (x) {
+      return { name: '营地 · ' + x.p.name, value: x.st.revenue };
+    }).concat(acts.map(function (x) {
+      return { name: '活动 · ' + x.a.title, value: x.revenue };
+    })).filter(function (r) { return r.value > 0; })
+      .sort(function (x, y) { return y.value - x.value; })
+      .slice(0, 6);
+
+    if (rank.length) {
+      var rankMax = rank[0].value || 1;
+      $('#dash-rank').innerHTML = rank.map(function (r, i) {
+        return '<div class="rank">' +
+          '<span class="rank__no' + (i < 3 ? ' rank__no--top' : '') + '">' + (i + 1) + '</span>' +
+          '<div><div class="rank__name">' + esc(r.name) + '</div>' +
+          '<div class="rank__bar"><span class="rank__fill" style="width:' +
+            Math.max(4, Math.round(r.value / rankMax * 100)) + '%"></span></div></div>' +
+          '<span class="rank__val">' + money(r.value) + '</span>' +
+        '</div>';
+      }).join('');
+    } else {
+      $('#dash-rank').innerHTML = '<div class="state" style="padding:var(--sp-6) 0">' +
+        '<div class="state__title">暂无营收数据</div>' +
+        '<p class="state__desc">产生第一笔有效订单后即可对比各实体的营收。</p></div>';
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -858,51 +1076,244 @@
     return { done: done, total: checks.length, ok: done === checks.length };
   }
 
+  /* 公园列表与活动列表同一套卡片样式：只负责选择营地 */
   function renderParks() {
     var kw = ($('#park-search').value || '').trim().toLowerCase();
     var status = $('#park-status').value;
     var list = PARKS.filter(function (p) {
-      var hitKw = !kw || p.name.toLowerCase().indexOf(kw) > -1 || p.code.toLowerCase().indexOf(kw) > -1;
+      var hitKw = !kw || (p.name + ' ' + p.code + ' ' + p.addr).toLowerCase().indexOf(kw) > -1;
       var hitStatus = status === 'all' || p.status === status;
       return hitKw && hitStatus;
     });
 
     $('#park-count').textContent = list.length;
+    $('#park-total').textContent = PARKS.length;
 
     if (!list.length) {
-      $('#park-rows').innerHTML = emptyRow(7, '没有匹配的公园', '试试调整关键词或状态筛选。');
+      $('#park-cards').innerHTML = '<div class="act-cards__empty">没有匹配的营地，试试调整关键词或状态筛选。</div>';
       return;
     }
 
-    $('#park-rows').innerHTML = list.map(function (p) {
+    list.sort(function (x, y) {
+      if (x.status !== y.status) return x.status === 'online' ? -1 : 1;
+      return 0;
+    });
+
+    $('#park-cards').innerHTML = list.map(function (p) {
       var online = p.status === 'online';
       var c = parkContent(p);
-      return '<tr>' +
-        '<td><div class="cell-main">' +
-          '<img class="thumb" src="../assets/img/' + p.cover + '" alt=""/>' +
-          '<div><div class="cell-main__name">' + p.name + '</div>' +
-          '<div class="cell-main__meta">' + p.code + ' · ' + p.addr + '</div></div></div></td>' +
-        '<td class="u-mono">' + p.hours + '</td>' +
-        '<td class="is-num">' + p.seatCount + '</td>' +
-        '<td>' + badge(p.mode, p.mode === '整日场' ? 'badge--leaf' : 'badge--cyan') + '</td>' +
-        '<td><div class="cont-cell">' +
-          badge(c.ok ? '图文完整' : '待完善', c.ok ? 'badge--leaf' : 'badge--wheat') +
-          '<div class="cont-cell__meta">配图 ' + (p.gallery || []).length + ' 张 · 标签 ' + (p.tags || []).length +
-            ' 个 · ' + c.done + '/' + c.total + '</div>' +
-        '</div></td>' +
-        '<td>' + (online ? badge('营业中', 'badge--leaf') : badge('已下架', 'badge--neutral')) + '</td>' +
-        '<td><div class="row-actions">' +
-          '<button class="link-btn" type="button" data-park-edit="' + p.id + '">编辑图文</button>' +
-          '<button class="link-btn" type="button" data-park-map="' + p.id + '">地图</button>' +
-          '<button class="link-btn ' + (online ? 'link-btn--muted' : '') + '" type="button" data-park-toggle="' + p.id + '">' +
-            (online ? '下架' : '上架') + '</button>' +
-        '</div></td>' +
-      '</tr>';
+      var vs = VERSIONS[p.id] || [];
+      var cur = vs[0];
+      var vsState = cur ? (VER_STATE[cur.state] || VER_STATE.pending) : null;
+      var st = parkSeatStats(p.id);
+      return '<article class="act-card2" data-park-open="' + p.id + '">' +
+        '<div class="act-card2__cover">' +
+          '<img src="../assets/img/' + p.cover + '" alt="' + esc(p.name) + ' 封面"/>' +
+          '<span class="act-card2__cat">' + esc(p.mode) + '</span>' +
+          '<span class="act-card2__state">' +
+            badge(online ? '营业中' : '已下架', online ? 'badge--leaf' : 'badge--neutral') +
+          '</span>' +
+        '</div>' +
+        '<div class="act-card2__body">' +
+          '<div class="act-card2__head">' +
+            '<h3 class="act-card2__title">' + esc(p.name) + '</h3>' +
+            badge(c.ok ? '图文完整' : '待完善', c.ok ? 'badge--leaf' : 'badge--wheat') +
+          '</div>' +
+          '<p class="act-card2__desc">' + (p.desc ? esc(p.desc) : '<span class="u-faint">尚未填写一句话简介</span>') + '</p>' +
+          '<div class="act-card2__tags">' +
+            (p.tags || []).map(function (t) { return '<span class="chip chip--xs">' + esc(t) + '</span>'; }).join('') +
+          '</div>' +
+          '<dl class="act-card2__meta">' +
+            '<div><dt>编号</dt><dd>' + p.code + ' · ' + esc(p.addr) + '</dd></div>' +
+            '<div><dt>营业</dt><dd>' + p.hours + ' · ' + p.seatCount + ' 个营位</dd></div>' +
+            '<div><dt>地图</dt><dd>' + (cur
+              ? cur.v + ' · ' + vsState.label + ' · 共 ' + vs.length + ' 个版本'
+              : '<span class="u-faint">尚未上传地图</span>') + '</dd></div>' +
+            '<div><dt>订单</dt><dd>' + st.orders + ' 单 · 待核销 ' + st.pending + ' · 核销员 ' + (p.verifiers || []).length + ' 人</dd></div>' +
+          '</dl>' +
+          '<div class="act-card2__foot">' +
+            '<span class="act-card2__score">图文完整度 ' + c.done + '/' + c.total + '</span>' +
+            '<div class="row-actions">' +
+              '<button class="btn btn--primary btn--sm" type="button" data-park-open="' + p.id + '">进入管理</button>' +
+              '<button class="link-btn ' + (online ? 'link-btn--muted' : '') + '" type="button" data-park-toggle="' + p.id + '">' +
+                (online ? '下架' : '上架') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
     }).join('');
   }
 
+  /* 列表里的地图 / 排期摘要 */
+  function mapCell(p) {
+    var vs = VERSIONS[p.id] || [];
+    var cur = vs[0];
+    if (!cur) return '<span class="u-faint">暂无地图</span>';
+    var s = VER_STATE[cur.state] || VER_STATE.pending;
+    return badge(cur.v, s.cls) +
+      '<div class="cell-main__meta">' + s.label + ' · ' + (SEATS[p.id] || []).length + ' 个营位</div>';
+  }
+
   /* ------------------------------------------------------------------
-     03 地图版本与审批
+     03 营地工作台（每个营地独立页面）
+     ------------------------------------------------------------------ */
+
+  var PARK_TABS = ['content', 'team', 'map', 'editor', 'seats', 'schedule', 'orders', 'verify', 'refunds', 'report'];
+
+  var PARK_TAB_ROLES = {
+    content: ['super', 'park'],
+    team: ['super', 'park'],
+    map: ['super', 'park', 'audit'],
+    editor: ['super', 'park'],
+    seats: ['super', 'park'],
+    schedule: ['super', 'park'],
+    orders: ['super', 'park', 'audit'],
+    verify: ['super', 'park', 'staff'],
+    refunds: ['super', 'park'],
+    report: ['super', 'park', 'audit']
+  };
+
+  function parkTabsForRole() {
+    return PARK_TABS.filter(function (t) { return PARK_TAB_ROLES[t].indexOf(state.role) > -1; });
+  }
+
+  function campOrdersOf(pid) {
+    return state.orders.filter(function (o) {
+      return o.type !== 'activity' && o.parkId === pid;
+    });
+  }
+
+  function parkSeatStats(pid) {
+    var seats = SEATS[pid] || [];
+    var orders = campOrdersOf(pid);
+    var open = seats.filter(function (s) { return s.state === 'ok'; }).length;
+    var pending = orders.filter(function (o) { return o.status === 'unused'; }).length;
+    var verified = orders.filter(function (o) { return o.status === 'used'; }).length;
+    var revenue = orders.filter(function (o) { return o.status === 'unused' || o.status === 'used'; })
+      .reduce(function (n, o) { return n + o.amount; }, 0);
+    return { total: seats.length, open: open, orders: orders.length, pending: pending, verified: verified, revenue: revenue };
+  }
+
+  /* 所有公园选择器跟随当前营地，并隐藏在页头之外 */
+  function applyParkScope() {
+    var pid = state.parkId;
+    ['#ver-park', '#ed-park', '#seat-park', '#sch-park', '#order-park', '#verify-park'].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      if (el.querySelector('option[value="' + pid + '"]')) el.value = pid;
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      el.tabIndex = -1;
+    });
+    state.editorPark = pid;
+    state.verPark = pid;
+  }
+
+  function openParkWorkspace(id, tab) {
+    var p = id ? FIND_PARK(id) : null;
+    if (!p) p = parkById(state.parkId) || PARKS[0];
+    if (!p) return;
+    state.parkId = p.id;
+    state.parkTab = tab || state.parkTab || 'content';
+    go('park');
+  }
+
+  function renderParkWorkspace() {
+    var p = parkById(state.parkId) || PARKS[0];
+    if (!p) return;
+    state.parkId = p.id;
+
+    var st = parkSeatStats(p.id);
+    var vers = (VERSIONS[p.id] || []).length;
+
+    $('#pk-cover').src = '../assets/img/' + p.cover;
+    $('#pk-title').textContent = p.name;
+    $('#pk-sub').textContent = p.code + ' · ' + p.addr + ' · ' + p.hours + ' · ' + p.mode +
+      (p.status === 'online' ? '' : ' · 已下架');
+
+    $('#pk-switch').innerHTML = PARKS.map(function (x) {
+      return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.name) + '</option>';
+    }).join('');
+
+    var statusBtn = $('#pk-toggle-status');
+    if (statusBtn) {
+      var online = p.status === 'online';
+      statusBtn.className = 'btn btn--sm ' + (online ? 'btn--danger-solid' : 'btn--primary');
+      statusBtn.innerHTML = (online ? icon('i-warning', 'icon--sm') : icon('i-check', 'icon--sm')) +
+        (online ? '下架营地' : '上架营地');
+    }
+    var contentToggle = $('#pk-toggle-status-from-content');
+    if (contentToggle) {
+      contentToggle.textContent = p.status === 'online' ? '下架营地' : '上架营地';
+    }
+    $('#pk-kpi-seats').textContent = st.total + ' 个';
+    $('#pk-kpi-open').textContent = st.open + ' 个';
+    $('#pk-kpi-pending').textContent = st.pending + ' 单';
+    $('#pk-kpi-revenue').textContent = money(st.revenue);
+
+    $('#pk-count-map').textContent = vers;
+    $('#pk-count-seats').textContent = st.total;
+    $('#pk-count-orders').textContent = st.orders;
+    $('#pk-count-verify').textContent = st.verified;
+    $('#pk-count-verifiers').textContent = normVerifiers(p.verifiers).length;
+    $('#pk-count-refunds').textContent = state.refunds.filter(function (r) {
+      return r.type === 'camp' && r.parkId === p.id && r.state === 'pending';
+    }).length;
+    if ($('#pk-foot-note')) {
+      $('#pk-foot-note').textContent = p.code + ' · ' + st.total + ' 个营位 · ' + st.orders + ' 笔露营订单 · ' + vers + ' 个地图版本';
+    }
+
+    var allowed = parkTabsForRole();
+    if (allowed.indexOf(state.parkTab) < 0) state.parkTab = allowed[0] || 'map';
+    $$('#pk-tabs [data-pktab]').forEach(function (b) {
+      var t = b.getAttribute('data-pktab');
+      b.hidden = allowed.indexOf(t) < 0;
+    });
+
+    applyParkScope();
+    switchParkTab(state.parkTab);
+  }
+
+  /* 切换页签后把页签条对齐到固定顶栏下方，避免上半屏内容被裁切 */
+  function alignTabStrip(sel) {
+    var strip = document.querySelector(sel);
+    if (!strip) return;
+    var bar = document.querySelector('.ad-topbar');
+    var offset = (bar ? bar.getBoundingClientRect().height : 0) + 10;
+    var top = strip.getBoundingClientRect().top;
+    if (top < offset - 2 || top > window.innerHeight * 0.5) {
+      window.scrollTo(0, Math.max(0, window.scrollY + top - offset));
+    }
+  }
+
+  function switchParkTab(tab) {
+    if (PARK_TABS.indexOf(tab) < 0) tab = 'map';
+    state.parkTab = tab;
+    $$('#pk-tabs [data-pktab]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-pktab') === tab);
+    });
+    $$('.pk-pane').forEach(function (pane) {
+      pane.classList.toggle('is-active', pane.id === 'pk-pane-' + tab);
+    });
+    renderParkPane(tab);
+    alignTabStrip('#pk-tabs');
+  }
+
+  function renderParkPane(tab) {
+    if (tab === 'content') renderParkContent();
+    if (tab === 'team') renderParkTeam();
+    if (tab === 'map') renderVersions();
+    else if (tab === 'editor') renderEditor();
+    else if (tab === 'seats') renderSeats();
+    else if (tab === 'schedule') renderSchedule();
+    else if (tab === 'orders') renderOrders();
+    else if (tab === 'verify') renderVerifyLogs();
+    else if (tab === 'refunds') renderEntityRefunds('camp');
+    else if (tab === 'report') renderEntityReport('camp');
+  }
+
+  /* ------------------------------------------------------------------
+     03.1 地图版本与审批
      ------------------------------------------------------------------ */
 
   function renderVersions() {
@@ -910,18 +1321,54 @@
     state.verPark = parkId;
     var list = VERSIONS[parkId] || [];
     if (state.verIndex >= list.length) state.verIndex = 0;
+    if ($('#ver-park-label')) $('#ver-park-label').textContent = PARK_LABEL(parkId);
 
-    $('#ver-list').innerHTML = list.map(function (v, i) {
-      var s = VER_STATE[v.state];
-      return '<button class="ver-item' + (i === state.verIndex ? ' is-active' : '') + '" type="button" data-ver="' + i + '">' +
-        '<span style="font-family:var(--font-num);font-weight:600;color:var(--text-strong)">' + v.v + '</span>' +
+    var park = parkById(parkId);
+    var active = list.filter(function (v) { return v.state === 'active'; })[0];
+    var pending = list.filter(function (v) { return v.state === 'pending'; });
+    var seats = (SEATS[parkId] || []).length;
+    var dims = (park.mapW || 1200) + ' × ' + (park.mapH || 800);
+
+    if ($('#ver-summary')) {
+      $('#ver-summary').innerHTML =
+        '<div class="ver-summary__item">' +
+          '<span class="ver-summary__label">当前生效</span>' +
+          '<b class="ver-summary__value">' + (active ? active.v : '—') + '</b>' +
+          '<span class="ver-summary__meta">' + (active ? active.at.slice(0, 10) + ' 发布' : '尚未发布过地图') + '</span>' +
+        '</div>' +
+        '<div class="ver-summary__item">' +
+          '<span class="ver-summary__label">待审批</span>' +
+          '<b class="ver-summary__value' + (pending.length ? ' is-warn' : '') + '">' + pending.length + ' 个</b>' +
+          '<span class="ver-summary__meta">' + (pending.length ? pending.map(function (v) { return v.v; }).join('、') + ' 等待审核' : '没有待处理的草稿') + '</span>' +
+        '</div>' +
+        '<div class="ver-summary__item">' +
+          '<span class="ver-summary__label">底图规格</span>' +
+          '<b class="ver-summary__value">' + dims + '</b>' +
+          '<span class="ver-summary__meta">' + (park.mapH && park.mapH < 400 ? '长条带状营地' : '标准平面图') + ' · 缩放自适应</span>' +
+        '</div>' +
+        '<div class="ver-summary__item">' +
+          '<span class="ver-summary__label">营位</span>' +
+          '<b class="ver-summary__value">' + seats + ' 个</b>' +
+          '<span class="ver-summary__meta">共 ' + list.length + ' 个历史版本</span>' +
+        '</div>';
+    }
+
+    $('#ver-list').innerHTML = list.length ? list.map(function (v, i) {
+      var st = VER_STATE[v.state];
+      return '<button class="ver-item ver-item--' + v.state + (i === state.verIndex ? ' is-active' : '') + '" type="button" data-ver="' + i + '">' +
+        '<span class="ver-item__rail" aria-hidden="true"></span>' +
+        '<span class="ver-item__no">' + v.v + '</span>' +
         '<div class="ver-item__body">' +
-          '<div class="ver-item__title">' + PARK_LABEL(parkId) + badge(s.label, s.cls) + '</div>' +
+          '<div class="ver-item__title">' + st.label +
+            (v.state === 'active' ? '<span class="ver-item__tag">当前对外</span>' : '') +
+
+          '</div>' +
           '<div class="ver-item__meta">' + v.by + ' · ' + v.at + '</div>' +
         '</div>' +
         icon('i-chevron-right', 'icon--sm') +
       '</button>';
-    }).join('');
+    }).join('') : '<div class="state"><div class="state__title">该营地还没有地图版本</div>' +
+        '<p class="state__desc">在「地图编辑」中绘制营位后提交审批，即可生成第一个版本。</p></div>';
 
     renderVersionDetail();
     updateBadges();
@@ -958,14 +1405,26 @@
       actions = '<div class="u-row u-mt-5"><span class="badge badge--leaf">当前生效版本</span></div>';
     }
 
+    var park = parkById(state.verPark);
+    var mapW = park.mapW || 1200;
+    var mapH = park.mapH || 800;
+    var dims = mapW + ' × ' + mapH;
+    var wide = mapW / mapH > 2.2;
+
     $('#ver-detail').innerHTML =
-      '<div class="ver-preview">' +
-        '<img src="../assets/img/' + v.map + '" alt="' + PARK_LABEL(state.verPark) + ' 地图 ' + v.v + ' 预览"/>' +
+      '<div class="ver-preview' + (wide ? ' ver-preview--wide' : '') + '" tabindex="0" role="img" aria-label="' +
+        PARK_LABEL(state.verPark) + ' 地图 ' + v.v + ' 预览，' + dims + ' 像素">' +
+        '<img src="../assets/img/' + v.map + '" alt=""/>' +
         '<span class="ver-preview__tag">' + v.v + ' · ' + v.at.slice(0, 10) + '</span>' +
+        '<span class="ver-preview__dims">' + dims + ' px · 自适应缩放</span>' +
       '</div>' +
+      (wide ? '<p class="ver-preview__note">' + icon('i-check', 'icon--xs') +
+        '底图为 ' + dims + ' 像素的带状长图，已按原始比例完整显示全区；如需放大逐点查看，请打开地图编辑器。</p>' : '') +
       '<div class="kv kv--list u-mt-4">' +
         '<div class="kv__row"><span class="kv__k">提交人</span><span class="kv__v">' + v.by + '</span></div>' +
         '<div class="kv__row"><span class="kv__k">提交时间</span><span class="kv__v">' + v.at + '</span></div>' +
+        '<div class="kv__row"><span class="kv__k">底图</span><span class="kv__v">' + dims + ' px</span></div>' +
+        '<div class="kv__row"><span class="kv__k">营位数</span><span class="kv__v">' + (SEATS[state.verPark] || []).length + ' 个</span></div>' +
         '<div class="kv__row"><span class="kv__k">变更摘要</span><span class="kv__v" style="max-width:60%">' + v.summary + '</span></div>' +
         '<div class="kv__row"><span class="kv__k">状态</span><span class="kv__v">' + badge(s.label, s.cls) + '</span></div>' +
       '</div>' +
@@ -1583,6 +2042,18 @@
           '<div class="kv__row"><span class="kv__k">手机号</span><span class="kv__v">' + o.phone + '</span></div>' +
           '<div class="kv__row"><span class="kv__k">核销码</span><span class="kv__v u-mono">' + o.no.slice(-6) + '</span></div>' +
         '</div></div>' +
+      '<div class="detail-section"><div class="detail-section__title">声明签署</div>' +
+        (o.sign
+          ? '<div class="kv kv--list">' +
+              '<div class="kv__row"><span class="kv__k">已签声明</span><span class="kv__v">' + o.sign.docs.join('、') + '</span></div>' +
+              '<div class="kv__row"><span class="kv__k">签署方式</span><span class="kv__v">' + (o.sign.method === 'hand' ? '手写签名' : '勾选确认') + '</span></div>' +
+              '<div class="kv__row"><span class="kv__k">签署时间</span><span class="kv__v">' + o.sign.at + '</span></div>' +
+            '</div>' +
+            (o.sign.method === 'hand'
+              ? '<img class="od-sign" src="../assets/img/sign-sample.svg" alt="签署笔迹"/>'
+              : '')
+          : '<p class="u-micro u-faint">该订单下单时未启用声明签署。</p>') +
+      '</div>' +
       '<div class="detail-section"><div class="detail-section__title">状态流转</div>' +
         '<div class="timeline">' + steps.map(function (s) {
           return '<div class="timeline__item' + (s.done ? ' is-current' : '') + '">' +
@@ -1638,46 +2109,101 @@
      08 退款管理
      ------------------------------------------------------------------ */
 
-  function renderRefunds() {
+  /* 实体名称：活动用活动名，营地用营地名 */
+  function entityName(r) {
+    return r.type === 'activity'
+      ? '活动 · ' + actById(r.actId).title
+      : '营地 · ' + parkById(r.parkId).name;
+  }
+
+  function entityRefundsOf(kind, id) {
+    if (!id) return [];
+    return state.refunds.filter(function (r) {
+      return kind === 'act' ? (r.type === 'activity' && r.actId === id) : (r.type === 'camp' && r.parkId === id);
+    });
+  }
+
+  /* 退款与经营数据都挂在实体页内：只读写当前活动 / 营地 */
+  function renderEntityRefunds(kind) {
+    var id = kind === 'act' ? (aeEdit && aeEdit.draft ? aeEdit.draft.id : '') : state.parkId;
+    var box = $(kind === 'act' ? '#ae-refunds' : '#pk-refunds');
+    var countEl = $(kind === 'act' ? '#ae-count-refunds' : '#pk-count-refunds');
+    if (!box) return;
+
+    var list = entityRefundsOf(kind, id);
     var counts = { pending: 0, done: 0, rejected: 0 };
-    state.refunds.forEach(function (r) { counts[r.state]++; });
-    $$('#refund-tabs [data-rcount]').forEach(function (el) {
-      el.textContent = counts[el.getAttribute('data-rcount')] || 0;
-    });
-    $$('#refund-tabs .tabstrip__item').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.getAttribute('data-rstatus') === state.refundStatus);
-    });
-
-    var list = state.refunds.filter(function (r) { return r.state === state.refundStatus; });
-
-    if (!list.length) {
-      $('#refund-rows').innerHTML = emptyRow(8, '暂无该状态的退款申请', '切换上方标签查看其他状态。');
-      updateBadges();
-      return;
-    }
+    list.forEach(function (r) { counts[r.state] = (counts[r.state] || 0) + 1; });
+    if (countEl) countEl.textContent = counts.pending;
 
     var stateMap = {
       pending: badge('待处理', 'badge--wheat'),
       done: badge('已退款', 'badge--leaf'),
       rejected: badge('已驳回', 'badge--neutral')
     };
+    var tabs = [
+      { key: 'pending', label: '待处理' },
+      { key: 'done', label: '已退款' },
+      { key: 'rejected', label: '已驳回' }
+    ];
 
-    $('#refund-rows').innerHTML = list.map(function (r) {
-      return '<tr>' +
-        '<td class="u-mono" style="font-size:var(--fs-micro)">' + r.created + '</td>' +
-        '<td class="u-mono" style="font-size:var(--fs-micro)">' + r.orderNo + '</td>' +
-        '<td>' + r.guest + '</td>' +
-        '<td>' + parkById(r.parkId).name + '<div class="cell-main__meta">' + r.seat + '</div></td>' +
-        '<td class="u-mono">' + r.date + '</td>' +
-        '<td class="is-num">' + money(r.amount) + '</td>' +
-        '<td class="u-muted">' + r.reason + '</td>' +
-        '<td>' + (r.state === 'pending'
-          ? '<div class="row-actions"><button class="link-btn" type="button" data-refund-do="' + r.id + '">处理</button></div>'
-          : stateMap[r.state]) + '</td>' +
-      '</tr>';
-    }).join('');
+    var rows = list.filter(function (r) { return r.state === state.refundStatus; });
 
-    updateBadges();
+    box.innerHTML =
+      '<div class="ad-page-head">' +
+        '<div>' +
+          '<h1 class="ad-page-head__title">退款管理</h1>' +
+          '<p class="ad-page-head__desc">只显示本' + (kind === 'act' ? '活动' : '营地') + '的退款申请：按整单退款，不支持部分退；已核销、已过期订单不在退款范围。</p>' +
+        '</div>' +
+        '<div class="ad-page-head__acts">' +
+          '<button class="btn btn--secondary btn--sm" type="button" data-toast="已导出本' + (kind === 'act' ? '活动' : '营地') + '的退款明细（演示，不生成文件）">' +
+            icon('i-download', 'icon--sm') + '导出明细' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ad-note">' +
+        icon('i-info') +
+        '<span class="ad-note__label">评审要点</span>' +
+        '<p class="ad-note__text">退款规则待客户确认：建议<strong>使用前 24 小时可全额退，24 小时内退 50%，开始后不可退</strong>。当前原型按「全额退」演示流程。</p>' +
+      '</div>' +
+      '<div class="panel panel--flush">' +
+        '<div class="tabstrip" role="tablist" aria-label="退款状态筛选">' +
+          tabs.map(function (t) {
+            return '<button class="tabstrip__item' + (t.key === state.refundStatus ? ' is-active' : '') + '" type="button" role="tab" data-rstatus="' + t.key + '">' +
+              t.label + '<span class="tabstrip__count">' + (counts[t.key] || 0) + '</span></button>';
+          }).join('') +
+        '</div>' +
+        '<div class="table-wrap">' +
+          '<table class="table">' +
+            '<thead><tr>' +
+              '<th scope="col">申请时间</th>' +
+              '<th scope="col">订单号</th>' +
+              '<th scope="col">游客</th>' +
+              '<th scope="col">' + (kind === 'act' ? '票种' : '营位') + '</th>' +
+              '<th scope="col">使用日期</th>' +
+              '<th scope="col" class="is-num">退款金额</th>' +
+              '<th scope="col">原因</th>' +
+              '<th scope="col">操作</th>' +
+            '</tr></thead>' +
+            '<tbody>' +
+              (rows.length ? rows.map(function (r) {
+                return '<tr>' +
+                  '<td class="u-mono" style="font-size:var(--fs-micro)">' + r.created + '</td>' +
+                  '<td class="u-mono" style="font-size:var(--fs-micro)">' + r.orderNo + '</td>' +
+                  '<td>' + r.guest + '</td>' +
+                  '<td>' + r.seat + '</td>' +
+                  '<td class="u-mono">' + r.date + '</td>' +
+                  '<td class="is-num">' + money(r.amount) + '</td>' +
+                  '<td class="u-muted">' + r.reason + '</td>' +
+                  '<td>' + (r.state === 'pending'
+                    ? '<div class="row-actions"><button class="link-btn" type="button" data-refund-do="' + r.id + '">处理</button></div>'
+                    : stateMap[r.state]) + '</td>' +
+                '</tr>';
+              }).join('') : emptyRow(8, '暂无该状态的退款申请', '切换上方标签查看其他状态。')) +
+            '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="panel__foot"><span>退款按整单处理，金额不可修改</span><span>共 <b>' + list.length + '</b> 条</span></div>' +
+      '</div>';
   }
 
   function openRefund(id) {
@@ -1688,7 +2214,7 @@
     $('#mrf-info').innerHTML =
       '<div class="kv__row"><span class="kv__k">申请时间</span><span class="kv__v">' + r.created + '</span></div>' +
       '<div class="kv__row"><span class="kv__k">游客</span><span class="kv__v">' + r.guest + '</span></div>' +
-      '<div class="kv__row"><span class="kv__k">公园 · 营位</span><span class="kv__v">' + parkById(r.parkId).name + ' · ' + r.seat + '</span></div>' +
+      '<div class="kv__row"><span class="kv__k">' + (r.type === 'activity' ? '活动 · 票种' : '营地 · 营位') + '</span><span class="kv__v">' + entityName(r).replace(/^(活动|营地) · /, '') + ' · ' + r.seat + '</span></div>' +
       '<div class="kv__row"><span class="kv__k">使用日期</span><span class="kv__v">' + r.date + '</span></div>' +
       '<div class="kv__row"><span class="kv__k">退款金额</span><span class="kv__v kv__v--strong">' + money(r.amount) + '</span></div>' +
       '<div class="kv__row"><span class="kv__k">申请原因</span><span class="kv__v" style="max-width:60%">' + r.reason + '</span></div>';
@@ -1708,8 +2234,10 @@
     });
     state.pendingRefund = null;
     closeLayers();
-    renderRefunds();
-    if (state.view === 'orders') renderOrders();
+    renderEntityRefunds('camp');
+    renderEntityRefunds('act');
+    if (state.view === 'park') renderParkPane(state.parkTab);
+    if (state.view === 'act') renderAeOrders();
     toast('退款已提交，预计 1–3 个工作日到账');
   }
 
@@ -1788,50 +2316,267 @@
      10 经营数据
      ------------------------------------------------------------------ */
 
-  function renderReport() {
-    $('#chart-revenue').innerHTML = revenueChart();
-    $('#chart-park').innerHTML = parkChart();
-    $('#chart-slot').innerHTML = slotChart();
+  /* ------------------------------------------------------------------
+     10 经营数据：按活动 / 按营地各自独立
+     ------------------------------------------------------------------ */
 
-    rankList($('#top-seats'), [
-      { name: 'C01 草地营位（斗门水乡）', value: 86 },
-      { name: 'W07 浅滩营位（黄杨河）', value: 74 },
-      { name: 'A03 水岸营位（斗门水乡）', value: 68 },
-      { name: 'T01 梯田营位（霞山梯田）', value: 52 },
-      { name: 'B02 观鸟营位（斗门水乡）', value: 47 }
-    ]);
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return h || 7;
+  }
+
+  function seeded(seed) {
+    var x = seed % 233280;
+    return function () {
+      x = (x * 9301 + 49297) % 233280;
+      return x / 233280;
+    };
+  }
+
+  function entityStats(kind, id) {
+    var orders = kind === 'act' ? actOrdersOf(id) : campOrdersOf(id);
+    var refunds = entityRefundsOf(kind, id);
+    var revenue = orders.filter(function (o) { return o.status === 'unused' || o.status === 'used'; })
+      .reduce(function (n, o) { return n + o.amount; }, 0);
+    var used = orders.filter(function (o) { return o.status === 'used'; }).length;
+    var unused = orders.filter(function (o) { return o.status === 'unused'; }).length;
+    var refundDone = refunds.filter(function (r) { return r.state === 'done'; }).length;
+    var refundPending = refunds.filter(function (r) { return r.state === 'pending'; }).length;
+    var refundAmount = refunds.filter(function (r) { return r.state !== 'rejected'; })
+      .reduce(function (n, r) { return n + r.amount; }, 0);
+    var sold = kind === 'act'
+      ? (findAct(id).tiers || []).reduce(function (n, t) { return n + (Number(t.sold) || 0); }, 0)
+      : orders.length;
+    return {
+      orders: orders, refunds: refunds, revenue: revenue, used: used, unused: unused,
+      refundAmount: refundAmount, sold: sold,
+      refundDone: refundDone,
+      refundPending: refundPending,
+      checkRate: used + unused ? Math.round(used / (used + unused) * 1000) / 10 : 0,
+      refundRate: orders.length ? Math.round((refundDone + refundPending) / orders.length * 1000) / 10 : 0,
+      avg: orders.length ? Math.round(revenue / orders.length) : 0
+    };
+  }
+
+  function entityRevenueChart(entityKey, revenue) {
+    var w = 640, h = 220;
+    var rnd = seeded(hashSeed(entityKey));
+    var base = Math.max(120, revenue / 30);
+    var points = [];
+    var i;
+    for (i = 0; i < 30; i++) {
+      points.push(Math.round(base * (0.45 + rnd() * 1.25)));
+    }
+    var maxVal = Math.max.apply(null, points) || 1;
+    var max = Math.ceil(maxVal / 500) * 500 || 500;
+    var f = chartFrame(w, h, max, ['1', '5', '10', '15', '20', '25', '30'], 4);
+    var stepX = f.innerW / (points.length - 1);
+    var line = '';
+    var area = 'M' + f.padL + ' ' + (f.padT + f.innerH);
+
+    points.forEach(function (v, idx) {
+      var x = f.padL + stepX * idx;
+      var y = f.padT + f.innerH - (v / max) * f.innerH;
+      line += (idx === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+      area += 'L' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+    });
+    area += 'L' + (f.padL + f.innerW) + ' ' + (f.padT + f.innerH) + 'Z';
+
+    var gid = 'entArea-' + entityKey.replace(/[^a-z0-9]/gi, '');
+    var peakIdx = points.indexOf(Math.max.apply(null, points));
+
+    return '<svg class="chart__svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="近 30 日营收趋势">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="var(--leaf-400)" stop-opacity="0.34"/>' +
+        '<stop offset="100%" stop-color="var(--leaf-400)" stop-opacity="0"/>' +
+      '</linearGradient></defs>' +
+      f.svg +
+      '<path class="area" fill="url(#' + gid + ')" d="' + area + '"/>' +
+      '<path class="line" pathLength="2200" d="' + line + '"/>' +
+      '<circle class="dot" cx="' + (f.padL + stepX * peakIdx).toFixed(1) + '" cy="' +
+        (f.padT + f.innerH - (points[peakIdx] / max) * f.innerH).toFixed(1) + '" r="4"/>' +
+      '</svg>';
+  }
+
+  function entityDonut(data, centerValue) {
+    var size = 220, cx = 110, cy = 110, r = 74, sw = 26;
+    var circ = 2 * Math.PI * r;
+    var total = data.reduce(function (n, d) { return n + d.value; }, 0) || 1;
+    var offset = 0;
+    var arcs = '';
+
+    data.forEach(function (d) {
+      var len = (d.value / total) * circ;
+      arcs += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + d.color +
+        '" stroke-width="' + sw + '" stroke-dasharray="' + len.toFixed(2) + ' ' + (circ - len).toFixed(2) +
+        '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')">' +
+        '<title>' + d.label + ' ' + Math.round(d.value / total * 100) + '%</title></circle>';
+      offset += len;
+    });
+
+    var legend = data.map(function (d) {
+      return '<div class="kv__row" style="display:flex;justify-content:space-between;padding:4px 0;font-size:var(--fs-caption)">' +
+        '<span class="chart__key"><i class="chart__swatch" style="background:' + d.color + '"></i>' + d.label + '</span>' +
+        '<b style="font-family:var(--font-num)">' + Math.round(d.value / total * 100) + '%</b></div>';
+    }).join('');
+
+    return '<div class="u-row" style="gap:var(--sp-5);align-items:center;flex-wrap:wrap">' +
+      '<svg class="chart__svg" viewBox="0 0 ' + size + ' ' + size + '" style="width:180px;flex:none" role="img" aria-label="构成占比">' +
+        arcs +
+        '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" style="font-size:11px;fill:var(--text-muted)">合计</text>' +
+        '<text x="' + cx + '" y="' + (cy + 18) + '" text-anchor="middle" style="font-family:var(--font-num);font-size:18px;fill:var(--text-strong)">' + centerValue + '</text>' +
+      '</svg>' +
+      '<div style="flex:1;min-width:160px">' + legend + '</div>' +
+      '</div>';
+  }
+
+  /* 卖得最好的几项：营地看营位，活动看票种 */
+  function entityTopList(kind, id) {
+    if (kind === 'act') {
+      var act = findAct(id);
+      return (act.tiers || []).slice().sort(function (x, y) { return y.sold - x.sold; })
+        .slice(0, 5)
+        .map(function (t) { return { name: t.name, value: Number(t.sold) || 0 }; });
+    }
+    var seats = SEATS[id] || [];
+    return seats.map(function (s) {
+      var rnd = seeded(hashSeed(id + s.code));
+      return { name: s.code + ' ' + s.name, value: Math.round(18 + rnd() * 62) };
+    }).sort(function (x, y) { return y.value - x.value; }).slice(0, 5);
+  }
+
+  function entityReportHtml(kind, id) {
+    var st = entityStats(kind, id);
+    var label = kind === 'act' ? findAct(id).title : parkById(id).name;
+    var topLabel = kind === 'act' ? '票种销量 Top 5' : '营位销量 Top 5';
+    var topUnit = kind === 'act' ? '张' : '单';
+
+    var donutData;
+    if (kind === 'act') {
+      var act = findAct(id);
+      var palette = ['var(--leaf-500)', 'var(--wheat-500)', 'var(--cyan-500)', 'var(--rust-500)', 'var(--ink-300)'];
+      donutData = (act.tiers || []).map(function (t, i) {
+        return { label: t.name, value: Math.max(1, (Number(t.sold) || 0) * (Number(t.price) || 0)), color: palette[i % palette.length] };
+      });
+    } else {
+      var orders = st.orders;
+      var slots = { day: 0, am: 0, pm: 0 };
+      orders.forEach(function (o) { slots[o.slot] = (slots[o.slot] || 0) + 1; });
+      donutData = [
+        { label: '整日场', value: slots.day || 1, color: 'var(--leaf-500)' },
+        { label: '上午场', value: slots.am || 1, color: 'var(--wheat-500)' },
+        { label: '下午场', value: slots.pm || 1, color: 'var(--cyan-500)' }
+      ];
+    }
+
+    var revenueChartHtml = entityRevenueChart(kind + ':' + id, st.revenue);
+    var top = entityTopList(kind, id);
+    var topHtml = top.length ? top.map(function (item, i) {
+      var max = top[0].value || 1;
+      return '<div class="rank">' +
+        '<span class="rank__no' + (i < 3 ? ' rank__no--top' : '') + '">' + (i + 1) + '</span>' +
+        '<div><div class="rank__name">' + esc(item.name) + '</div>' +
+          '<div class="rank__bar"><div class="rank__fill" style="width:' + Math.round(item.value / max * 100) + '%"></div></div></div>' +
+        '<span class="rank__val">' + item.value + '</span>' +
+      '</div>';
+    }).join('') : '<div class="state"><p class="state__desc">暂无可统计的销量数据。</p></div>';
+
+    return '<div class="ad-page-head">' +
+        '<div>' +
+          '<h1 class="ad-page-head__title">经营数据</h1>' +
+          '<p class="ad-page-head__desc">只统计<strong>' + esc(label) + '</strong>的订单与退款：' +
+            (kind === 'act' ? '按票种与参与日期' : '按营位与时段') + '查看销量与营收，用于评估定价与排期。</p>' +
+        '</div>' +
+        '<div class="ad-page-head__acts">' +
+          '<input class="input" type="date" value="2026-03-01" aria-label="开始日期" style="width:150px;height:36px;font-size:var(--fs-caption)"/>' +
+          '<span class="u-muted u-xs">至</span>' +
+          '<input class="input" type="date" value="2026-03-31" aria-label="结束日期" style="width:150px;height:36px;font-size:var(--fs-caption)"/>' +
+          '<button class="btn btn--secondary btn--sm" type="button" data-toast="已导出本' + (kind === 'act' ? '活动' : '营地') + '的经营报表（演示，不生成文件）">' +
+            icon('i-download', 'icon--sm') + '导出报表' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="stat-grid">' +
+        '<div class="stat"><div class="stat__label">订单总量</div>' +
+          '<div class="stat__value">' + st.orders.length + '<small>单</small></div>' +
+          '<div class="stat__foot"><span>' + (kind === 'act' ? '已售 ' + st.sold + ' 张票' : '共 ' + st.sold + ' 笔露营订单') + '</span></div></div>' +
+        '<div class="stat"><div class="stat__label">营收合计</div>' +
+          '<div class="stat__value">' + money(st.revenue) + '</div>' +
+          '<div class="stat__foot"><span>客单价 ' + money(st.avg) + '</span></div></div>' +
+        '<div class="stat"><div class="stat__label">核销率</div>' +
+          '<div class="stat__value">' + st.checkRate + '<small>%</small></div>' +
+          '<div class="stat__foot"><span>已核销 ' + st.used + ' 单 · 待核销 ' + st.unused + ' 单</span></div></div>' +
+        '<div class="stat"><div class="stat__label">退款率</div>' +
+          '<div class="stat__value">' + st.refundRate + '<small>%</small></div>' +
+          '<div class="stat__foot"><span>已退 ' + st.refundDone + ' 单 · 处理中 ' + st.refundPending + ' 单 · ' + money(st.refundAmount) + '</span></div></div>' +
+      '</div>' +
+      '<div class="split split--even">' +
+        '<div class="panel"><div class="panel__head">' +
+            '<span class="panel__title">营收趋势</span><span class="panel__sub">3 月 1 日 – 3 月 31 日</span></div>' +
+          '<div class="panel__body"><div class="chart">' + revenueChartHtml + '</div>' +
+            '<div class="chart__legend"><span class="chart__key"><i class="chart__swatch chart__swatch--line"></i>日营收（元）</span></div>' +
+          '</div></div>' +
+        '<div class="panel"><div class="panel__head">' +
+            '<span class="panel__title">' + topLabel + '</span><span class="panel__sub">近 30 日 · 单位 ' + topUnit + '</span></div>' +
+          '<div class="panel__body"><div class="rank-list">' + topHtml + '</div></div></div>' +
+      '</div>' +
+      '<div class="split split--even">' +
+        '<div class="panel"><div class="panel__head">' +
+            '<span class="panel__title">' + (kind === 'act' ? '票种收入占比' : '时段分布') + '</span><span class="panel__sub">' + (kind === 'act' ? '按营收' : '按订单') + '</span></div>' +
+          '<div class="panel__body">' + entityDonut(donutData, kind === 'act' ? st.sold + ' 张' : st.orders.length + ' 单') + '</div></div>' +
+        '<div class="panel"><div class="panel__head">' +
+            '<span class="panel__title">关键指标</span><span class="panel__sub">当前筛选区间</span></div>' +
+          '<div class="panel__body"><div class="kv kv--list">' +
+            '<div class="kv__row"><span class="kv__key">客单价</span><span class="kv__val">' + money(st.avg) + '</span></div>' +
+            '<div class="kv__row"><span class="kv__key">已核销</span><span class="kv__val">' + st.used + ' 单</span></div>' +
+            '<div class="kv__row"><span class="kv__key">待核销</span><span class="kv__val">' + st.unused + ' 单</span></div>' +
+            '<div class="kv__row"><span class="kv__key">退款单量</span><span class="kv__val">已退 ' + st.refundDone + ' · 处理中 ' + st.refundPending + ' · 驳回 ' + (st.refunds.length - st.refundDone - st.refundPending) + '</span></div>' +
+            '<div class="kv__row"><span class="kv__key">退款金额</span><span class="kv__val">' + money(st.refundAmount) + '</span></div>' +
+          '</div></div></div>' +
+      '</div>';
+  }
+
+  function renderEntityReport(kind) {
+    var id = kind === 'act' ? (aeEdit && aeEdit.draft ? aeEdit.draft.id : '') : state.parkId;
+    var box = $(kind === 'act' ? '#ae-report' : '#pk-report');
+    if (!box) return;
+    if (!id) {
+      box.innerHTML = '<div class="state" style="padding:var(--sp-10) 0">' +
+        '<span class="state__icon">' + icon('i-chart', 'icon--lg') + '</span>' +
+        '<div class="state__title">保存活动后查看经营数据</div>' +
+        '<p class="state__desc">新建活动还没有订单与退款，保存并开放预约后即可统计。</p></div>';
+      return;
+    }
+    box.innerHTML = entityReportHtml(kind, id);
   }
 
   /* ------------------------------------------------------------------
      11 活动管理
      ------------------------------------------------------------------ */
 
-  function actRows() {
-    var kw = ($('#act-search').value || '').trim().toLowerCase();
-    var parkId = state.actPark;
-    var rows = [];
-    ACTIVITIES.forEach(function (a) {
-      a.tiers.forEach(function (t) {
-        var park = parkById(a.parkId);
-        var hay = (a.title + ' ' + t.name + ' ' + park.name + ' ' + (a.desc || '')).toLowerCase();
-        if (parkId !== 'all' && a.parkId !== parkId) return;
-        if (kw && hay.indexOf(kw) === -1) return;
-        rows.push({ act: a, tier: t, park: park });
-      });
-    });
-    return rows;
-  }
-
-  function actOrders(kw, parkId) {
-    return state.orders.filter(function (o) {
-      if (o.type !== 'activity') return false;
-      if (parkId !== 'all' && o.parkId !== parkId) return false;
+  function filterActs(kw, cat) {
+    return ACTIVITIES.filter(function (a) {
+      if (cat && cat !== 'all' && a.cat !== cat) return false;
       if (!kw) return true;
-      var hay = (o.no + ' ' + o.guest + ' ' + o.phone + ' ' + actById(o.actId).title + ' ' + o.tierText).toLowerCase();
+      var hay = (a.title + ' ' + (a.desc || '') + ' ' + (a.tags || []).join(' ') + ' ' +
+        a.tiers.map(function (t) { return t.name; }).join(' ')).toLowerCase();
       return hay.indexOf(kw) > -1;
     });
   }
 
+  /* 单个活动的订单与核销记录：活动页内只看自己 */
+  function actOrdersOf(actId) {
+    if (!actId) return [];
+    return state.orders.filter(function (o) {
+      return o.type === 'activity' && o.actId === actId;
+    });
+  }
+
+  /* 活动列表只负责选择：所有管理动作都进入该活动自己的页面 */
   function renderActs() {
     var kw = ($('#act-search').value || '').trim().toLowerCase();
     var st = actStats();
@@ -1842,73 +2587,114 @@
     $('#act-stat-pending').innerHTML = st.pending + '<small>张</small>';
     $('#act-stat-revenue').textContent = money(st.revenue);
 
-    var tickets = actRows();
-    var orders = actOrders(kw, state.actPark);
-    var verified = orders.filter(function (o) { return !!o.verified; });
+    var cat = $('#act-cat') ? $('#act-cat').value : 'all';
+    $('#act-cards').innerHTML = actCardsHtml(kw, cat);
+    $('#act-count').textContent = filterActs(kw, cat).length;
+    $('#act-total').textContent = ACTIVITIES.length;
+  }
 
-    $$('#act-tabs [data-acount]').forEach(function (el) {
-      var k = el.getAttribute('data-acount');
-      el.textContent = k === 'tickets' ? tickets.length : (k === 'orders' ? orders.length : verified.length);
-    });
-    $$('#act-tabs .tabstrip__item').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.getAttribute('data-pane') === state.actPane);
-    });
-    $$('.act-pane').forEach(function (pane) {
-      pane.classList.toggle('is-active', pane.id === 'act-pane-' + state.actPane);
-    });
+  /* ------------------------------------------------------------------
+     12 用户管理：只有系统管理员可把用户分配到活动 / 营地
+     ------------------------------------------------------------------ */
 
-    $('#act-cards').innerHTML = actCardsHtml(kw, state.actPark);
+  function roleBadge(role) {
+    return role === '超级管理员' ? 'badge--rust'
+      : role === '活动管理员' ? 'badge--wheat'
+      : role === '园区管理员' ? 'badge--leaf'
+      : role === '审核员' ? 'badge--cyan'
+      : 'badge--neutral';
+  }
 
-    $('#act-ticket-rows').innerHTML = tickets.length ? tickets.map(function (r) {
-      var left = Math.max(0, r.tier.stock - r.tier.sold);
-      var tierState = r.tier.state === '在售'
-        ? (left === 0 ? badge('已售罄', 'badge--rust') : badge('在售', 'badge--leaf'))
-        : badge('停售', 'badge--neutral');
+  function renderUsers() {
+    var kw = ($('#user-search').value || '').trim().toLowerCase();
+    var list = ADMIN_USERS.filter(function (u) {
+      if (!kw) return true;
+      return (u.name + ' ' + u.phone + ' ' + u.role).toLowerCase().indexOf(kw) > -1;
+    });
+    $('#user-count').textContent = list.length;
+
+    $('#user-rows').innerHTML = list.length ? list.map(function (u) {
+      var own = entitiesOfUser(u.id);
+      var actNames = own.acts.map(function (a) { return a.title; });
+      var parkNames = own.parks.map(function (p) { return p.name; });
+      var isSuper = u.role === '超级管理员';
       return '<tr>' +
-        '<td>' + r.act.title + '<div class="cell-main__meta">' + actRange(r.act) + '</div></td>' +
-        '<td>' + r.park.name + '<div class="cell-main__meta">' + actTime(r.act) + ' · ' + r.act.state + '</div></td>' +
-        '<td>' + r.tier.name + '</td>' +
-        '<td class="is-num">' + money(r.tier.price) + '</td>' +
-        '<td class="is-num">' + r.tier.stock + '</td>' +
-        '<td class="is-num">' + r.tier.sold + '</td>' +
-        '<td class="u-muted">' + r.act.limit + ' 张 / 单</td>' +
-        '<td>' + tierState + '</td>' +
+        '<td><div class="cell-main"><span class="avatar avatar--sm avatar--tech">' + esc(u.name.charAt(0)) + '</span>' +
+          '<div><div class="cell-main__name">' + esc(u.name) + '</div>' +
+          '<div class="cell-main__meta">' + (isSuper ? '全平台权限' : 'ID ' + u.id.toUpperCase()) + '</div></div></div></td>' +
+        '<td class="u-mono">' + u.phone + '</td>' +
+        '<td>' + badge(u.role, roleBadge(u.role)) + '</td>' +
+        '<td>' + (actNames.length
+          ? actNames.map(function (n) { return '<span class="chip chip--xs">' + esc(n) + '</span>'; }).join(' ')
+          : '<span class="u-faint">—</span>') + '</td>' +
+        '<td>' + (parkNames.length
+          ? parkNames.map(function (n) { return '<span class="chip chip--xs">' + esc(n) + '</span>'; }).join(' ')
+          : '<span class="u-faint">—</span>') + '</td>' +
         '<td><div class="row-actions">' +
-          '<button class="link-btn" type="button" data-act-edit="' + r.act.id + '" data-act-tab="tiers">编辑</button>' +
-          '<button class="link-btn" type="button" data-act-tier="' + r.act.id + '" data-tier="' + r.tier.name + '">' +
-            (r.tier.state === '在售' ? '停售' : '恢复') + '</button>' +
+          (isSuper
+            ? '<span class="u-faint">—</span>'
+            : '<button class="link-btn" type="button" data-user-assign="' + u.id + '">分配</button>') +
         '</div></td>' +
       '</tr>';
-    }).join('') : emptyRow(9, '没有匹配的活动票种', '换个公园或关键词试试。');
+    }).join('') : emptyRow(6, '没有匹配的用户', '试试调整关键词，或新增一个后台用户。');
+  }
 
-    $('#act-order-rows').innerHTML = orders.length ? orders.map(function (o) {
-      return '<tr data-act-order="' + o.no + '" style="cursor:pointer">' +
-        '<td class="u-mono" style="font-size:var(--fs-micro)">' + o.no + '</td>' +
-        '<td>' + o.guest + '<div class="cell-main__meta">' + o.phone + '</div></td>' +
-        '<td>' + actById(o.actId).title + '<div class="cell-main__meta">' + o.tierText + '</div></td>' +
-        '<td><span class="u-mono">' + o.date + '</span><div class="cell-main__meta">' + o.time + '</div></td>' +
-        '<td class="is-num">' + o.qty + '</td>' +
-        '<td class="is-num">' + money(o.amount) + '</td>' +
-        '<td>' + orderBadge(o.status) + '</td>' +
-        '<td><div class="row-actions"><button class="link-btn" type="button" data-order-open="' + o.no + '">详情</button></div></td>' +
-      '</tr>';
-    }).join('') : emptyRow(8, '没有活动订单', '调整筛选条件或到小程序下一单。');
+  function openUserAssign(id) {
+    var u = userById(id);
+    if (!u) return;
+    state.assignUser = id;
+    $('#ua-title').textContent = '分配 · ' + u.name;
+    $('#ua-sub').textContent = u.phone + ' · ' + u.role + ' · 勾选后保存立即生效';
+    $('#ua-note').textContent = '当前负责 ' + entitiesOfUser(id).acts.length + ' 个活动 · ' + entitiesOfUser(id).parks.length + ' 个营地';
 
-    var verifiers = ['王强', '李静', '何丽'];
-    $('#act-verify-rows').innerHTML = verified.length ? verified.map(function (o, idx) {
-      return '<tr>' +
-        '<td class="u-mono" style="font-size:var(--fs-micro)">' + o.verified + '</td>' +
-        '<td class="u-mono" style="font-size:var(--fs-micro)">' + o.no + '</td>' +
-        '<td>' + actById(o.actId).title + '<div class="cell-main__meta">' + parkById(o.parkId).name + '</div></td>' +
-        '<td>' + o.tierText + '</td>' +
-        '<td class="is-num">' + o.qty + '</td>' +
-        '<td>' + verifiers[idx % verifiers.length] + '</td>' +
-      '</tr>';
-    }).join('') : emptyRow(6, '暂无活动核销记录', '待活动开始后，现场扫码即可出现在这里。');
+    $('#ua-acts').innerHTML = ACTIVITIES.map(function (a) {
+      var on = (a.admins || []).indexOf(id) > -1;
+      return '<label class="assign-item' + (on ? ' is-on' : '') + '">' +
+        '<input type="checkbox" data-ua-act="' + a.id + '"' + (on ? ' checked' : '') + '/>' +
+        '<span><b>' + esc(a.title) + '</b><small>' + esc(a.cat) + ' · ' + actRange(a) + '</small></span>' +
+      '</label>';
+    }).join('');
 
-    var shown = state.actPane === 'tickets' ? tickets.length : (state.actPane === 'orders' ? orders.length : verified.length);
-    $('#act-count').textContent = shown;
-    $('#act-total').textContent = shown;
+    $('#ua-parks').innerHTML = PARKS.map(function (p) {
+      var on = (p.admins || []).indexOf(id) > -1;
+      return '<label class="assign-item' + (on ? ' is-on' : '') + '">' +
+        '<input type="checkbox" data-ua-park="' + p.id + '"' + (on ? ' checked' : '') + '/>' +
+        '<span><b>' + esc(p.name) + '</b><small>' + p.code + ' · ' + (p.status === 'online' ? '营业中' : '已下架') + '</small></span>' +
+      '</label>';
+    }).join('');
+
+    openLayer('drawer-user-assign');
+  }
+
+  function saveUserAssign() {
+    var id = state.assignUser;
+    if (!id) return;
+
+    $$('#ua-acts [data-ua-act]').forEach(function (box) {
+      var a = ACTIVITIES.filter(function (x) { return x.id === box.getAttribute('data-ua-act'); })[0];
+      if (!a) return;
+      a.admins = a.admins || [];
+      var at = a.admins.indexOf(id);
+      if (box.checked && at < 0) a.admins.push(id);
+      if (!box.checked && at > -1) a.admins.splice(at, 1);
+    });
+    $$('#ua-parks [data-ua-park]').forEach(function (box) {
+      var pid = box.getAttribute('data-ua-park');
+      var p = PARKS.filter(function (x) { return x.id === pid; })[0];
+      if (!p) return;
+      p.admins = p.admins || [];
+      var at = p.admins.indexOf(id);
+      if (box.checked && at < 0) p.admins.push(id);
+      if (!box.checked && at > -1) p.admins.splice(at, 1);
+    });
+
+    closeLayers();
+    renderUsers();
+    renderParks();
+    renderActs();
+    var u = userById(id);
+    var own = entitiesOfUser(id);
+    toast('已更新「' + (u ? u.name : id) + '」的分配：' + own.acts.length + ' 个活动 · ' + own.parks.length + ' 个营地');
   }
 
   function toggleTier(actId, tierName) {
@@ -1954,13 +2740,8 @@
     return ACTIVITIES.filter(function (a) { return a.id === id; })[0] || null;
   }
 
-  function actCardsHtml(kw, parkId) {
-    var list = ACTIVITIES.filter(function (a) {
-      if (parkId !== 'all' && a.parkId !== parkId) return false;
-      if (!kw) return true;
-      var hay = (a.title + ' ' + (a.desc || '') + ' ' + (a.tags || []).join(' ')).toLowerCase();
-      return hay.indexOf(kw) > -1;
-    });
+  function actCardsHtml(kw, cat) {
+    var list = filterActs(kw, cat);
 
     list.sort(function (x, y) {
       if (!!y.flagship !== !!x.flagship) return y.flagship ? 1 : -1;
@@ -1977,13 +2758,15 @@
         return n + (t.state === '在售' ? Math.max(0, t.stock - t.sold) : 0);
       }, 0);
       var openDays = actOpenDates(a).length;
-      return '<article class="act-card2" data-act-card="' + a.id + '">' +
+      var orders = actOrdersOf(a.id).length;
+      var soldAll = a.tiers.reduce(function (n, t) { return n + (Number(t.sold) || 0); }, 0);
+      return '<article class="act-card2" data-act-open="' + a.id + '">' +
         '<div class="act-card2__cover">' +
           '<img src="../assets/img/' + a.cover + '" alt="' + esc(a.title) + ' 封面"/>' +
           (a.flagship ? '<span class="act-card2__flag">重点展示</span>' : '') +
           '<span class="act-card2__cat">' + esc(a.cat) + '</span>' +
           '<span class="act-card2__state">' +
-            badge(a.state, a.state === '进行中' ? 'badge--leaf' : (a.state === '未开始' ? 'badge--wheat' : 'badge--neutral')) +
+            badge(actStatus(a), actStatusCls(actStatus(a))) +
           '</span>' +
         '</div>' +
         '<div class="act-card2__body">' +
@@ -1996,18 +2779,14 @@
             (a.tags || []).map(function (t) { return '<span class="chip chip--xs">' + esc(t) + '</span>'; }).join('') +
           '</div>' +
           '<dl class="act-card2__meta">' +
-            '<div><dt>公园</dt><dd>' + esc(parkById(a.parkId).name) + '</dd></div>' +
             '<div><dt>日期</dt><dd>' + actRange(a) + ' · ' + actTime(a) + '</dd></div>' +
             '<div><dt>票种</dt><dd>' + a.tiers.length + ' 个 · 余 ' + left + ' 张 · ' + actTierRange(a) + '</dd></div>' +
             '<div><dt>上架</dt><dd>' + openDays + ' 个开放日期 · 配图 ' + (a.gallery || []).length + ' 张</dd></div>' +
+            '<div><dt>订单</dt><dd>' + orders + ' 单 · 已售 ' + soldAll + ' 张</dd></div>' +
           '</dl>' +
           '<div class="act-card2__foot">' +
             '<span class="act-card2__score">内容完整度 ' + c.done + '/' + c.total + '</span>' +
-            '<div class="row-actions">' +
-              '<button class="link-btn" type="button" data-act-edit="' + a.id + '" data-act-tab="content">内容</button>' +
-              '<button class="link-btn" type="button" data-act-edit="' + a.id + '" data-act-tab="tiers">票种</button>' +
-              '<button class="link-btn" type="button" data-act-edit="' + a.id + '" data-act-tab="dates">日期</button>' +
-            '</div>' +
+            '<button class="btn btn--primary btn--sm" type="button" data-act-open="' + a.id + '">进入管理</button>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -2081,14 +2860,30 @@
     $('#pe-intro-count').textContent = ($('#pe-intro').value || '').length;
   }
 
-  function openParkEditor(id) {
-    var p = FIND_PARK(id);
-    if (!p) return;
-    peEdit = { id: p.id, cover: p.cover, gallery: (p.gallery || []).slice(), tags: (p.tags || []).slice() };
+  /* 营地内容与配图：内嵌在详情页，独立保存 */
+  var peEdit = null;
 
-    $('#pe-title').textContent = '编辑公园图文 · ' + p.name;
-    $('#pe-sub').textContent = p.code + ' · 最后更新 ' + (p.updated || '—');
-    $('#pe-updated').textContent = '最后更新：' + (p.updated || '—');
+  function loadPeEdit(p) {
+    peEdit = {
+      id: p.id, cover: p.cover, gallery: (p.gallery || []).slice(), tags: (p.tags || []).slice(),
+      rules: entityRules(p),
+      declare: clone(p.declare || {
+        disclaimer: { on: true, text: DEFAULT_DECLARE.disclaimer },
+        health: { on: true, text: DEFAULT_DECLARE.health }
+      }),
+      admins: (p.admins || []).slice(),
+      verifiers: normVerifiers(p.verifiers)
+    };
+  }
+
+  function renderParkContent() {
+    var p = FIND_PARK(state.parkId);
+    if (!p) return;
+    if (!peEdit || peEdit.id !== p.id) loadPeEdit(p);
+    /* 每次进入都用最新数据，避免与其它分区保存的内容冲突 */
+    peEdit.cover = p.cover;
+    peEdit.gallery = (p.gallery || []).slice();
+    peEdit.tags = (p.tags || []).slice();
 
     $('#pe-name').value = p.name;
     $('#pe-code').value = p.code;
@@ -2097,50 +2892,77 @@
     $('#pe-open').value = h.open;
     $('#pe-close').value = h.close;
     $('#pe-phone').value = p.phone || '';
-    $('#pe-status').value = p.status;
+    if ($('#pe-status-pill')) {
+      var peOnline = p.status === 'online';
+      $('#pe-status-pill').className = 'badge ' + (peOnline ? 'badge--leaf' : 'badge--neutral');
+      $('#pe-status-pill').textContent = peOnline ? '营业中' : '已下架';
+    }
     $('#pe-mode').value = p.mode.indexOf('分时') > -1 ? '分时场' : '整日场';
     $('#pe-desc').value = p.desc || '';
     $('#pe-intro').value = p.intro || '';
     $('#pe-notice').value = p.notice || '';
+    $('#pe-updated').textContent = '最后更新：' + (p.updated || '—');
 
     renderPePickers();
     renderPeTags();
     syncPePreview();
-    openLayer('drawer-park-edit');
+  }
+
+  function renderParkTeam() {
+    var p = FIND_PARK(state.parkId);
+    if (!p) return;
+    if (!peEdit || peEdit.id !== p.id) loadPeEdit(p);
+    peEdit.rules = entityRules(p);
+    peEdit.declare = clone(p.declare || peEdit.declare);
+    peEdit.admins = (p.admins || []).slice();
+    peEdit.verifiers = normVerifiers(p.verifiers);
+
+    $('#pe-pay').value = peEdit.rules.payMinutes;
+    $('#pe-cancel').value = peEdit.rules.cancelHours;
+    $('#pe-required').checked = peEdit.rules.required;
+    $$('#pe-sign-mode [data-pesign]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-pesign') === peEdit.rules.signMode);
+    });
+
+    $('#pe-disclaimer-on').checked = !!peEdit.declare.disclaimer.on;
+    $('#pe-disclaimer-text').value = peEdit.declare.disclaimer.text || '';
+    $('#pe-disclaimer-text').disabled = !peEdit.declare.disclaimer.on;
+    $('#pe-health-on').checked = !!peEdit.declare.health.on;
+    $('#pe-health-text').value = peEdit.declare.health.text || '';
+    $('#pe-health-text').disabled = !peEdit.declare.health.on;
+    docCount('#pe-disclaimer-text', '#pe-disclaimer-count');
+    docCount('#pe-health-text', '#pe-health-count');
+
+    $('#pe-admin-chips').innerHTML = adminChips(peEdit.admins);
+    $('#pe-verifier-chips').innerHTML = verifierChips(peEdit.verifiers, 'data-pe-ver-rm');
+    $('#pe-admin-count').textContent = peEdit.admins.length + ' 人';
+    $('#pe-verifier-count').textContent = peEdit.verifiers.length + ' 人';
+    if ($('#pe-team-count')) $('#pe-team-count').textContent = (peEdit.admins.length + peEdit.verifiers.length) + ' 人';
+    if ($('#pe-verifier-hint')) $('#pe-verifier-hint').textContent = '已存在的用户会自动显示姓名，无需重复填写。';
+    if ($('#pe-verifier-name')) $('#pe-verifier-name').readOnly = false;
   }
 
   function FIND_PARK(id) {
     return PARKS.filter(function (p) { return p.id === id; })[0] || null;
   }
 
-  function savePark() {
-    var p = FIND_PARK(peEdit.id);
-    if (!p) return;
+  /* 内容与配图：只保存这一块 */
+  function saveParkContent() {
+    var p = FIND_PARK(state.parkId);
+    if (!p || !peEdit) return;
 
     var name = ($('#pe-name').value || '').trim();
     var desc = ($('#pe-desc').value || '').trim();
 
-    if (!name) {
-      toast('请填写公园名称', 'error');
-      $('#pe-name').focus();
-      return;
-    }
-    if (!desc) {
-      toast('请填写一句话简介，小程序列表需要展示', 'error');
-      $('#pe-desc').focus();
-      return;
-    }
-    if (!peEdit.gallery.length) {
-      toast('请至少选择 1 张相册配图', 'error');
-      return;
-    }
+    if (!name) { toast('请填写公园名称', 'error'); $('#pe-name').focus(); return; }
+    if (!desc) { toast('请填写一句话简介，小程序列表需要展示', 'error'); $('#pe-desc').focus(); return; }
+    if (!peEdit.gallery.length) { toast('请至少选择 1 张相册配图', 'error'); return; }
 
     p.name = name;
     p.code = ($('#pe-code').value || '').trim() || p.code;
     p.addr = ($('#pe-addr').value || '').trim();
     p.hours = ($('#pe-open').value || '08:00') + ' – ' + ($('#pe-close').value || '20:00');
     p.phone = ($('#pe-phone').value || '').trim();
-    p.status = $('#pe-status').value;
     p.mode = $('#pe-mode').value;
     p.cover = peEdit.cover;
     p.gallery = peEdit.gallery.slice();
@@ -2152,13 +2974,115 @@
 
     state.logs.unshift({
       at: p.updated, who: '陈静', role: '超级管理员', act: '内容维护',
-      what: '更新 <b>' + p.name + '</b> 图文内容（封面 / 简介 / 相册）', ip: '10.12.8.31'
+      what: '更新 <b>' + p.name + '</b> 图文内容', ip: '10.12.8.31'
     });
 
-    closeLayers();
     renderParks();
     renderLogs();
-    toast('「' + p.name + '」图文内容已保存并发布到小程序');
+    renderParkWorkspace();
+    toast('「' + p.name + '」内容与配图已保存并同步到小程序');
+  }
+
+  /* 预约规则与声明：只保存这一块（核销员即时生效） */
+  function saveParkTeam() {
+    var p = FIND_PARK(state.parkId);
+    if (!p || !peEdit) return;
+
+    var rules = {
+      payMinutes: Math.min(30, Math.max(5, Number($('#pe-pay').value) || RULES_DEFAULT.payMinutes)),
+      cancelHours: Math.min(72, Math.max(0, Number($('#pe-cancel').value) || 0)),
+      signMode: (peEdit.rules && peEdit.rules.signMode === 'check') ? 'check' : 'hand',
+      required: $('#pe-required').checked
+    };
+    var disclaimer = {
+      on: $('#pe-disclaimer-on').checked,
+      text: ($('#pe-disclaimer-text').value || '').trim()
+    };
+    var health = {
+      on: $('#pe-health-on').checked,
+      text: ($('#pe-health-text').value || '').trim()
+    };
+
+    if (disclaimer.on && !disclaimer.text) { toast('免责声明已启用，但内容为空', 'error'); $('#pe-disclaimer-text').focus(); return; }
+    if (health.on && !health.text) { toast('身体状况声明已启用，但内容为空', 'error'); $('#pe-health-text').focus(); return; }
+
+    p.rules = rules;
+    p.declare = { disclaimer: disclaimer, health: health };
+    p.verifiers = normVerifiers(peEdit.verifiers);
+    p.admins = (peEdit.admins || []).slice();
+    p.updated = stamp();
+
+    var stored = publishBookingConfig();
+
+    state.logs.unshift({
+      at: p.updated, who: '陈静', role: '超级管理员', act: '内容维护',
+      what: '更新 <b>' + p.name + '</b> 预约规则与声明', ip: '10.12.8.31'
+    });
+
+    renderParks();
+    renderLogs();
+    renderParkWorkspace();
+    toast('「' + p.name + '」预约规则与声明已保存' + (stored ? '' : '（本地存储不可用）'));
+  }
+
+  /* ---------------------------------------------------------------
+     二次确认：下架会影响小程序前台可见性与新预约
+     --------------------------------------------------------------- */
+  var pendingConfirm = null;
+
+  function askTakeDown(opts) {
+    pendingConfirm = opts.onConfirm;
+    $('#mc-title').textContent = opts.title || '确认下架';
+    $('#mc-sub').textContent = opts.sub || '该操作会立即影响小程序前台的可见状态';
+    $('#mc-name').textContent = opts.name;
+    $('#mc-desc').textContent = opts.desc;
+    $('#mc-list').innerHTML = (opts.bullets || []).map(function (b) {
+      return '<li>' + b + '</li>';
+    }).join('');
+    $('#mc-confirm').textContent = opts.confirmText || '确认下架';
+    openLayer('modal-confirm');
+  }
+
+  /* 营地上下架：下架前二次确认，上架直接执行 */
+  function toggleParkStatus(id) {
+    var p = FIND_PARK(id || state.parkId);
+    if (!p) return;
+
+    if (p.status === 'online') {
+      askTakeDown({
+        name: p.name + '（' + p.code + '）',
+        desc: '下架后小程序将立即不再展示该营地，用户无法新建预约。',
+        bullets: [
+          '已售出的订单仍可正常核销与退款，不受影响',
+          '营地详情页、图文内容与地图配置全部保留，可随时重新上架',
+          '需要重新上架时，在营地详情页页头点「上架营地」即可'
+        ],
+        onConfirm: function () {
+          p.status = 'offline';
+          p.updated = stamp();
+          state.logs.unshift({
+            at: p.updated, who: '陈静', role: '超级管理员', act: '内容维护',
+            what: '下架营地 <b>' + p.name + '</b>', ip: '10.12.8.31'
+          });
+          renderParks();
+          renderLogs();
+          if (state.view === 'park') renderParkWorkspace();
+          toast('「' + p.name + '」已下架，已售订单不受影响');
+        }
+      });
+      return;
+    }
+
+    p.status = 'online';
+    p.updated = stamp();
+    state.logs.unshift({
+      at: p.updated, who: '陈静', role: '超级管理员', act: '内容维护',
+      what: '上架营地 <b>' + p.name + '</b>', ip: '10.12.8.31'
+    });
+    renderParks();
+    renderLogs();
+    if (state.view === 'park') renderParkWorkspace();
+    toast('「' + p.name + '」已上架，小程序可正常预约');
   }
 
   /* ------------------------------------------------------------------
@@ -2169,44 +3093,92 @@
 
   function blankAct() {
     return {
-      id: '', title: '', parkId: 'p1', cat: '亲子', state: '未开始', limit: 4, sessionStock: 20,
+      id: '', title: '', cat: '亲子', place: '', limit: 4, sessionStock: 20,
       cover: ACT_IMAGES[0], gallery: [], tags: [], desc: '', intro: '', views: 0,
+      admins: [], verifiers: [],
+      declare: {
+        disclaimer: { on: true, text: DEFAULT_DECLARE.disclaimer },
+        health: { on: true, text: DEFAULT_DECLARE.health }
+      },
       dates: [{ date: '2026-03-28', time: '09:00–11:30', state: '开放' }],
       tiers: [{ name: '单人票', price: 68, stock: 20, sold: 0, state: '在售' }]
     };
   }
 
-  function openActEditor(id, tab) {
+  /* 每个活动一个独立页面：进入 / 切换都在同一页面内完成 */
+  function openActWorkspace(id, tab) {
     var src = id ? findAct(id) : null;
     var draft = src ? JSON.parse(JSON.stringify(src)) : blankAct();
     aeEdit = { mode: src ? 'edit' : 'create', id: src ? src.id : '', draft: draft };
+    go('act');
+    switchAeTab(tab || 'content');
+  }
 
-    $('#ae-title').textContent = src ? '编辑活动 · ' + src.title : '新建活动';
+  function renderActWorkspace() {
+    if (!aeEdit) {
+      var first = ACTIVITIES[0];
+      if (!first) return;
+      aeEdit = { mode: 'edit', id: first.id, draft: JSON.parse(JSON.stringify(first)) };
+    }
+
+    var draft = aeEdit.draft;
+    var src = aeEdit.id ? findAct(aeEdit.id) : null;
+
+    $('#ae-title').textContent = src ? src.title : (draft.title || '新建活动');
     $('#ae-sub').textContent = src
-      ? src.id.toUpperCase() + ' · ' + parkById(src.parkId).name + ' · 查看 ' + src.views + ' 次'
-      : '填写内容后，至少配置 1 个票种与 1 个日期才能保存';
+      ? src.id.toUpperCase() + ' · ' + src.cat + ' · ' + actStatus(src)
+      : '新建活动：填写内容后，至少配置 1 个票种与 1 个日期才能保存';
+    $('#ae-cover-thumb').src = '../assets/img/' + draft.cover;
+
+    var switchOpts = ACTIVITIES.map(function (a) {
+      return '<option value="' + a.id + '"' + (src && a.id === src.id ? ' selected' : '') + '>' +
+        esc(a.title) + '</option>';
+    }).join('');
+    if (aeEdit.mode === 'create') switchOpts = '<option value="">新建活动（未保存）</option>' + switchOpts;
+    $('#ae-switch').innerHTML = switchOpts;
 
     $('#ae-name').value = draft.title;
+    if ($('#ae-place')) $('#ae-place').value = draft.place || '';
     $('#ae-cat').value = draft.cat;
-    $('#ae-park').value = draft.parkId;
-    $('#ae-state').value = draft.state;
-    $('#ae-limit').value = draft.limit;
-    $('#ae-stock').value = draft.sessionStock;
+    var st = actStatus(src || draft);
+    if ($('#ae-state-pill')) {
+      $('#ae-state-pill').className = 'badge ' + actStatusCls(st);
+      $('#ae-state-pill').textContent = st;
+    }
+    if ($('#ae-limit')) $('#ae-limit').value = draft.limit;
+    if ($('#ae-stock')) $('#ae-stock').value = draft.sessionStock;
     $('#ae-desc').value = draft.desc;
     $('#ae-intro').value = draft.intro;
-
-    $('#ae-save').textContent = src ? '保存活动' : '创建活动';
+    var stateBtn = $('#ae-toggle-status');
+    if (stateBtn) {
+      var off = !!(src && src.offline);
+      stateBtn.className = 'btn btn--sm ' + (off ? 'btn--primary' : 'btn--danger-solid');
+      stateBtn.innerHTML = (off ? icon('i-check', 'icon--sm') : icon('i-warning', 'icon--sm')) +
+        (off ? '上架活动' : '下架活动');
+    }
+    if ($('#ae-content-state')) {
+      $('#ae-content-state').textContent = aeEdit.mode === 'create'
+        ? '新建活动：保存后即可继续配置票种与日期'
+        : '最后更新：' + (src && src.updated ? src.updated : '—');
+    }
 
     renderAePickers();
     renderAeTags();
     renderAeTiers();
     renderAeDates();
-    switchAeTab(tab || 'content');
+    renderAeTeam();
+    renderAeOrders();
+    renderEntityRefunds('act');
+    renderEntityReport('act');
     syncAePreview();
-    openLayer('drawer-act-edit');
+    switchAeTab(state.aeTab || 'content');
   }
 
   function switchAeTab(tab) {
+    if (aeEdit) {
+      if (state.aeTab === 'tiers') readAeTiers();
+      if (state.aeTab === 'dates') readAeDates();
+    }
     state.aeTab = tab;
     $$('#ae-tabs .tabstrip__item').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-aetab') === tab);
@@ -2214,6 +3186,70 @@
     $$('.ae-pane').forEach(function (pane) {
       pane.classList.toggle('is-active', pane.id === 'ae-pane-' + tab);
     });
+
+    if (tab === 'refunds') renderEntityRefunds('act');
+    if (tab === 'report') renderEntityReport('act');
+    alignTabStrip('#ae-tabs');
+
+    /* 订单、核销、退款与报表是宽内容，隐藏右侧预览铺满 */
+    var wide = tab === 'orders' || tab === 'verify' || tab === 'refunds' || tab === 'report';
+    if ($('#ae-layout')) $('#ae-layout').classList.toggle('is-wide', wide);
+    if ($('#ae-preview')) $('#ae-preview').hidden = wide;
+  }
+
+  /* 活动页内的订单、核销与顶部指标 */
+  function renderAeOrders() {
+    var id = aeEdit && aeEdit.draft ? aeEdit.draft.id : '';
+    var draft = aeEdit && aeEdit.draft ? aeEdit.draft : { tiers: [] };
+    var orders = actOrdersOf(id);
+    var verified = orders.filter(function (o) { return !!o.verified; });
+
+    if ($('#ae-order-count')) $('#ae-order-count').textContent = orders.length;
+    if ($('#ae-verify-count')) $('#ae-verify-count').textContent = verified.length;
+    if ($('#ae-count-verifiers')) $('#ae-count-verifiers').textContent = normVerifiers(draft.verifiers).length;
+    if ($('#ae-count-refunds')) {
+      $('#ae-count-refunds').textContent = state.refunds.filter(function (r) {
+        return r.type === 'activity' && r.actId === id && r.state === 'pending';
+      }).length;
+    }
+
+    $('#ae-order-rows').innerHTML = orders.length ? orders.map(function (o) {
+      return '<tr data-act-order="' + o.no + '" style="cursor:pointer">' +
+        '<td class="u-mono" style="font-size:var(--fs-micro)">' + o.no + '</td>' +
+        '<td>' + o.guest + '<div class="cell-main__meta">' + o.phone + '</div></td>' +
+        '<td>' + o.tierText + '</td>' +
+        '<td><span class="u-mono">' + o.date + '</span><div class="cell-main__meta">' + o.time + '</div></td>' +
+        '<td class="is-num">' + o.qty + '</td>' +
+        '<td class="is-num">' + money(o.amount) + '</td>' +
+        '<td>' + orderBadge(o.status) + '</td>' +
+        '<td><div class="row-actions"><button class="link-btn" type="button" data-order-open="' + o.no + '">详情</button></div></td>' +
+      '</tr>';
+    }).join('') : emptyRow(8, '该活动还没有预约订单', '小程序下单后会实时出现在这里。');
+
+    var verifiers = ['王强', '李静', '何丽'];
+    $('#ae-verify-rows').innerHTML = verified.length ? verified.map(function (o, idx) {
+      return '<tr>' +
+        '<td class="u-mono" style="font-size:var(--fs-micro)">' + o.verified + '</td>' +
+        '<td class="u-mono" style="font-size:var(--fs-micro)">' + o.no + '</td>' +
+        '<td>' + o.tierText + '</td>' +
+        '<td class="is-num">' + o.qty + '</td>' +
+        '<td>' + verifiers[idx % verifiers.length] + '</td>' +
+      '</tr>';
+    }).join('') : emptyRow(5, '暂无核销记录', '活动开始后，现场扫码即可出现在这里。');
+
+    var sold = draft.tiers.reduce(function (n, t) { return n + (Number(t.sold) || 0); }, 0);
+    var left = draft.tiers.reduce(function (n, t) {
+      return n + (t.state === '在售' ? Math.max(0, (Number(t.stock) || 0) - (Number(t.sold) || 0)) : 0);
+    }, 0);
+    var pending = orders.filter(function (o) { return o.status === 'unused'; })
+      .reduce(function (n, o) { return n + o.qty; }, 0);
+    var revenue = orders.filter(function (o) { return o.status === 'unused' || o.status === 'used'; })
+      .reduce(function (n, o) { return n + o.amount; }, 0);
+
+    if ($('#ae-kpi-sold')) $('#ae-kpi-sold').textContent = sold + ' 张';
+    if ($('#ae-kpi-left')) $('#ae-kpi-left').textContent = left + ' 张';
+    if ($('#ae-kpi-pending')) $('#ae-kpi-pending').textContent = pending + ' 张';
+    if ($('#ae-kpi-revenue')) $('#ae-kpi-revenue').textContent = money(revenue);
   }
 
   function renderAePickers() {
@@ -2237,6 +3273,8 @@
   }
 
   function readAeTiers() {
+    if ($('#ae-limit')) aeEdit.draft.limit = Math.min(20, Math.max(1, parseInt($('#ae-limit').value, 10) || 1));
+    if ($('#ae-stock')) aeEdit.draft.sessionStock = Math.max(1, parseInt($('#ae-stock').value, 10) || 1);
     var rows = $$('#ae-tier-rows tr[data-ae-tier-row]');
     if (!rows.length) return;
     aeEdit.draft.tiers = rows.map(function (tr) {
@@ -2313,7 +3351,7 @@
 
     $('#ae-prev-name').textContent = name || '未命名活动';
     $('#ae-prev-img').src = '../assets/img/' + d.cover;
-    $('#ae-prev-meta').textContent = $('#ae-cat').value + ' · ' + parkById($('#ae-park').value).name + ' · ' + actTierRange({ tiers: d.tiers });
+    $('#ae-prev-meta').textContent = $('#ae-cat').value + ' · ' + actTierRange({ tiers: d.tiers });
     $('#ae-prev-desc').textContent = desc || '一句话描述会显示在活动列表卡片上';
     $('#ae-prev-tags').innerHTML = d.tags.map(function (t) {
       return '<span class="chip chip--xs">' + esc(t) + '</span>';
@@ -2330,155 +3368,245 @@
     $('#ae-intro-count').textContent = ($('#ae-intro').value || '').length;
     $('#ae-tier-sum').textContent = d.tiers.length + ' 个票种 · 库存 ' + stock + ' 张 · 已售 ' + sold + ' 张';
     $('#ae-date-sum').textContent = d.dates.length + ' 个日期 · 开放 ' + open.length + ' 个';
-    $('#ae-foot-note').textContent = aeEdit.mode === 'create'
-      ? '新建活动 · ' + d.tiers.length + ' 个票种 · ' + d.dates.length + ' 个日期'
-      : d.id.toUpperCase() + ' · ' + d.tiers.length + ' 个票种 · ' + d.dates.length + ' 个日期';
-  }
-
-  function saveAct() {
-    readAeTiers();
-    readAeDates();
-
-    var d = aeEdit.draft;
-    d.title = ($('#ae-name').value || '').trim();
-    d.desc = ($('#ae-desc').value || '').trim();
-    d.intro = ($('#ae-intro').value || '').trim();
-    d.cat = $('#ae-cat').value;
-    d.parkId = $('#ae-park').value;
-    d.state = $('#ae-state').value;
-    d.limit = Math.max(1, parseInt($('#ae-limit').value, 10) || 1);
-    d.sessionStock = Math.max(1, parseInt($('#ae-stock').value, 10) || 1);
-
-    if (!d.title) {
-      switchAeTab('content');
-      toast('请填写活动名称', 'error');
-      $('#ae-name').focus();
-      return;
+    if ($('#ae-tier-saved')) {
+      $('#ae-tier-saved').textContent = '改动需点击保存后才会同步到小程序';
     }
-    if (!d.desc) {
-      switchAeTab('content');
-      toast('请填写一句话描述', 'error');
-      $('#ae-desc').focus();
-      return;
+    if ($('#ae-date-saved')) {
+      $('#ae-date-saved').textContent = '改动需点击保存后才会同步到小程序';
     }
-    if (!d.tiers.length) {
-      switchAeTab('tiers');
-      toast('请至少新增 1 个票种', 'error');
-      return;
-    }
-
-    var names = {};
-    for (var i = 0; i < d.tiers.length; i++) {
-      var t = d.tiers[i];
-      if (!t.name) {
-        switchAeTab('tiers');
-        toast('第 ' + (i + 1) + ' 个票种缺少名称', 'error');
-        return;
-      }
-      if (names[t.name]) {
-        switchAeTab('tiers');
-        toast('票种名称「' + t.name + '」重复', 'error');
-        return;
-      }
-      names[t.name] = 1;
-      if (t.stock < 1) {
-        switchAeTab('tiers');
-        toast('「' + t.name + '」库存需 ≥ 1', 'error');
-        return;
-      }
-      if (t.stock < t.sold) {
-        switchAeTab('tiers');
-        toast('「' + t.name + '」库存不得小于已售 ' + t.sold + ' 张', 'error');
-        return;
-      }
-    }
-
-    if (!d.dates.length) {
-      switchAeTab('dates');
-      toast('请至少新增 1 个日期', 'error');
-      return;
-    }
-    var days = {};
-    for (var j = 0; j < d.dates.length; j++) {
-      var x = d.dates[j];
-      if (!x.date) {
-        switchAeTab('dates');
-        toast('第 ' + (j + 1) + ' 个日期未填写', 'error');
-        return;
-      }
-      if (days[x.date]) {
-        switchAeTab('dates');
-        toast('日期 ' + x.date + ' 重复', 'error');
-        return;
-      }
-      days[x.date] = 1;
-    }
-
-    d.range = actRange(d);
-    d.time = actTime(d);
-
-    var msg;
-    if (aeEdit.mode === 'create') {
-      var nextNum = 1;
-      ACTIVITIES.forEach(function (a) {
-        var n = parseInt(String(a.id).replace(/[^0-9]/g, ''), 10) || 0;
-        if (n >= nextNum) nextNum = n + 1;
-      });
-      d.id = 'a' + nextNum;
-      d.views = 0;
-      ACTIVITIES.push(d);
-      msg = '活动「' + d.title + '」已创建，配置地图与审核后即可在小程序上架';
-    } else {
-      var target = findAct(d.id);
-      if (target) {
-        Object.keys(d).forEach(function (k) { target[k] = d[k]; });
-      }
-      msg = '活动「' + d.title + '」已保存';
-    }
-
-    state.logs.unshift({
-      at: stamp(), who: '陈静', role: '超级管理员', act: '活动维护',
-      what: (aeEdit.mode === 'create' ? '新建活动 <b>' : '更新活动 <b>') + d.title + '</b> 内容 / 票种 / 日期', ip: '10.12.8.31'
-    });
-
-    closeLayers();
-    renderActs();
-    renderLogs();
-    toast(msg);
   }
 
   /* ------------------------------------------------------------------
-     12 核销员与权限
+     每个分区独立保存：内容 / 票种 / 日期 / 规则与声明
      ------------------------------------------------------------------ */
 
-  function renderStaff() {
-    var kw = ($('#staff-search').value || '').trim();
-    var list = state.staff.filter(function (s) {
-      return !kw || s.name.indexOf(kw) > -1 || s.phone.indexOf(kw) > -1;
+  function aeContentValid() {
+    var d = aeEdit.draft;
+    var title = ($('#ae-name').value || '').trim();
+    var desc = ($('#ae-desc').value || '').trim();
+    if (!title) {
+      switchAeTab('content');
+      toast('请填写活动名称', 'error');
+      $('#ae-name').focus();
+      return false;
+    }
+    if (!desc) {
+      switchAeTab('content');
+      toast('请填写一句话描述', 'error');
+      $('#ae-desc').focus();
+      return false;
+    }
+    return true;
+  }
+
+  /* 新建活动时，任何分区保存都会先落库一次，得到 id */
+  function aeEnsureRecord() {
+    if (aeEdit.mode !== 'create') {
+      var cur = findAct(aeEdit.id);
+      if (!cur) return null;
+      return cur;
+    }
+    if (!aeContentValid()) return null;
+
+    var nextNum = 1;
+    ACTIVITIES.forEach(function (a) {
+      var n = parseInt(String(a.id).replace(/[^0-9]/g, ''), 10) || 0;
+      if (n >= nextNum) nextNum = n + 1;
+    });
+    var draft = aeEdit.draft;
+    draft.id = 'a' + nextNum;
+    draft.views = 0;
+    draft.title = ($('#ae-name').value || '').trim();
+    draft.desc = ($('#ae-desc').value || '').trim();
+    draft.intro = ($('#ae-intro').value || '').trim();
+    draft.cat = $('#ae-cat').value;
+    ACTIVITIES.push(draft);
+    aeEdit = { mode: 'edit', id: draft.id, draft: JSON.parse(JSON.stringify(draft)) };
+    renderActs();
+    return findAct(draft.id);
+  }
+
+  function aeCommit(fields, logText) {
+    var target = aeEnsureRecord();
+    if (!target) return null;
+    Object.keys(fields).forEach(function (k) { target[k] = fields[k]; });
+    target.updated = stamp();
+
+    state.logs.unshift({
+      at: target.updated, who: '陈静', role: '超级管理员', act: '活动维护',
+      what: logText.replace('%s', target.title), ip: '10.12.8.31'
     });
 
-    $('#staff-count').textContent = list.length;
+    aeEdit = { mode: 'edit', id: target.id, draft: JSON.parse(JSON.stringify(target)) };
+    renderActs();
+    renderLogs();
+    renderActWorkspace();
+    return target;
+  }
 
-    if (!list.length) {
-      $('#staff-rows').innerHTML = emptyRow(6, '没有匹配的账号', '试试搜索姓名或手机号。');
+  function saveActContent() {
+    if (!aeEdit) return;
+    if (!aeContentValid()) return;
+
+    var fields = {
+      title: ($('#ae-name').value || '').trim(),
+      desc: ($('#ae-desc').value || '').trim(),
+      intro: ($('#ae-intro').value || '').trim(),
+      cat: $('#ae-cat').value,
+      place: ($('#ae-place').value || '').trim(),
+      cover: aeEdit.draft.cover,
+      gallery: (aeEdit.draft.gallery || []).slice(),
+      tags: (aeEdit.draft.tags || []).slice()
+    };
+
+    var t = aeCommit(fields, '更新活动 <b>%s</b> 内容与配图');
+    if (!t) return;
+    switchAeTab('content');
+    toast('「' + t.title + '」内容与配图已保存');
+  }
+
+  function saveActTiers() {
+    if (!aeEdit) return;
+    readAeTiers();
+    var d = aeEdit.draft;
+
+    if (!d.tiers.length) { switchAeTab('tiers'); toast('请至少新增 1 个票种', 'error'); return; }
+
+    var names = {};
+    for (var i = 0; i < d.tiers.length; i++) {
+      var tier = d.tiers[i];
+      if (!tier.name) { switchAeTab('tiers'); toast('第 ' + (i + 1) + ' 个票种缺少名称', 'error'); return; }
+      if (names[tier.name]) { switchAeTab('tiers'); toast('票种名称「' + tier.name + '」重复', 'error'); return; }
+      names[tier.name] = 1;
+      if (tier.stock < 1) { switchAeTab('tiers'); toast('「' + tier.name + '」库存需 ≥ 1', 'error'); return; }
+      if (tier.stock < tier.sold) {
+        switchAeTab('tiers');
+        toast('「' + tier.name + '」库存不得小于已售 ' + tier.sold + ' 张', 'error');
+        return;
+      }
+    }
+
+    var limit = Math.min(20, Math.max(1, parseInt($('#ae-limit').value, 10) || 1));
+    var sessionStock = Math.max(1, parseInt($('#ae-stock').value, 10) || 1);
+    var tierTotal = d.tiers.reduce(function (n, x) { return n + (Number(x.stock) || 0); }, 0);
+
+    if (tierTotal > sessionStock) {
+      switchAeTab('tiers');
+      toast('各票种库存合计 ' + tierTotal + ' 张，已超过每场库存上限 ' + sessionStock + ' 张', 'error');
       return;
     }
 
-    $('#staff-rows').innerHTML = list.map(function (s) {
-      return '<tr>' +
-        '<td><div class="cell-main"><span class="avatar avatar--sm">' + s.name.slice(0, 1) + '</span>' +
-          '<span class="cell-main__name">' + s.name + '</span></div></td>' +
-        '<td class="u-mono">' + s.phone + '</td>' +
-        '<td>' + (s.parkId === '—' ? '<span class="u-faint">不绑定</span>' : parkById(s.parkId).name) + '</td>' +
-        '<td>' + badge(s.role, s.role === '核销员' ? 'badge--leaf' : 'badge--cyan') + '</td>' +
-        '<td>' + (s.state === '正常' ? badge('正常', 'badge--leaf') : badge('已停用', 'badge--neutral')) + '</td>' +
-        '<td><div class="row-actions">' +
-          '<button class="link-btn" type="button" data-toast="原型未展开账号编辑">编辑</button>' +
-          '<button class="link-btn link-btn--muted" type="button" data-staff-toggle="' + s.name + '">' +
-            (s.state === '正常' ? '停用' : '启用') + '</button>' +
-        '</div></td>' +
-      '</tr>';
-    }).join('');
+    var t = aeCommit({ tiers: d.tiers, limit: limit, sessionStock: sessionStock },
+      '更新活动 <b>%s</b> 票种、库存与销售规则');
+    if (!t) return;
+    switchAeTab('tiers');
+    toast('「' + t.title + '」票种与销售规则已保存（' + d.tiers.length + ' 个票种，每单限购 ' + limit + ' 张）');
+  }
+
+  function saveActDates() {
+    if (!aeEdit) return;
+    readAeDates();
+    var d = aeEdit.draft;
+
+    if (!d.dates.length) { switchAeTab('dates'); toast('请至少新增 1 个日期', 'error'); return; }
+
+    var days = {};
+    for (var j = 0; j < d.dates.length; j++) {
+      var x = d.dates[j];
+      if (!x.date) { switchAeTab('dates'); toast('第 ' + (j + 1) + ' 个日期未填写', 'error'); return; }
+      if (days[x.date]) { switchAeTab('dates'); toast('日期 ' + x.date + ' 重复', 'error'); return; }
+      days[x.date] = 1;
+    }
+
+    var t = aeCommit({
+      dates: d.dates,
+      range: actRange(d),
+      time: actTime(d)
+    }, '更新活动 <b>%s</b> 日期与场次');
+    if (!t) return;
+    switchAeTab('dates');
+    toast('「' + t.title + '」日期与场次已保存（' + d.dates.length + ' 个日期）');
+  }
+
+  function saveActTeam() {
+    if (!aeEdit) return;
+    var d = aeEdit.draft;
+
+    var rules = {
+      payMinutes: Math.min(30, Math.max(5, Number($('#ae-pay').value) || RULES_DEFAULT.payMinutes)),
+      cancelHours: Math.min(72, Math.max(0, Number($('#ae-cancel').value) || 0)),
+      signMode: (d.rules && d.rules.signMode === 'check') ? 'check' : 'hand',
+      required: $('#ae-required').checked
+    };
+    var disclaimer = {
+      on: $('#ae-disclaimer-on').checked,
+      text: ($('#ae-disclaimer-text').value || '').trim()
+    };
+    var health = {
+      on: $('#ae-health-on').checked,
+      text: ($('#ae-health-text').value || '').trim()
+    };
+
+    if (disclaimer.on && !disclaimer.text) { switchAeTab('team'); toast('免责声明已启用，但内容为空', 'error'); $('#ae-disclaimer-text').focus(); return; }
+    if (health.on && !health.text) { switchAeTab('team'); toast('身体状况声明已启用，但内容为空', 'error'); $('#ae-health-text').focus(); return; }
+
+    var verifiers = normVerifiers(d.verifiers);
+    var t = aeCommit({
+      rules: rules,
+      declare: { disclaimer: disclaimer, health: health },
+      verifiers: verifiers,
+      admins: (d.admins || []).slice()
+    }, '更新活动 <b>%s</b> 预约规则与声明');
+    if (!t) return;
+
+    publishBookingConfig();
+    switchAeTab('team');
+    toast('「' + t.title + '」预约规则与声明已保存，' + verifiers.length + ' 位核销员同步');
+  }
+
+  /* 活动上下架：下架前二次确认，上架直接执行 */
+  function toggleActStatus() {
+    if (!aeEdit) return;
+    var target = aeEdit.id ? findAct(aeEdit.id) : null;
+    if (!target) { toast('请先保存活动后再上下架', 'warn'); return; }
+
+    if (!target.offline) {
+      askTakeDown({
+        name: target.title + '（' + target.id.toUpperCase() + '）',
+        desc: '下架后小程序将立即不再展示该活动，用户无法新建预约与购票。',
+        bullets: [
+          '已售出的门票仍可正常核销与退款，不受影响',
+          '活动内容、票种、日期与核销员配置全部保留，可随时重新上架',
+          '需要重新上架时，在活动详情页页头点「上架活动」即可'
+        ],
+        onConfirm: function () {
+          target.offline = true;
+          target.updated = stamp();
+          state.logs.unshift({
+            at: target.updated, who: '陈静', role: '超级管理员', act: '活动维护',
+            what: '下架活动 <b>' + target.title + '</b>', ip: '10.12.8.31'
+          });
+          aeEdit = { mode: 'edit', id: target.id, draft: JSON.parse(JSON.stringify(target)) };
+          renderActs();
+          renderLogs();
+          renderActWorkspace();
+          toast('「' + target.title + '」已下架，已售订单不受影响');
+        }
+      });
+      return;
+    }
+
+    target.offline = false;
+    target.updated = stamp();
+    state.logs.unshift({
+      at: target.updated, who: '陈静', role: '超级管理员', act: '活动维护',
+      what: '上架活动 <b>' + target.title + '</b>', ip: '10.12.8.31'
+    });
+    aeEdit = { mode: 'edit', id: target.id, draft: JSON.parse(JSON.stringify(target)) };
+    renderActs();
+    renderLogs();
+    renderActWorkspace();
+    toast('「' + target.title + '」已重新上架');
   }
 
   /* ------------------------------------------------------------------
@@ -2533,6 +3661,385 @@
   }
 
   /* ------------------------------------------------------------------
+     小程序配置：首页装修 / 预约声明
+     ------------------------------------------------------------------ */
+
+  var HOME_KEY = 'park.home.v1';
+  var BOOKING_KEY = 'park.booking.v1';
+
+  var HOME_DEFAULT = {
+    label: '斗留位 · 本季推荐',
+    title: '把周末，种进田野里。',
+    desc: '认领一亩真实稻田，插秧、管水、收割全程参与；也可先买体验票试试。',
+    cta: '预约我有一亩田',
+    bg: 'hero-field.svg',
+    scrim: 46,
+    palette: 'leaf',
+    modules: { entries: true, parks: true, acts: true }
+  };
+
+  var HOME_BGS = [
+    { file: 'hero-field.svg', name: '黄昏稻田' },
+    { file: 'hero-river.svg', name: '月下河湾' },
+    { file: 'hero-night.svg', name: '星空营地' }
+  ];
+
+  var PALETTES = [
+    { id: 'leaf', name: '稻田绿', hint: '默认 · 品牌主色', dots: ['--leaf-700', '--leaf-500', '--leaf-200'] },
+    { id: 'wheat', name: '麦穗金', hint: '丰收 · 活动季', dots: ['--wheat-700', '--wheat-500', '--wheat-300'] },
+    { id: 'cyan', name: '科技青', hint: '数据 · 数字化', dots: ['--cyan-700', '--cyan-500', '--cyan-300'] },
+    { id: 'forest', name: '墨林绿', hint: '夜间 · 静奢', dots: ['--forest-700', '--forest-500', '--leaf-300'] }
+  ];
+
+  /* 变量值指向既有令牌，切换配色不新增颜色 */
+  var PALETTE_VARS = {
+    leaf: { '--leaf-600': 'var(--leaf-600)', '--leaf-700': 'var(--leaf-700)', '--leaf-300': 'var(--leaf-300)', '--leaf-100': 'var(--leaf-100)', '--leaf-50': 'var(--leaf-50)' },
+    wheat: { '--leaf-600': 'var(--wheat-700)', '--leaf-700': 'var(--wheat-700)', '--leaf-300': 'var(--wheat-400)', '--leaf-100': 'var(--wheat-100)', '--leaf-50': 'var(--wheat-50)' },
+    cyan: { '--leaf-600': 'var(--cyan-700)', '--leaf-700': 'var(--cyan-700)', '--leaf-300': 'var(--cyan-300)', '--leaf-100': 'var(--cyan-100)', '--leaf-50': 'var(--cyan-50)' },
+    forest: { '--leaf-600': 'var(--forest-600)', '--leaf-700': 'var(--forest-700)', '--leaf-300': 'var(--leaf-300)', '--leaf-100': 'var(--mist-100)', '--leaf-50': 'var(--mist-50)' }
+  };
+
+  /* 每个活动 / 公园各自持有预约规则；这里是新建实体的初始值 */
+  var RULES_DEFAULT = {
+    payMinutes: 10,
+    cancelHours: 24,
+    signMode: 'hand',
+    required: true
+  };
+
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+
+  function readStore(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function writeStore(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function loadHomeCfg() {
+    var saved = readStore(HOME_KEY) || {};
+    var cfg = clone(HOME_DEFAULT);
+    ['label', 'title', 'desc', 'cta', 'bg', 'palette'].forEach(function (k) {
+      if (typeof saved[k] === 'string' && saved[k].trim()) cfg[k] = saved[k];
+    });
+    if (saved.scrim != null && !isNaN(Number(saved.scrim))) cfg.scrim = Number(saved.scrim);
+    if (saved.modules) {
+      Object.keys(cfg.modules).forEach(function (k) {
+        if (typeof saved.modules[k] === 'boolean') cfg.modules[k] = saved.modules[k];
+      });
+    }
+    return cfg;
+  }
+
+  var homeCfg = loadHomeCfg();
+
+  /* ------------------------------------------------------------------
+     按实体发布：每个活动 / 公园自己的预约规则、声明与核销员
+     ------------------------------------------------------------------ */
+  function entityRules(obj) {
+    var r = obj.rules || {};
+    return {
+      payMinutes: Number(r.payMinutes) || RULES_DEFAULT.payMinutes,
+      cancelHours: isNaN(Number(r.cancelHours)) ? RULES_DEFAULT.cancelHours : Number(r.cancelHours),
+      signMode: r.signMode === 'check' ? 'check' : 'hand',
+      required: typeof r.required === 'boolean' ? r.required : RULES_DEFAULT.required
+    };
+  }
+
+  function publishBookingConfig() {
+    var payload = { version: 2, entities: { parks: {}, acts: {} } };
+
+    function pack(obj) {
+      return {
+        rules: entityRules(obj),
+        disclaimer: obj.declare.disclaimer,
+        health: obj.declare.health,
+        verifiers: normVerifiers(obj.verifiers),
+        admins: (obj.admins || []).slice()
+      };
+    }
+
+    PARKS.forEach(function (p) { payload.entities.parks[p.id] = pack(p); });
+    ACTIVITIES.forEach(function (a) { payload.entities.acts[a.id] = pack(a); });
+    return writeStore(BOOKING_KEY, payload);
+  }
+
+  function applySavedEntities() {
+    var saved = readStore(BOOKING_KEY);
+    if (!saved || !saved.entities) return;
+
+    function apply(obj, d) {
+      if (!d) return;
+      if (d.rules) obj.rules = clone(d.rules);
+      if (d.disclaimer && d.health) {
+        obj.declare = { disclaimer: clone(d.disclaimer), health: clone(d.health) };
+      }
+      if (Array.isArray(d.verifiers)) obj.verifiers = normVerifiers(d.verifiers);
+      if (Array.isArray(d.admins)) obj.admins = d.admins.slice();
+    }
+
+    PARKS.forEach(function (p) { apply(p, saved.entities.parks && saved.entities.parks[p.id]); });
+    ACTIVITIES.forEach(function (a) { apply(a, saved.entities.acts && saved.entities.acts[a.id]); });
+  }
+
+  function adminChips(list) {
+    if (!list || !list.length) {
+      return '<span class="team-empty">尚未分配负责人 · 到「系统 → 用户管理」分配</span>';
+    }
+    return list.map(function (id) {
+      var u = userById(id);
+      return '<span class="team-chip">' + (u ? esc(u.name) : id) +
+        '<small>' + (u ? u.phone + ' · ' + u.role : '') + '</small></span>';
+    }).join('');
+  }
+
+  function verifierChips(list, attr) {
+    var vs = normVerifiers(list);
+    if (!vs.length) return '<span class="team-empty">未添加核销员</span>';
+    return vs.map(function (v) {
+      var owner = phoneOwner(v.phone);
+      var name = owner ? owner.name : v.name;
+      return '<span class="team-chip">' + (name ? esc(name) : '未命名核销员') +
+        '<small>' + v.phone + (name && owner ? '' : ' · 新增') + '</small>' +
+        '<button type="button" ' + attr + '="' + v.phone + '" aria-label="移除核销员 ' + v.phone + '">×</button>' +
+      '</span>';
+    }).join('');
+  }
+
+  function docCount(el, label) {
+    if ($(label)) $(label).textContent = ($(el).value || '').length + '/400';
+  }
+
+  function renderAeTeam() {
+    var d = aeEdit.draft;
+    d.rules = entityRules(d);
+    d.declare = d.declare || clone({
+      disclaimer: { on: true, text: DEFAULT_DECLARE.disclaimer },
+      health: { on: true, text: DEFAULT_DECLARE.health }
+    });
+    d.admins = d.admins || [];
+    d.verifiers = normVerifiers(d.verifiers);
+
+    $('#ae-pay').value = d.rules.payMinutes;
+    $('#ae-cancel').value = d.rules.cancelHours;
+    $('#ae-required').checked = d.rules.required;
+    $$('#ae-sign-mode [data-aesign]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-aesign') === d.rules.signMode);
+    });
+
+    $('#ae-disclaimer-on').checked = !!d.declare.disclaimer.on;
+    $('#ae-disclaimer-text').value = d.declare.disclaimer.text || '';
+    $('#ae-disclaimer-text').disabled = !d.declare.disclaimer.on;
+    $('#ae-health-on').checked = !!d.declare.health.on;
+    $('#ae-health-text').value = d.declare.health.text || '';
+    $('#ae-health-text').disabled = !d.declare.health.on;
+    docCount('#ae-disclaimer-text', '#ae-disclaimer-count');
+    docCount('#ae-health-text', '#ae-health-count');
+
+    var aeAdmins = d.admins || [];
+    var aeVers = normVerifiers(d.verifiers);
+    $('#ae-admin-chips').innerHTML = adminChips(aeAdmins);
+    $('#ae-verifier-chips').innerHTML = verifierChips(d.verifiers, 'data-ae-ver-rm');
+    $('#ae-admin-count').textContent = aeAdmins.length + ' 人';
+    $('#ae-verifier-count').textContent = aeVers.length + ' 人';
+    if ($('#ae-team-count')) $('#ae-team-count').textContent = (aeAdmins.length + aeVers.length) + ' 人';
+    if ($('#ae-verifier-hint')) $('#ae-verifier-hint').textContent = '已存在的用户会自动显示姓名，无需重复填写。';
+    if ($('#ae-verifier-name')) $('#ae-verifier-name').readOnly = false;
+  }
+
+  function renderPeTeam() {
+    var d = peEdit;
+    d.rules = entityRules(d);
+    d.declare = d.declare || clone({
+      disclaimer: { on: true, text: DEFAULT_DECLARE.disclaimer },
+      health: { on: true, text: DEFAULT_DECLARE.health }
+    });
+    d.admins = d.admins || [];
+    d.verifiers = normVerifiers(d.verifiers);
+
+    $('#pe-pay').value = d.rules.payMinutes;
+    $('#pe-cancel').value = d.rules.cancelHours;
+    $('#pe-required').checked = d.rules.required;
+    $$('#pe-sign-mode [data-pesign]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-pesign') === d.rules.signMode);
+    });
+
+    $('#pe-disclaimer-on').checked = !!d.declare.disclaimer.on;
+    $('#pe-disclaimer-text').value = d.declare.disclaimer.text || '';
+    $('#pe-disclaimer-text').disabled = !d.declare.disclaimer.on;
+    $('#pe-health-on').checked = !!d.declare.health.on;
+    $('#pe-health-text').value = d.declare.health.text || '';
+    $('#pe-health-text').disabled = !d.declare.health.on;
+    docCount('#pe-disclaimer-text', '#pe-disclaimer-count');
+    docCount('#pe-health-text', '#pe-health-count');
+
+    var peAdmins = d.admins || [];
+    var peVers = normVerifiers(d.verifiers);
+    $('#pe-admin-chips').innerHTML = adminChips(peAdmins);
+    $('#pe-verifier-chips').innerHTML = verifierChips(d.verifiers, 'data-pe-ver-rm');
+    $('#pe-admin-count').textContent = peAdmins.length + ' 人';
+    $('#pe-verifier-count').textContent = peVers.length + ' 人';
+    if ($('#pe-team-count')) $('#pe-team-count').textContent = (peAdmins.length + peVers.length) + ' 人';
+    if ($('#pe-verifier-hint')) $('#pe-verifier-hint').textContent = '已存在的用户会自动显示姓名，无需重复填写。';
+    if ($('#pe-verifier-name')) $('#pe-verifier-name').readOnly = false;
+  }
+
+  /* 页签角标跟随核销员数量 */
+  function syncVerifierBadge(kind) {
+    var holder = kind === 'act' ? (aeEdit && aeEdit.draft) : peEdit;
+    var n = normVerifiers(holder && holder.verifiers).length;
+    var el = $(kind === 'act' ? '#ae-count-verifiers' : '#pk-count-verifiers');
+    if (el) el.textContent = n;
+
+    var admins = ((holder && holder.admins) || []).length;
+    var total = $(kind === 'act' ? '#ae-team-count' : '#pe-team-count');
+    if (total) total.textContent = (n + admins) + ' 人';
+  }
+
+  function addVerifier(kind, phoneSel, nameSel) {
+    var holder = kind === 'act' ? (aeEdit && aeEdit.draft) : peEdit;
+    if (!holder) return;
+    holder.verifiers = normVerifiers(holder.verifiers);
+
+    var phone = String($(phoneSel).value || '').replace(/\D/g, '');
+    if (!/^1[3-9]\d{9}$/.test(phone)) {
+      toast('请输入正确的 11 位手机号', 'warn');
+      $(phoneSel).focus();
+      return;
+    }
+    if (holder.verifiers.some(function (v) { return v.phone === phone; })) {
+      toast('该手机号已在核销员列表中', 'warn');
+      return;
+    }
+
+    var owner = phoneOwner(phone);
+    var name = owner ? owner.name : String($(nameSel).value || '').trim();
+    if (!name) {
+      toast('该手机号不是系统用户，请填写姓名', 'warn');
+      $(nameSel).focus();
+      return;
+    }
+
+    holder.verifiers.push({ phone: phone, name: name });
+    $(phoneSel).value = '';
+    $(nameSel).value = '';
+    $(nameSel).readOnly = false;
+    if (kind === 'act') renderAeTeam(); else renderPeTeam();
+    syncVerifierBadge(kind);
+    toast('已添加核销员「' + name + '」' + (owner ? '（现有用户）' : '（新增核销员）'));
+  }
+
+  function removeVerifier(kind, phone) {
+    var holder = kind === 'act' ? (aeEdit && aeEdit.draft) : peEdit;
+    if (!holder) return;
+    holder.verifiers = normVerifiers(holder.verifiers).filter(function (v) { return v.phone !== phone; });
+    if (kind === 'act') renderAeTeam(); else renderPeTeam();
+    syncVerifierBadge(kind);
+    toast('已移除核销员 ' + phone);
+  }
+
+
+  function stampNow() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function renderHomeDecor() {
+    $('#hc-title').value = homeCfg.title;
+    $('#hc-label').value = homeCfg.label;
+    $('#hc-desc').value = homeCfg.desc;
+    $('#hc-cta').value = homeCfg.cta;
+    $('#hc-scrim').value = homeCfg.scrim;
+    $('#hc-scrim-val').textContent = homeCfg.scrim + '%';
+    $('#hc-mod-entries').checked = homeCfg.modules.entries;
+    $('#hc-mod-parks').checked = homeCfg.modules.parks;
+    $('#hc-mod-acts').checked = homeCfg.modules.acts;
+    paintCounts();
+    renderBgPick();
+    renderPalette();
+    syncHomePreview();
+  }
+
+  function paintCounts() {
+    $('#hc-title-count').textContent = $('#hc-title').value.length;
+    $('#hc-desc-count').textContent = $('#hc-desc').value.length;
+  }
+
+  function renderBgPick() {
+    $('#hc-bg-pick').innerHTML = HOME_BGS.map(function (b) {
+      var on = homeCfg.bg === b.file;
+      return '<button class="img-pick__item' + (on ? ' is-on' : '') + '" type="button" data-hc-bg="' + b.file + '"' +
+        ' aria-pressed="' + on + '" aria-label="' + b.name + '">' +
+        '<img src="../assets/img/' + b.file + '" alt="' + b.name + '"/>' +
+        '<span class="img-pick__tick"><svg class="icon icon--sm"><use href="#i-check"/></svg></span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderPalette() {
+    $('#hc-palette').innerHTML = PALETTES.map(function (p) {
+      var on = homeCfg.palette === p.id;
+      return '<button class="palette-opt' + (on ? ' is-on' : '') + '" type="button" role="radio"' +
+        ' aria-checked="' + on + '" data-hc-pal="' + p.id + '">' +
+        '<span class="palette-opt__dots">' +
+          p.dots.map(function (v) { return '<i style="background:var(' + v + ')"></i>'; }).join('') +
+        '</span>' +
+        '<span><span class="palette-opt__name">' + p.name + '</span>' +
+        '<span class="palette-opt__hint">' + p.hint + '</span></span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function syncHomePreview() {
+    var prev = $('#hc-prev');
+    var bg = HOME_BGS.filter(function (b) { return b.file === homeCfg.bg; })[0] || HOME_BGS[0];
+
+    $('#hc-prev-bg').src = '../assets/img/' + bg.file;
+    $('#hc-prev-scrim').style.opacity = String(homeCfg.scrim / 100);
+    $('#hc-prev-label').textContent = homeCfg.label || HOME_DEFAULT.label;
+    $('#hc-prev-title').textContent = homeCfg.title || '未填写主标题';
+    $('#hc-prev-desc').textContent = homeCfg.desc || '';
+    $('#hc-prev-cta').textContent = homeCfg.cta || '立即预约';
+    $('#hc-prev-entries').hidden = !homeCfg.modules.entries;
+    $('#hc-prev-parks').hidden = !homeCfg.modules.parks;
+    $('#hc-prev-acts').hidden = !homeCfg.modules.acts;
+
+    var vars = PALETTE_VARS[homeCfg.palette] || PALETTE_VARS.leaf;
+    Object.keys(vars).forEach(function (k) { prev.style.setProperty(k, vars[k]); });
+  }
+
+  function saveHomeDecor() {
+    var title = ($('#hc-title').value || '').trim();
+    if (!title) {
+      toast('请填写小程序首页主标题', 'warn');
+      $('#hc-title').focus();
+      return;
+    }
+    if (!homeCfg.modules.entries && !homeCfg.modules.parks && !homeCfg.modules.acts) {
+      toast('首页至少保留一个内容模块', 'warn');
+      return;
+    }
+    homeCfg.title = title;
+    homeCfg.label = ($('#hc-label').value || '').trim() || HOME_DEFAULT.label;
+    homeCfg.desc = ($('#hc-desc').value || '').trim();
+    homeCfg.cta = ($('#hc-cta').value || '').trim() || HOME_DEFAULT.cta;
+    homeCfg.scrim = Number($('#hc-scrim').value) || 0;
+
+    var stored = writeStore(HOME_KEY, homeCfg);
+    var at = stampNow();
+    $('#hc-saved').textContent = '已发布 · ' + at + (stored ? '' : '（仅本次会话）');
+    toast(stored ? '首页配置已发布，小程序首页同步生效' : '浏览器禁止本地存储，配置仅在本次会话生效', stored ? 'ok' : 'warn');
+  }
+
+  /* ------------------------------------------------------------------
      事件绑定
      ------------------------------------------------------------------ */
 
@@ -2554,23 +4061,50 @@
     if (modalBtn) { openLayer(modalBtn.getAttribute('data-modal')); return; }
 
     var parkToggle = t.closest('[data-park-toggle]');
-    if (parkToggle) {
-      var pid = parkToggle.getAttribute('data-park-toggle');
-      var park = parkById(pid);
-      park.status = park.status === 'online' ? 'offline' : 'online';
-      renderParks();
-      toast(park.name + (park.status === 'online' ? ' 已上架' : ' 已下架，已售订单不受影响'));
+    if (parkToggle) { toggleParkStatus(parkToggle.getAttribute('data-park-toggle')); return; }
+
+    var parkOpen = t.closest('[data-park-open]');
+    if (parkOpen) { openParkWorkspace(parkOpen.getAttribute('data-park-open'), 'content'); return; }
+
+    var parkMap = t.closest('[data-park-map]');
+    if (parkMap) { openParkWorkspace(parkMap.getAttribute('data-park-map'), 'editor'); return; }
+
+    var pkTab = t.closest('[data-pktab]');
+    if (pkTab) { switchParkTab(pkTab.getAttribute('data-pktab')); return; }
+
+    var parkJump = t.closest('[data-park-jump]');
+    if (parkJump) {
+      openParkWorkspace(parkJump.getAttribute('data-park-jump'), parkJump.getAttribute('data-park-tab') || 'content');
       return;
     }
 
-    var parkMap = t.closest('[data-park-map]');
-    if (parkMap) { go('editor'); return; }
+    var parkTabJump = t.closest('[data-park-tab-jump]');
+    if (parkTabJump) { switchParkTab(parkTabJump.getAttribute('data-park-tab-jump')); return; }
 
     var parkEdit = t.closest('[data-park-edit]');
-    if (parkEdit) { openParkEditor(parkEdit.getAttribute('data-park-edit')); return; }
+    if (parkEdit) { openParkWorkspace(parkEdit.getAttribute('data-park-edit'), 'content'); return; }
 
-    var actEdit = t.closest('[data-act-edit]');
-    if (actEdit) { openActEditor(actEdit.getAttribute('data-act-edit'), actEdit.getAttribute('data-act-tab')); return; }
+    var actOpen = t.closest('[data-act-open]');
+    if (actOpen) {
+      openActWorkspace(actOpen.getAttribute('data-act-open'), actOpen.getAttribute('data-act-tab'));
+      return;
+    }
+
+    var actJump = t.closest('[data-act-jump]');
+    if (actJump) {
+      openActWorkspace(actJump.getAttribute('data-act-jump'), actJump.getAttribute('data-act-tab') || 'content');
+      return;
+    }
+
+    /* 用户管理：打开分配抽屉 */
+    var userAssign = t.closest('[data-user-assign]');
+    if (userAssign) { openUserAssign(userAssign.getAttribute('data-user-assign')); return; }
+
+    var aeVerRm = t.closest('[data-ae-ver-rm]');
+    if (aeVerRm) { removeVerifier('act', aeVerRm.getAttribute('data-ae-ver-rm')); return; }
+
+    var peVerRm = t.closest('[data-pe-ver-rm]');
+    if (peVerRm) { removeVerifier('park', peVerRm.getAttribute('data-pe-ver-rm')); return; }
 
     var aeTab = t.closest('[data-aetab]');
     if (aeTab) {
@@ -2742,7 +4276,7 @@
     if (seatEdit) {
       var code = seatEdit.getAttribute('data-seat-edit');
       state.selectedSeat = code;
-      go('editor');
+      switchParkTab('editor');
       toast('已在地图编辑器中选中营位 ' + code);
       return;
     }
@@ -2791,17 +4325,6 @@
     var refundDo = t.closest('[data-refund-do]');
     if (refundDo) { openRefund(refundDo.getAttribute('data-refund-do')); return; }
 
-    var staffToggle = t.closest('[data-staff-toggle]');
-    if (staffToggle) {
-      var name = staffToggle.getAttribute('data-staff-toggle');
-      state.staff.forEach(function (s) {
-        if (s.name === name) s.state = s.state === '正常' ? '已停用' : '正常';
-      });
-      renderStaff();
-      toast('账号状态已更新');
-      return;
-    }
-
     var day = t.closest('[data-day]');
     if (day) {
       state.schDay = Number(day.getAttribute('data-day'));
@@ -2825,7 +4348,6 @@
     if (id === 'order-search') renderOrders();
     if (id === 'act-search') renderActs();
     if (id === 'verify-search') renderVerifyLogs();
-    if (id === 'staff-search') renderStaff();
     if (id === 'log-search') renderLogs();
   });
 
@@ -2834,7 +4356,7 @@
     if (id === 'park-status') renderParks();
     if (id === 'seat-park' || id === 'seat-state') renderSeats();
     if (id === 'order-park' || id === 'order-date') renderOrders();
-    if (id === 'act-park') { state.actPark = e.target.value; renderActs(); }
+    if (id === 'act-cat') { state.actCat = e.target.value; renderActs(); }
     if (id === 'verify-park' || id === 'verify-result') renderVerifyLogs();
     if (id === 'log-action') renderLogs();
     if (id === 'ver-park') { state.verIndex = 0; renderVersions(); }
@@ -2842,31 +4364,72 @@
     if (id === 'role-select') applyRole(e.target.value);
   });
 
-  /* 活动管理分区标签 */
-  $$('#act-tabs .tabstrip__item').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.actPane = btn.getAttribute('data-pane');
-      renderActs();
+  /* 营地页内切换另一个营地 */
+  if ($('#pk-switch')) {
+    $('#pk-switch').addEventListener('change', function () {
+      var id = this.value;
+      if (!id) return;
+      openParkWorkspace(id, state.parkTab);
+      toast('已切换到「' + parkById(id).name + '」');
     });
-  });
+  }
+
+  if ($('#pk-toggle-status')) {
+    $('#pk-toggle-status').addEventListener('click', function () { toggleParkStatus(); });
+  }
+  if ($('#pk-toggle-status-from-content')) {
+    $('#pk-toggle-status-from-content').addEventListener('click', function () { toggleParkStatus(); });
+  }
+  if ($('#pe-save-team')) $('#pe-save-team').addEventListener('click', saveParkTeam);
+
+  /* 活动页内切换另一个活动 */
+  if ($('#ae-switch')) {
+    $('#ae-switch').addEventListener('change', function () {
+      var id = this.value;
+      if (!id) return;
+      openActWorkspace(id, state.aeTab || 'content');
+      toast('已切换到「' + actById(id).title + '」');
+    });
+  }
 
   if ($('#act-clear')) {
     $('#act-clear').addEventListener('click', function () {
       $('#act-search').value = '';
-      $('#act-park').value = 'all';
-      state.actPark = 'all';
+      if ($('#act-cat')) $('#act-cat').value = 'all';
+      state.actCat = 'all';
       renderActs();
       toast('活动筛选已清除');
     });
   }
 
   if ($('#act-create')) {
-    $('#act-create').addEventListener('click', function () { openActEditor(null, 'content'); });
+    $('#act-create').addEventListener('click', function () { openActWorkspace(null, 'content'); });
   }
 
-  if ($('#pe-save')) $('#pe-save').addEventListener('click', savePark);
+  if ($('#pe-save')) $('#pe-save').addEventListener('click', saveParkContent);
 
-  if ($('#ae-save')) $('#ae-save').addEventListener('click', saveAct);
+  if ($('#ae-save-content')) $('#ae-save-content').addEventListener('click', saveActContent);
+  if ($('#ae-save-tiers')) $('#ae-save-tiers').addEventListener('click', saveActTiers);
+  if ($('#ae-save-dates')) $('#ae-save-dates').addEventListener('click', saveActDates);
+  if ($('#ae-save-team')) $('#ae-save-team').addEventListener('click', saveActTeam);
+  if ($('#ae-toggle-status')) $('#ae-toggle-status').addEventListener('click', toggleActStatus);
+
+  if ($('#mc-confirm')) {
+    $('#mc-confirm').addEventListener('click', function () {
+      var fn = pendingConfirm;
+      pendingConfirm = null;
+      closeLayers();
+      if (typeof fn === 'function') fn();
+    });
+  }
+  if ($('#ae-export')) {
+    $('#ae-export').addEventListener('click', function () {
+      var a = aeEdit && aeEdit.id ? findAct(aeEdit.id) : null;
+      if (!a) { toast('请先保存活动后再导出票务数据', 'warn'); return; }
+      var sold = a.tiers.reduce(function (n, t) { return n + (Number(t.sold) || 0); }, 0);
+      toast('已导出「' + a.title + '」的票务明细：' + a.tiers.length + ' 个票种 · 已售 ' + sold + ' 张（演示，不生成文件）');
+    });
+  }
 
   if ($('#ae-add-tier')) {
     $('#ae-add-tier').addEventListener('click', function () {
@@ -2924,11 +4487,10 @@
     });
   }
 
-  ['ae-name', 'ae-cat', 'ae-park', 'ae-state', 'ae-limit', 'ae-stock', 'ae-desc', 'ae-intro'].forEach(function (id) {
+  ['ae-name', 'ae-cat', 'ae-place', 'ae-desc', 'ae-intro'].forEach(function (id) {
     var el = $('#' + id);
     if (el) el.addEventListener('input', syncAePreview);
   });
-  if ($('#ae-park')) $('#ae-park').addEventListener('change', syncAePreview);
   if ($('#ae-cat')) $('#ae-cat').addEventListener('change', syncAePreview);
 
   ['pe-name', 'pe-addr', 'pe-open', 'pe-close', 'pe-desc', 'pe-intro'].forEach(function (id) {
@@ -2948,22 +4510,15 @@
     });
   });
 
-  /* 退款状态标签 */
-  $$('#refund-tabs .tabstrip__item').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.refundStatus = btn.getAttribute('data-rstatus');
-      renderRefunds();
-    });
+  /* 退款状态标签（活动 / 营地页各一套，走事件委托） */
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-rstatus]');
+    if (!tab) return;
+    state.refundStatus = tab.getAttribute('data-rstatus');
+    if (tab.closest('#ae-refunds')) renderEntityRefunds('act');
+    else if (tab.closest('#pk-refunds')) renderEntityRefunds('camp');
   });
 
-  /* 趋势维度切换 */
-  $$('#trend-seg .segmented__btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.trend = btn.getAttribute('data-trend');
-      $$('#trend-seg .segmented__btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-      $('#chart-trend').innerHTML = trendChart(state.trend);
-    });
-  });
 
   /* 订单筛选清空 */
   $('#order-clear').addEventListener('click', function () {
@@ -3015,25 +4570,42 @@
     $('#np-desc').value = '';
   });
 
-  /* 新增核销员 */
-  $('#ns-save').addEventListener('click', function () {
-    var name = $('#ns-name').value.trim();
-    var phone = $('#ns-phone').value.trim();
-    if (!name || !phone) {
-      toast('请填写姓名与手机号', 'error');
+  /* 新增后台用户（创建后可到用户列表分配） */
+  $('#tu-save').addEventListener('click', function () {
+    var name = $('#tu-name').value.trim();
+    var phone = $('#tu-phone').value.trim();
+    if (!name) { toast('请填写姓名', 'warn'); $('#tu-name').focus(); return; }
+    if (!/^1[3-9]\d{9}$/.test(phone)) { toast('请输入正确的 11 位手机号', 'warn'); $('#tu-phone').focus(); return; }
+    if (ADMIN_USERS.some(function (u) { return u.phone === phone; })) {
+      toast('该手机号已是后台用户', 'warn');
       return;
     }
-    var parkId = ['p1', 'p2', 'p3'][$('#ns-park').selectedIndex] || 'p1';
-    state.staff.unshift({
-      name: name, phone: phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2'),
-      parkId: parkId, role: '核销员', state: '正常'
-    });
+    var id = 'u' + (ADMIN_USERS.length + 1);
+    ADMIN_USERS.push({ id: id, name: name, phone: phone, role: $('#tu-role').value });
     closeLayers();
-    renderStaff();
-    toast('核销员已创建，初始密码将通过短信下发');
-    $('#ns-name').value = '';
-    $('#ns-phone').value = '';
+    renderUsers();
+    toast('已创建用户「' + name + '」，可在列表中分配到活动或营地');
   });
+
+  $('#btn-add-user').addEventListener('click', function () {
+    $('#tu-name').value = '';
+    $('#tu-phone').value = '';
+    openLayer('modal-team-user');
+    $('#tu-name').focus();
+  });
+
+  $('#ua-save').addEventListener('click', saveUserAssign);
+
+  $('#ua-acts').addEventListener('change', function (e) {
+    var box = e.target.closest('[data-ua-act]');
+    if (box) box.closest('.assign-item').classList.toggle('is-on', box.checked);
+  });
+  $('#ua-parks').addEventListener('change', function (e) {
+    var box = e.target.closest('[data-ua-park]');
+    if (box) box.closest('.assign-item').classList.toggle('is-on', box.checked);
+  });
+
+  $('#user-search').addEventListener('input', renderUsers);
 
   /* 地图审批：通过 / 驳回 */
   $('#mr-confirm').addEventListener('click', function () {
@@ -3160,7 +4732,9 @@
     });
     state.verPark = pid;
     state.verIndex = 0;
-    go('versions');
+    state.parkId = pid;
+    state.parkTab = 'content';
+    go('park');
     toast('已提交审批，等待审核员处理');
   });
 
@@ -3169,26 +4743,190 @@
     if (e.key !== 'Enter') return;
     var kw = this.value.trim();
     if (!kw) return;
-    state.orderStatus = 'all';
-    $('#order-search').value = kw;
-    go('orders');
-    toast('已在订单中检索「' + kw + '」');
+    var hit = state.orders.filter(function (o) {
+      return o.no === kw || o.phone === kw || o.guest === kw;
+    })[0];
+    if (hit && hit.type === 'activity') {
+      openActWorkspace(hit.actId, 'orders');
+    } else if (hit) {
+      state.orderStatus = 'all';
+      openParkWorkspace(hit.parkId, 'orders');
+    } else {
+      state.orderStatus = 'all';
+      go('parks');
+      toast('未找到订单「' + kw + '」，请先在列表中选择营地');
+      return;
+    }
+    toast('已定位订单「' + kw + '」');
   });
+
+  /* ---------- 首页装修 ---------- */
+  ['hc-title', 'hc-label', 'hc-desc', 'hc-cta'].forEach(function (id) {
+    $('#' + id).addEventListener('input', function () {
+      homeCfg.title = $('#hc-title').value;
+      homeCfg.label = $('#hc-label').value;
+      homeCfg.desc = $('#hc-desc').value;
+      homeCfg.cta = $('#hc-cta').value;
+      paintCounts();
+      syncHomePreview();
+    });
+  });
+
+  $('#hc-scrim').addEventListener('input', function () {
+    homeCfg.scrim = Number(this.value) || 0;
+    $('#hc-scrim-val').textContent = homeCfg.scrim + '%';
+    syncHomePreview();
+  });
+
+  ['entries', 'parks', 'acts'].forEach(function (k) {
+    var el = $('#hc-mod-' + k);
+    el.addEventListener('change', function () {
+      homeCfg.modules[k] = el.checked;
+      syncHomePreview();
+    });
+  });
+
+  $('#hc-bg-pick').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-hc-bg]');
+    if (!btn) return;
+    homeCfg.bg = btn.getAttribute('data-hc-bg');
+    renderBgPick();
+    syncHomePreview();
+  });
+
+  $('#hc-palette').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-hc-pal]');
+    if (!btn) return;
+    homeCfg.palette = btn.getAttribute('data-hc-pal');
+    renderPalette();
+    syncHomePreview();
+  });
+
+  $('#hc-save').addEventListener('click', saveHomeDecor);
+  $('#hc-save2').addEventListener('click', saveHomeDecor);
+  $('#hc-reset').addEventListener('click', function () {
+    homeCfg = clone(HOME_DEFAULT);
+    renderHomeDecor();
+    toast('已恢复默认配置，点击「保存并发布」后生效', 'info');
+  });
+
+  /* ---------- 活动 / 公园：预约规则、声明与核销员 ---------- */
+  function bindDeclare(kind) {
+    var px = kind === 'act' ? 'ae' : 'pe';
+    var pad = function (id) { return $('#' + px + '-' + id); };
+    var holder = function () { return kind === 'act' ? (aeEdit && aeEdit.draft) : peEdit; };
+
+    pad('disclaimer-on').addEventListener('change', function () {
+      var h = holder();
+      if (!h) return;
+      h.declare.disclaimer.on = this.checked;
+      pad('disclaimer-text').disabled = !this.checked;
+    });
+    pad('disclaimer-text').addEventListener('input', function () {
+      var h = holder();
+      if (!h) return;
+      h.declare.disclaimer.text = this.value;
+      docCount('#' + px + '-disclaimer-text', '#' + px + '-disclaimer-count');
+    });
+
+    pad('health-on').addEventListener('change', function () {
+      var h = holder();
+      if (!h) return;
+      h.declare.health.on = this.checked;
+      pad('health-text').disabled = !this.checked;
+    });
+    pad('health-text').addEventListener('input', function () {
+      var h = holder();
+      if (!h) return;
+      h.declare.health.text = this.value;
+      docCount('#' + px + '-health-text', '#' + px + '-health-count');
+    });
+
+    pad('verifier-add').addEventListener('click', function () {
+      addVerifier(kind, '#' + px + '-verifier-phone', '#' + px + '-verifier-name');
+    });
+    pad('verifier-phone').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      addVerifier(kind, '#' + px + '-verifier-phone', '#' + px + '-verifier-name');
+    });
+    pad('verifier-name').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      addVerifier(kind, '#' + px + '-verifier-phone', '#' + px + '-verifier-name');
+    });
+
+    /* 手机号能对上系统用户时，自动带出姓名并锁定姓名输入 */
+    var fill = function () {
+      var phone = String(pad('verifier-phone').value || '').replace(/\D/g, '');
+      var owner = phone.length === 11 ? phoneOwner(phone) : null;
+      var nameEl = pad('verifier-name');
+      var hint = pad('verifier-hint');
+      if (owner) {
+        nameEl.value = owner.name;
+        nameEl.readOnly = true;
+        nameEl.setAttribute('aria-readonly', 'true');
+        if (hint) hint.textContent = '现有用户：' + owner.name + '（' + owner.role + '），姓名自动带出。';
+      } else {
+        nameEl.readOnly = false;
+        nameEl.removeAttribute('aria-readonly');
+        if (phone.length === 11 && !phoneOwner(phone)) {
+          if (hint) hint.textContent = '未找到该手机号，请填写姓名后添加为新核销员。';
+        } else if (hint) {
+          hint.textContent = '已存在的用户会自动显示姓名，无需重复填写。';
+        }
+      }
+    };
+    pad('verifier-phone').addEventListener('input', fill);
+    pad('verifier-phone').addEventListener('blur', fill);
+
+    /* 预约规则：签署方式切换 */
+    var seg = pad('sign-mode');
+    if (seg) {
+      seg.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-aesign],[data-pesign]');
+        if (!btn) return;
+        var h = holder();
+        if (!h) return;
+        h.rules.signMode = btn.getAttribute('data-aesign') || btn.getAttribute('data-pesign');
+        $$('[data-aesign],[data-pesign]', seg).forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+      });
+    }
+    ['pay', 'cancel'].forEach(function (k) {
+      pad(k).addEventListener('change', function () {
+        var h = holder();
+        if (!h) return;
+        var v = Number(this.value);
+        if (k === 'pay') h.rules.payMinutes = Math.min(30, Math.max(5, v || RULES_DEFAULT.payMinutes));
+        else h.rules.cancelHours = Math.min(72, Math.max(0, isNaN(v) ? RULES_DEFAULT.cancelHours : v));
+      });
+    });
+    pad('required').addEventListener('change', function () {
+      var h = holder();
+      if (!h) return;
+      h.rules.required = this.checked;
+    });
+  }
+
+  if ($('#ae-disclaimer-on')) bindDeclare('act');
+  if ($('#pe-disclaimer-on')) bindDeclare('park');
 
   $('#reset-demo').addEventListener('click', function () {
     state.orders = buildOrders().concat(buildActOrders());
     state.refunds = buildRefunds();
     state.verifyLogs = buildVerifyLogs();
-    state.staff = buildStaff();
     state.logs = buildLogs();
     state.stock = {};
     state.orderStatus = 'all';
-    state.actPane = 'tickets';
-    state.actPark = 'all';
+    state.actCat = 'all';
     state.refundStatus = 'pending';
     state.verIndex = 0;
     state.selectedSeat = null;
     state.tool = 'select';
+    state.assignUser = null;
+    ADMIN_USERS = clone(ADMIN_USERS_SEED);
     state.schMonth = 2;
     state.schYear = 2026;
     state.schDay = 16;
@@ -3196,15 +4934,22 @@
     VERSIONS = buildVersions();
     ED.park = '';
     ED.ready = false;
-    state.editorPark = 'p2';
+    state.editorPark = 'p1';
+    state.parkId = 'p1';
+    state.parkTab = 'map';
     ACTIVITIES = buildActivities();
     PARKS = buildParks();
+    homeCfg = clone(HOME_DEFAULT);
+    try {
+      window.localStorage.removeItem(HOME_KEY);
+      window.localStorage.removeItem(BOOKING_KEY);
+    } catch (e) { /* 本地存储不可用时忽略 */ }
     state.aeTab = 'content';
     $('#order-search').value = '';
     $('#order-park').value = 'all';
     $('#order-date').value = '';
     $('#act-search').value = '';
-    $('#act-park').value = 'all';
+    if ($('#act-cat')) $('#act-cat').value = 'all';
     $('#ver-park').value = 'p2';
     $('#seat-park').value = 'p2';
     if ($('#ed-park')) $('#ed-park').value = 'p2';
@@ -3212,7 +4957,7 @@
     $('#seat-state').value = 'all';
     $('#park-search').value = '';
     $('#park-status').value = 'all';
-    $('#staff-search').value = '';
+    $('#user-search').value = '';
     $('#log-search').value = '';
     $('#log-action').value = 'all';
     $('#verify-search').value = '';
@@ -3235,6 +4980,9 @@
   /* ------------------------------------------------------------------
      初始化
      ------------------------------------------------------------------ */
+
+  ensureEntityFields();
+  applySavedEntities();
 
   applyRole('super');
   go('dash');

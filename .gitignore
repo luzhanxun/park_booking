@@ -1,0 +1,7 @@
+# 原型自检截图（由 prototype-check.mjs 生成）
+ui_desgin/.prototype-shots/
+
+# 本地临时产物
+*.tmp
+.DS_Store
+Thumbs.db

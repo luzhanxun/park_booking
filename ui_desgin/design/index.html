@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>设计规范 · 我有一亩田</title>
-<meta name="description" content="我有一亩田双端原型的颜色、排版、间距、圆角、阴影、动效、组件状态与验收口径。">
+<title>设计规范 · 斗留位</title>
+<meta name="description" content="斗留位双端原型的颜色、排版、间距、圆角、阴影、动效、组件状态与验收口径。">
 <link rel="icon" href="../assets/img/logo-mark.svg">
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/base.css">
@@ -21,13 +21,14 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
 </svg>
 
 <header class="site-nav">
   <a class="brand" href="../index.html">
     <img class="brand__mark" src="../assets/img/logo-mark.svg" alt="">
     <span class="brand__name">
-      <strong>我有一亩田</strong>
+      <strong>斗留位</strong>
       <span>PARK BOOKING · PROTOTYPE</span>
     </span>
   </a>
@@ -57,6 +58,9 @@
         <span>后台 1440 起</span>
         <span>无外部依赖</span>
         <span>长条地图缩放</span>
+        <span>首页可配 · 声明签署</span>
+        <span>免费活动 · 活动核销</span>
+        <span>按实体声明与核销员</span>
         <span>触控 ≥ 44px</span>
       </div>
     </div>
@@ -72,8 +76,10 @@
         <a href="#motion"><span>04</span>动效</a>
         <a href="#components"><span>05</span>组件状态</a>
         <a href="#map"><span>06</span>地图与长条公园</a>
-        <a href="#layout"><span>07</span>双端布局原则</a>
-        <a href="#acceptance"><span>08</span>验收口径</a>
+        <a href="#configure"><span>07</span>可配置首页与实体规则</a>
+        <a href="#team"><span>08</span>免费活动与活动团队</a>
+        <a href="#layout"><span>09</span>双端布局原则</a>
+        <a href="#acceptance"><span>10</span>验收口径</a>
       </aside>
 
       <div>
@@ -357,6 +363,14 @@
               </div>
             </div>
             <div class="state-demo">
+              <span class="state-demo__label">按钮 · 高风险操作</span>
+              <div class="u-row u-row--wrap">
+                <button class="btn btn--danger-solid" type="button">下架营地</button>
+                <button class="btn btn--danger-solid demo-hover" type="button">下架活动</button>
+              </div>
+              <p class="field__hint">下架、退款等不可逆操作使用实心警示色并配警示图标，点击后必须先经过二次确认；上架属恢复性操作，不做二次确认。</p>
+            </div>
+            <div class="state-demo">
               <span class="state-demo__label">输入框 · 默认</span>
               <div class="field">
                 <label class="field__label" for="d-name">联系人</label>
@@ -473,11 +487,12 @@
             <div class="principle">
               <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-monitor"/></svg>后台 · 地图编辑器</h4>
               <ul>
-                <li>按公园切换底图，画布尺寸随底图变化（黄杨河 1120 × 240，斗门水乡 1200 × 800）。</li>
+                <li>编辑器不再单独占用导航：从「公园管理 → 进入管理 → 地图编辑」进入，底图固定为当前营地（黄杨河 1120 × 240，斗门水乡 1200 × 800）。</li>
                 <li>与小程序一致支持拖拽平移、滚轮缩放与「适应窗口」复位。</li>
                 <li>绘制坐标系不动：无论缩放多少，落点都折算回底图原始坐标。</li>
                 <li>工具栏显示当前公园的营位总数，图层与属性面板始终作用于当前公园。</li>
                 <li>长条公园的营位默认按营区分组命名（A01…E08），避免跨区重名。</li>
+                <li>营地工作台的十个分区（内容与配图 / 预约规则与核销员 / 地图版本 / 地图编辑 / 营位与价格 / 排期与库存 / 露营订单 / 露营核销 / 退款管理 / 经营数据）共享同一 parkId，切换营地时整页联动。</li>
               </ul>
             </div>
             <div class="principle">
@@ -492,11 +507,162 @@
           </div>
         </section>
 
-        <!-- 07 布局 -->
+        <!-- 07 可配置首页与签署 -->
+        <section class="spec-block" id="configure">
+          <div class="spec-block__head">
+            <h2>07 · 可配置首页与按实体规则</h2>
+            <p>首页外观交给系统管理员调整，预约规则与声明则下沉到每个活动、每个公园自行维护。但「可配」有边界：只开放视觉与文案，不开放下单链路；两份声明可分别启用，签署结果随订单归档。</p>
+          </div>
+
+          <div class="principle-grid">
+            <div class="principle">
+              <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-palette"/></svg>首页可配字段 · 系统管理员</h4>
+              <ul>
+                <li>背景图：3 张预置示意图；正式项目接素材库后改为上传，建议 16:9 暗色实拍。</li>
+                <li>标题 ≤ 16 字，顶部标签 ≤ 24 字，说明 ≤ 60 字，主按钮文案 ≤ 10 字。</li>
+                <li>整体配色四选一，全部取自已发布令牌，不新增颜色。</li>
+                <li>背景遮罩 0–90%，默认 46%，保证标题与说明的对比度。</li>
+                <li>模块显隐：快捷入口 / 附近公园 / 本周活动，至少保留一条。</li>
+                <li>不可配：两条业务主入口与底部 Tab，避免误操作打断下单路径。</li>
+              </ul>
+            </div>
+            <div class="principle">
+              <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>预约规则 · 按实体配置</h4>
+              <ul>
+                <li>每个活动、每个公园各自持有预约规则：支付超时、免费取消小时、签署方式（仅勾选 / 手写）、是否必须签署。</li>
+                <li>免责声明与身体状况声明的开关与正文同样按实体维护，均在各自管理页；不存在全局规则页。</li>
+                <li>关闭某实体的声明后，该实体的下单页不渲染签署区块；其他实体不受影响。</li>
+                <li>开启「必须签署」后，未勾选或未签名时提交被拦截并就地提示。</li>
+                <li>核销员按手机号添加：现有用户自动带出姓名，新增人员必须填写姓名。</li>
+                <li>签署记录含笔迹、签署人、时间与声明清单，随订单归档，两端可查。</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="u-h4 u-mt-8" style="margin-bottom:var(--sp-3)">四套可切换配色</h3>
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch__chip" style="background:linear-gradient(135deg,var(--leaf-700),var(--leaf-500))"></div>
+              <div class="swatch__meta">
+                <div class="swatch__name">稻田绿 · 默认</div>
+                <div class="swatch__hex">LEAF 600</div>
+                <div class="swatch__use">品牌主色，适合农产品与自然场景</div>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch__chip" style="background:linear-gradient(135deg,var(--wheat-700),var(--wheat-500))"></div>
+              <div class="swatch__meta">
+                <div class="swatch__name">麦穗金</div>
+                <div class="swatch__hex">WHEAT 700</div>
+                <div class="swatch__use">丰收季节与活动档期，暖而克制</div>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch__chip" style="background:linear-gradient(135deg,var(--cyan-700),var(--cyan-500))"></div>
+              <div class="swatch__meta">
+                <div class="swatch__name">科技青</div>
+                <div class="swatch__hex">CYAN 700</div>
+                <div class="swatch__use">数据与数字化运营主题</div>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch__chip" style="background:linear-gradient(135deg,var(--forest-700),var(--forest-500))"></div>
+              <div class="swatch__meta">
+                <div class="swatch__name">墨林绿</div>
+                <div class="swatch__hex">FOREST 600</div>
+                <div class="swatch__use">夜营与静奢调性，对比最强</div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="u-h4 u-mt-8" style="margin-bottom:var(--sp-3)">下单页 · 签署声明组件</h3>
+          <div class="state-grid">
+            <div class="state-demo" style="grid-column:1/-1;max-width:520px">
+              <span class="state-demo__label">默认态 · 两份声明 · 手写签名</span>
+              <div class="u-row u-row--between">
+                <span class="u-xs" style="font-weight:600">签署声明</span>
+                <span class="badge badge--wheat">手写签名</span>
+              </div>
+              <p class="u-micro u-faint">共 2 份 · 签署后才能提交支付 · 条款可滑动查看</p>
+              <div class="declare-demo__doc">
+                <b>1. 免责声明</b>
+                <span>按预约的日期与时段入场，逾期未到场视为已使用；园内禁用明火；未成年人须由监护人全程陪同……</span>
+              </div>
+              <div class="declare-demo__doc">
+                <b>2. 身体状况声明</b>
+                <span>确认无心脏病、高血压、癫痫等不适宜户外活动的疾病；如有过敏或需服药请在备注说明……</span>
+              </div>
+              <label class="checkbox">
+                <input type="checkbox" checked>
+                <span>我已逐条阅读并同意以上两份声明</span>
+              </label>
+              <div class="declare-demo__pad">
+                <img src="../assets/img/sign-sample.svg" alt="签名笔迹示例">
+                <span>已签名 · 12 月 3 日 11:39</span>
+              </div>
+              <p class="u-micro u-faint">未勾选或未签名时，「提交并支付」保持可点但会被拦截并就地提示，不做静默失败。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 免费活动与活动团队 -->
+        <section class="spec-block" id="team">
+          <div class="spec-block__head">
+            <h2>08 · 免费活动与活动团队</h2>
+            <p>免费票与付费票可以同单混选；整单为 0 时不发起支付，但仍要生成核销码。预约规则、免责声明与核销员都挂在<strong>每个活动、每个公园</strong>上，后台没有全局规则页；系统管理员通过「用户管理」把用户分配到实体，核销员则按手机号在实体页内添加。</p>
+          </div>
+
+          <div class="principle-grid">
+            <div class="principle">
+              <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>免费活动</h4>
+              <ul>
+                <li>票种单价填 0 即为免费票，可与付费票同单混选。</li>
+                <li>整单合计为 0：详情页按钮「免费预约」，确认页「确认预约（免费）」，不调用支付。</li>
+                <li>确认后立即生成核销码，结果页标题为「预约成功」，不出现支付失败入口。</li>
+                <li>订单直接进入「待使用」，可核销或取消；免费订单不提供退款。</li>
+                <li>混选付费票时走正常支付流程，按付费票合计金额支付。</li>
+              </ul>
+            </div>
+            <div class="principle">
+              <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"/></svg>按实体管理核销员与负责人</h4>
+              <ul>
+                <li>每个活动、每个公园各自维护核销员，在各自管理页内增删，互不影响。</li>
+                <li>核销员输入手机号：是现有用户则自动带出姓名，新人员必须填写姓名后方可添加。</li>
+                <li>核销员不需要后台账号：用该手机号登录小程序，在「活动核销工作台」或「营地核销工作台」选择实体后核销。</li>
+                <li>系统管理员在「用户管理」把用户分配到活动 / 营地，成为该实体的负责人。</li>
+                <li>多对多：一个用户可负责多个实体，一个手机号也可核销多个实体；核销范围锁定单个实体。</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="u-h4 u-mt-8" style="margin-bottom:var(--sp-3)">免费活动 · 下单三步</h3>
+          <div class="state-grid">
+            <div class="state-demo" style="grid-column:1/-1;max-width:560px">
+              <span class="state-demo__label">0 元票与混合选择</span>
+              <div class="declare-demo__doc">
+                <b>1. 选票</b>
+                <span>免费入场票 ¥0 ×2，加购手作材料包 ¥50 ×1；合计 ¥50，按正常支付流程。</span>
+              </div>
+              <div class="declare-demo__doc">
+                <b>2. 只选免费票</b>
+                <span>合计 ¥0，底部按钮变为「免费预约」，按钮旁注明「确认后立即生成核销码」。</span>
+              </div>
+              <div class="declare-demo__doc">
+                <b>3. 确认</b>
+                <span>不发起支付 → 直接进入「预约成功」页，展示核销二维码与编码，订单状态为待使用。</span>
+              </div>
+              <p class="u-micro u-faint">后台票种表对 0 元票显示「免费」标记；活动卡片带「免费」标签，便于运营与游客识别。
+
+小程序内的实体列表统一使用同一个行卡片组件（`row-card`）：左侧 98 × 82 缩略图、右侧标题 + 两行元信息 + 底部「价格 / 状态标签」，首页的活动与营地、公园列表都用它，两处不再各写一套卡片样式。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 布局 -->
         <section class="spec-block" id="layout">
           <div class="spec-block__head">
-            <h2>07 · 双端布局原则</h2>
-            <p>两端共享令牌与组件，但信息密度、导航方式和主操作位置完全不同，不做“同一套模板换皮”。</p>
+            <h2>09 · 双端布局原则</h2>
+            <p>两端共享令牌与组件，但信息密度、导航方式和主操作位置完全不同，不做“同一套模板换皮”。小程序底部导航固定五项（首页 / 活动预约 / 公园露营 / 我的预约 / 我的），选中态为一块沿轨道平移的滑块：切换时滑块按 `--dur-base` 缓动位移、宽度贴合当前项，图标轻微上浮放大、字重同步变化，总宽始终不变；除首页（应用根）外每个页面都保留左上角返回按钮。</p>
           </div>
 
           <div class="principle-grid">
@@ -504,10 +670,11 @@
               <h4><svg class="icon icon--sm" aria-hidden="true"><use href="#i-phone"/></svg>小程序 · 单列、拇指优先</h4>
               <ul>
                 <li>一屏只做一件事：选公园 → 选日期时段 → 选营位 → 确认下单。</li>
+                <li>首页只呈现后台「首页装修」启用的模块：品牌区 → 两条等权业务入口 → 内容模块；不预设主推 / 次要，也不放核销入口。</li>
                 <li>主按钮固定在底部拇指区，高度 ≥ 48px，避让安全区。</li>
                 <li>地图是选位主视图，列表作为等价入口与失败回退。</li>
                 <li>长条营地先选营区再选位，远视图只给方向不给可点目标。</li>
-                <li>仅保留“首页 / 预约 / 我的”三个底部标签。</li>
+                <li>仅保留“首页 / 公园露营 / 我的预约 / 我的”四个底部标签。</li>
                 <li>卡片圆角 14px、奶油底色，弱化边框，用留白分组。</li>
               </ul>
             </div>
@@ -516,7 +683,15 @@
               <ul>
                 <li>深森林侧栏固定 248px，顶部栏 64px 放面包屑与全局搜索。</li>
                 <li>列表页统一“筛选栏 + 批量操作 + 表格 + 分页”结构。</li>
-                <li>危险操作（关闭营位、驳回、退款）二次确认并说明影响。</li>
+                <li>活动管理列表只负责选择：每个活动有独立页面（内容 / 票种 / 日期 / 规则与核销员 / 订单 / 核销 / 退款 / 经营数据八个页签），不再用弹窗承载长表单。</li>
+                <li>公园管理同理：列表只负责选择营地，地图、营位、排期、订单、核销、退款与经营数据都在该营地的独立页面内完成。</li>
+                <li>可编辑分区各自保存：活动的内容 / 票种 / 日期 / 规则与声明、营地的内容 / 规则与声明都有独立保存按钮，不再用一个「总保存」提交整页。</li>
+                <li>票务与露营明细的导出按钮放在各自详情页页头，只导出当前实体；活动和营地都支持在详情页直接上下架，下架按钮用实心警示色并带警示图标。</li>
+                <li>地图版本用摘要条（当前生效 / 待审批 / 底图规格 / 营位数）加带状态栏的版本列表呈现；左侧版本列表固定 300px，右侧详情占满剩余宽度，宽高比大于 2.2 的长条底图按原始比例整幅缩放展示并附一行说明，不再横向裁切。</li>
+                <li>活动状态不再手工选择：只由「是否上架」与「日期与场次」推导（未开始 / 进行中 / 已结束 / 已下架），页内以只读状态标签呈现，避免与页头下架按钮产生冲突。</li>
+                <li>营地的「上架状态」同理：只由页头「上架 / 下架」按钮控制，内容页以只读标签展示「营业中 / 已下架」，表单不再提供状态下拉。</li>
+                <li>活动不再归属某个公园：活动自身的分类、日期场次、票种即完整定义它，活动列表用「分类」筛选，卡片与工作台都只显示分类与日期，不显示所属公园。</li>
+                <li>危险操作（下架活动 / 营地、关闭营位、驳回、退款）二次确认并说明影响；下架确认框列出「已售订单可正常核销与退款」「图文与配置全部保留」「重新上架即可恢复」三条后果说明，取消不做任何变更。</li>
                 <li>状态用标签而非整行染色，保证长表格可扫读。</li>
                 <li>编辑与审批分权，地图发布前对小程序不可见。</li>
               </ul>
@@ -524,11 +699,11 @@
           </div>
         </section>
 
-        <!-- 08 验收 -->
+        <!-- 10 验收 -->
         <section class="spec-block" id="acceptance" style="padding-bottom:0">
           <div class="spec-block__head">
-            <h2>08 · 验收口径</h2>
-            <p>以下 10 条同时适用于原型评审与后续开发验收，可直接作为测试用例的标题。</p>
+            <h2>10 · 验收口径</h2>
+            <p>以下 23 条同时适用于原型评审与后续开发验收，可直接作为测试用例的标题。</p>
           </div>
 
           <ol class="acceptance-list">
@@ -576,6 +751,84 @@
             </li>
             <li class="acceptance-item">
               <div>
+                <h4>首页配置即时生效且不破坏链路</h4>
+                <p>修改标题、文案、背景、配色或模块显隐并发布后，小程序首页刷新即呈现同一配置；未发布不生效；两条业务主入口与底部 Tab 始终可用。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>声明未签署不可支付</h4>
+                <p>启用「必须签署」后，未勾选声明，或手写模式下无笔迹时，提交支付被拦截并就地提示；某实体关闭声明后，其下单页不出现该区块，其他实体不受影响。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>退款与经营数据按实体统计</h4>
+                <p>后台不提供跨实体的退款汇总页与经营看板；每个活动、每个营地的「退款管理」只列出该实体的申请，「经营数据」的订单量、营收、核销率与退款率只统计该实体，切换实体后数值随之变化。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>营地按独立页面管理</h4>
+                <p>公园管理列表与活动列表同为卡片网格，不出现图文、地图、营位、排期、订单、核销等维护内容；点「进入管理」进入该营地自己的页面，顶部可切换营地，页内十个分区只读写当前营地的数据，切换营地时地图底图、营位、排期、订单、核销、退款与经营数据同步切换。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>分区独立保存与上下架</h4>
+                <p>活动与营地详情页的每个可编辑分区都有独立保存按钮，保存其一不影响其它分区；详情页页头提供只针对当前实体的导出与「上架 / 下架」，下架后列表与小程序同步且已售订单不受影响。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>活动按独立页面管理</h4>
+                <p>活动列表不出现内容、票种、日期、规则、订单等维护表单；点「进入管理」进入该活动自己的页面，顶部可切换活动，页内八个页签分别维护内容、票种、日期、规则与核销员、订单、核销、退款与经营数据，每个可编辑分区各自保存，保存后停留在本页。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>预约规则按实体隔离</h4>
+                <p>每个活动、每个公园的支付超时、免费取消小时、签署方式与是否必须签署独立配置；修改其中一个，不影响其他实体，小程序按所选实体读取对应规则。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>声明与核销员按实体隔离</h4>
+                <p>每个活动、每个公园的声明正文与核销员名单独立；修改或删除其中一个，不影响其他活动 / 公园，小程序按所选实体渲染对应声明。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>核销员姓名为必填</h4>
+                <p>添加核销员时，手机号命中现有用户则自动带出并锁定姓名；未命中时必须填写姓名才能添加，列表始终显示姓名与手机号。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>签署记录可追溯</h4>
+                <p>订单详情可查看声明清单、签署方式、笔迹与签署时间；后台订单同样可追溯，签署人与下单联系人一致。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>免费活动不发起支付但仍出码</h4>
+                <p>整单金额为 0 时，按钮为「确认预约（免费）」，确认后不调用支付、不出现支付失败入口，直接生成核销码并把订单置为待使用。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>用户分配仅限系统管理员</h4>
+                <p>用户列表与「分配」操作只对系统管理员可见；同一用户可被分配到多个活动与营地，移除某实体的分配不影响其他实体。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
+                <h4>核销员无需后台账号</h4>
+                <p>活动核销员与园区核销员用手机号登录小程序后，分别从「活动核销工作台」「营地核销工作台」选择被指派实体，再扫码或输码核销；跨实体核销被拒绝并给出原因。</p>
+              </div>
+            </li>
+            <li class="acceptance-item">
+              <div>
                 <h4>不可约状态不可下单</h4>
                 <p>临时关闭、维护中、已约满的营位不可选中；已选后状态变化，进入确认页前二次校验并阻断。</p>
               </div>
@@ -602,7 +855,7 @@
 
 <footer class="site-foot">
   <div class="wrap site-foot__inner">
-    <span>我有一亩田 · 小程序与后台管理系统升级原型 · V1.0</span>
+    <span>斗留位 · 小程序与后台管理系统升级原型 · V1.0</span>
     <span>依据《小程序及后台管理系统升级需求文档 V1.0》绘制 · 中文界面</span>
   </div>
 </footer>
